@@ -4,83 +4,201 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>YAZZO TOYS</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --primary: #131921;
-      --secondary: #232f3e;
-      --accent: #ff9900;
-      --wholesale: #0d6efd;
-      --whatsapp: #25D366;
-      --gmail: #ea4335;
-      --bg: #eaeded;
-      --white: #ffffff;
-      --text: #0f1111;
-      --muted: #565959;
-      --border: #cbd5e1;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Tahoma, Arial, sans-serif; }
+    body { background: #f1f5f9; color: #0f172a; line-height: 1.6; }
+    header { background: #131921; color: #fff; padding: 14px 16px; position: sticky; top: 0; z-index: 50; }
+    .hdr-wrap { max-width: 1150px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { font-size: 22px; font-weight: bold; color: #ff9900; text-decoration: none; }
+    .search-row { display: flex; flex: 1; min-width: 220px; }
+    .search-row input { width: 100%; padding: 9px 12px; border: none; border-radius: 6px 0 0 6px; font-size: 14px; }
+    .search-row button { background: #ff9900; color: #131921; border: none; padding: 0 16px; font-weight: bold; border-radius: 0 6px 6px 0; cursor: pointer; }
+    .cart-top-btn { background: #232f3e; color: #fff; border: 1px solid #475569; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .nav-modes { max-width: 1150px; margin: 10px auto 0; display: flex; gap: 8px; flex-wrap: wrap; }
+    .mode-btn { background: #232f3e; color: #fff; border: 1px solid #475569; padding: 6px 16px; border-radius: 20px; font-weight: bold; cursor: pointer; }
+    .mode-btn.active { background: #ff9900; color: #131921; border-color: #ff9900; }
+    .mode-btn.w-btn.active { background: #0d6efd; color: #fff; border-color: #0d6efd; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Cairo', sans-serif;
-    }
+    .banner { background: #232f3e; color: #fff; text-align: center; padding: 28px 16px; }
+    .banner h1 { color: #ff9900; font-size: 28px; margin-bottom: 6px; }
 
-    body {
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
+    .wrap { max-width: 1150px; margin: 22px auto; padding: 0 16px; }
+    .bar-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .cats { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-btn { background: #fff; border: 1px solid #cbd5e1; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-weight: bold; }
+    .cat-btn.active { background: #131921; color: #fff; border-color: #131921; }
 
-    header {
-      background: var(--primary);
-      color: var(--white);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; }
+    .pic { height: 140px; background: #f8fafc; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 46px; margin-bottom: 10px; }
+    .p-cat { font-size: 12px; color: #64748b; font-weight: bold; }
+    .p-name { font-size: 16px; font-weight: bold; margin: 4px 0 10px; }
+    .p-price-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; margin-bottom: 12px; font-size: 14px; }
+    .p-line { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .p-line:last-child { margin-bottom: 0; }
 
-    .top-bar {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .buy-btn { background: #ff9900; color: #131921; border: none; padding: 9px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    .w-action-btn { background: #0d6efd; color: #fff; border: none; padding: 9px; border-radius: 6px; font-weight: bold; cursor: pointer; }
 
-    .logo {
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: var(--white);
-      text-decoration: none;
-    }
+    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 100; padding: 14px; }
+    .overlay.show { display: flex; }
+    .box { background: #fff; width: 100%; max-width: 490px; border-radius: 10px; padding: 20px; max-height: 90vh; overflow-y: auto; }
+    .box-hdr { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 14px; }
+    .x-btn { background: none; border: none; font-size: 24px; cursor: pointer; }
 
-    .logo span {
-      color: var(--accent);
-    }
+    .f-group { margin-bottom: 11px; }
+    .f-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
+    .ctrl { width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 
-    .search-box {
-      flex: 1;
-      min-width: 220px;
-      display: flex;
-    }
+    .code-ok-btn { width: 100%; background: #0d6efd; color: #fff; border: none; padding: 10px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-bottom: 8px; }
+    .code-req-link { display: block; text-align: center; width: 100%; background: #25D366; color: #fff; text-decoration: none; padding: 10px; border-radius: 6px; font-weight: bold; }
+    .err-txt { color: #dc2626; font-size: 13px; font-weight: bold; margin-bottom: 8px; display: none; }
 
-    .search-box input {
-      width: 100%;
-      padding: 9px 12px;
-      border: none;
-      border-radius: 6px 0 0 6px;
-      outline: none;
-    }
+    .c-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f5f9; gap: 8px; }
+    .c-sum { font-size: 16px; font-weight: bold; margin: 12px 0; }
+    .send-gm { width: 100%; background: #ea4335; color: #fff; border: none; padding: 11px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 8px; }
+    .send-wa { width: 100%; background: #25D366; color: #fff; border: none; padding: 11px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 8px; }
 
-    .search-box button {
-      background: var(--accent);
-      color: var(--primary);
-      border: none;
-      padding: 0 16px;
-      border-radius: 0 6px 6px 0;
-      font
+    footer { background: #131921; color: #cbd5e1; text-align: center; padding: 18px; margin-top: 32px; font-size: 13px; }
+    @media (max-width: 500px) { .two-col { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="hdr-wrap">
+      <a href="#" class="brand">YAZZO TOYS</a>
+      <div class="search-row">
+        <input type="text" id="qInput" placeholder="بحث..." oninput="renderList()" />
+        <button onclick="renderList()">بحث</button>
+      </div>
+      <button class="cart-top-btn" onclick="openCartBox()">السلة (<span id="cCount">0</span>)</button>
+    </div>
+    <div class="nav-modes">
+      <button id="btnAll" class="mode-btn active" onclick="setViewMode('all', this)">الكل</button>
+      <button id="btnRetail" class="mode-btn" onclick="setViewMode('retail', this)">قطاعي</button>
+      <button id="btnWholesale" class="mode-btn w-btn" onclick="clickWholesaleTab(this)">جملة</button>
+    </div>
+  </header>
+
+  <section class="banner">
+    <h1>YAZZO TOYS</h1>
+    <p>ألعاب أطفال</p>
+  </section>
+
+  <main class="wrap">
+    <div class="bar-top">
+      <h2 id="secHeading">المنتجات</h2>
+      <div class="cats">
+        <button class="cat-btn active" onclick="setCatFilter('الكل', this)">الكل</button>
+        <button class="cat-btn" onclick="setCatFilter('سيارات', this)">سيارات</button>
+        <button class="cat-btn" onclick="setCatFilter('تعليمية', this)">تعليمية</button>
+        <button class="cat-btn" onclick="setCatFilter('بنات', this)">بنات</button>
+        <button class="cat-btn" onclick="setCatFilter('حركية', this)">حركية</button>
+      </div>
+    </div>
+    <div class="grid" id="itemsGrid"></div>
+  </main>
+
+  <div class="overlay" id="codeBox">
+    <div class="box">
+      <div class="box-hdr">
+        <h3>كود الجملة</h3>
+        <button class="x-btn" onclick="closeCodeBox()">&times;</button>
+      </div>
+      <div class="f-group">
+        <input type="text" id="codeField" class="ctrl" placeholder="أدخل كود الجملة" />
+      </div>
+      <div class="err-txt" id="codeErrMsg">الكود غير صحيح</div>
+      <button class="code-ok-btn" onclick="submitCodeCheck()">تأكيد</button>
+      <a href="https://wa.me/201000153839?text=طلب%20كود%20الجملة%20-%20YAZZO%20TOYS" target="_blank" class="code-req-link">طلب كود الجملة</a>
+    </div>
+  </div>
+
+  <div class="overlay" id="cartBox">
+    <div class="box">
+      <div class="box-hdr">
+        <h3>السلة</h3>
+        <button class="x-btn" onclick="closeCartBox()">&times;</button>
+      </div>
+      <div id="cartRows"></div>
+      <div class="c-sum" id="cartSum">الإجمالي: 0 ج.م</div>
+
+      <form id="orderFormEl" onsubmit="sendOrderNow(event)">
+        <div class="f-group">
+          <label for="govSelect">المحافظة</label>
+          <select id="govSelect" class="ctrl" required>
+            <option value="">اختر المحافظة</option>
+            <option value="القاهرة">القاهرة</option>
+            <option value="الجيزة">الجيزة</option>
+            <option value="الإسكندرية">الإسكندرية</option>
+            <option value="الدقهلية">الدقهلية</option>
+            <option value="البحر الأحمر">البحر الأحمر</option>
+            <option value="البحيرة">البحيرة</option>
+            <option value="الفيوم">الفيوم</option>
+            <option value="الغربية">الغربية</option>
+            <option value="الإسماعيلية">الإسماعيلية</option>
+            <option value="المنوفية">المنوفية</option>
+            <option value="المنيا">المنيا</option>
+            <option value="القليوبية">القليوبية</option>
+            <option value="الوادي الجديد">الوادي الجديد</option>
+            <option value="السويس">السويس</option>
+            <option value="أسوان">أسوان</option>
+            <option value="أسيوط">أسيوط</option>
+            <option value="بني سويف">بني سويف</option>
+            <option value="بورسعيد">بورسعيد</option>
+            <option value="دمياط">دمياط</option>
+            <option value="جنوب سيناء">جنوب سيناء</option>
+            <option value="كفر الشيخ">كفر الشيخ</option>
+            <option value="مطروح">مطروح</option>
+            <option value="الأقصر">الأقصر</option>
+            <option value="قنا">قنا</option>
+            <option value="شمال سيناء">شمال سيناء</option>
+            <option value="سوهاج">سوهاج</option>
+          </select>
+        </div>
+
+        <div class="two-col">
+          <div class="f-group">
+            <label for="firstNameIn">الاسم الأول</label>
+            <input type="text" id="firstNameIn" class="ctrl" required />
+          </div>
+          <div class="f-group">
+            <label for="lastNameIn">الاسم الأخير</label>
+            <input type="text" id="lastNameIn" class="ctrl" required />
+          </div>
+        </div>
+
+        <div class="f-group">
+          <label for="emailIn">البريد الإلكتروني</label>
+          <input type="email" id="emailIn" class="ctrl" required />
+        </div>
+
+        <div class="f-group">
+          <label for="addrIn">عنوان الشحن</label>
+          <input type="text" id="addrIn" class="ctrl" required />
+        </div>
+
+        <div class="f-group">
+          <label for="phoneIn">رقم التواصل</label>
+          <input type="tel" id="phoneIn" class="ctrl" required />
+        </div>
+
+        <div class="err-txt" id="formErrMsg"></div>
+        <div id="submitArea"></div>
+      </form>
+    </div>
+  </div>
+
+  <footer>YAZZO TOYS</footer>
+
+  <script>
+    var TARGET_GMAIL = "YOUR_GMAIL@gmail.com";
+    var TARGET_WA = "201000153839";
+    var SECRET_W_CODE = "YAZZO2026";
+
+    var catalog = [
+      { id: 1, name: "سيارة ريموت شحن", cat: "سيارات", icon: "Car", retail: 350, wholesale: 275, minW: 6 },
+      { id: 2, name: "مكعبات بناء 120 قطعة", cat: "تعليم
