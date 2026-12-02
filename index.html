@@ -13,11 +13,12 @@
       --accent-hover: #e68a00;
       --wholesale: #0d6efd;
       --whatsapp: #25D366;
+      --gmail: #ea4335;
       --bg-light: #eaeded;
       --white: #ffffff;
       --text-dark: #0f1111;
       --text-muted: #565959;
-      --border: #ddd;
+      --border: #cbd5e1;
     }
 
     * {
@@ -100,19 +101,6 @@
       gap: 10px;
     }
 
-    .btn-wa-top {
-      background-color: var(--whatsapp);
-      color: var(--white);
-      text-decoration: none;
-      padding: 8px 14px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
     .cart-btn {
       background-color: var(--secondary);
       color: var(--white);
@@ -183,8 +171,8 @@
     }
 
     .contact-badge {
-      color: #ddd;
-      font-size: 0.9rem;
+      color: #e2e8f0;
+      font-size: 0.88rem;
       font-weight: 600;
     }
 
@@ -407,6 +395,17 @@
       margin-bottom: 4px;
     }
 
+    .btn-wa-code {
+      background-color: var(--whatsapp);
+      color: var(--white);
+      text-decoration: none;
+      padding: 11px 18px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      display: inline-block;
+    }
+
     /* Modals */
     .modal-overlay {
       position: fixed;
@@ -426,10 +425,10 @@
     .modal-box {
       background: var(--white);
       width: 100%;
-      max-width: 460px;
+      max-width: 520px;
       border-radius: 10px;
       padding: 22px;
-      max-height: 85vh;
+      max-height: 90vh;
       overflow-y: auto;
     }
 
@@ -437,7 +436,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #e2e8f0;
       padding-bottom: 10px;
       margin-bottom: 14px;
     }
@@ -449,14 +448,31 @@
       cursor: pointer;
     }
 
-    .code-input {
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      color: #1e293b;
+    }
+
+    .form-control {
       width: 100%;
-      padding: 11px 14px;
-      border: 1px solid #cbd5e1;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
       border-radius: 6px;
-      font-size: 1rem;
-      margin: 10px 0;
+      font-size: 0.95rem;
       outline: none;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
     .btn-unlock {
@@ -468,6 +484,7 @@
       border-radius: 6px;
       font-weight: 800;
       cursor: pointer;
+      margin-top: 6px;
       margin-bottom: 10px;
     }
 
@@ -497,18 +514,45 @@
       justify-content: space-between;
       align-items: center;
       padding: 8px 0;
-      border-bottom: 1px solid #f1f1f1;
+      border-bottom: 1px solid #f1f5f9;
       gap: 8px;
     }
 
     .cart-total {
       font-size: 1.15rem;
       font-weight: 800;
-      margin: 14px 0;
+      margin: 12px 0;
       text-align: left;
     }
 
-    .btn-checkout-wa {
+    .checkout-section {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .checkout-section h4 {
+      margin-bottom: 10px;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .btn-submit-retail {
+      width: 100%;
+      background-color: var(--gmail);
+      color: var(--white);
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-submit-wholesale {
       width: 100%;
       background-color: var(--whatsapp);
       color: var(--white);
@@ -518,24 +562,7 @@
       font-size: 1rem;
       font-weight: 800;
       cursor: pointer;
-    }
-
-    /* Floating WhatsApp */
-    .floating-wa {
-      position: fixed;
-      bottom: 20px;
-      left: 20px;
-      background-color: var(--whatsapp);
-      color: var(--white);
-      padding: 12px 18px;
-      border-radius: 50px;
-      text-decoration: none;
-      font-weight: 800;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-      z-index: 1500;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      margin-top: 8px;
     }
 
     footer {
@@ -545,6 +572,12 @@
       padding: 24px 16px;
       margin-top: 40px;
       font-size: 0.9rem;
+    }
+
+    @media (max-width: 520px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>
@@ -561,9 +594,6 @@
       </div>
 
       <div class="header-actions">
-        <a href="https://wa.me/201000153839?text=مرحباً%20YAZZO%20TOYS%20أرغب%20في%20الاستفسار%20عن%20المنتجات" target="_blank" class="btn-wa-top">
-          واتساب: 01000153839
-        </a>
         <button class="cart-btn" onclick="toggleCart()">
           🛒 السلة <span class="cart-count" id="cartCount">0</span>
         </button>
@@ -574,10 +604,10 @@
       <div class="sub-bar-inner">
         <div class="mode-tabs">
           <button id="tab-all" class="mode-tab active" onclick="setMode('all', this)">الكل (قطاعي + جملة)</button>
-          <button id="tab-retail" class="mode-tab" onclick="setMode('retail', this)">🛍️ قسم القطاعي</button>
-          <button id="tab-wholesale" class="mode-tab wholesale-tab" onclick="handleWholesaleClick(this)">🔒 قسم الجملة للمحلات والتجار</button>
+          <button id="tab-retail" class="mode-tab" onclick="setMode('retail', this)">🛍️ قسم القطاعي (عبر Gmail)</button>
+          <button id="tab-wholesale" class="mode-tab wholesale-tab" onclick="handleWholesaleClick(this)">🔒 قسم الجملة (عبر واتساب بكود)</button>
         </div>
-        <div class="contact-badge">📞 للطلبات السريعة وكود الجملة: 01000153839</div>
+        <div class="contact-badge">قطاعي عبر Gmail | جملة عبر واتساب: 01000153839</div>
       </div>
     </div>
   </header>
@@ -587,9 +617,9 @@
     <h1>YAZZO TOYS - عالم ألعاب الأطفال</h1>
     <p>تشكيلة متكاملة من أحدث ألعاب الأطفال بجودة ممتازة وأسعار تنافسية للبيع القطاعي وكميات الجملة للمحلات والتجار.</p>
     <div class="hero-badges">
-      <span class="badge-pill">🛍️ بيع قطاعي بأفضل سعر</span>
-      <span class="badge-pill">🔒 أسعار جملة بكود خاص للتجار</span>
-      <span class="badge-pill">🚚 شحن وتوصيل لجميع المحافظات</span>
+      <span class="badge-pill">🛍️ طلب القطاعي مباشرة عبر Gmail</span>
+      <span class="badge-pill">🔒 قسم الجملة بكود خاص وتواصل واتساب</span>
+      <span class="badge-pill">🚚 شحن لجميع المحافظات الـ 27</span>
     </div>
   </section>
 
@@ -612,10 +642,10 @@
     <div class="wholesale-banner">
       <div>
         <h3>🔒 قسم الجملة خاص بالمحلات والتجار</h3>
-        <p>للاطلاع على أسعار الجملة والطلب بالكميات، اطلب <strong>كود الجملة</strong> أولاً من إدارة <strong>YAZZO TOYS</strong> عبر واتساب.</p>
+        <p>الدخول لقسم الجملة والطلب عبر واتساب يتطلب <strong>كود الجملة</strong>. اطلب الكود أولاً من إدارة <strong>YAZZO TOYS</strong>.</p>
       </div>
-      <a href="https://wa.me/201000153839?text=مرحباً%20YAZZO%20TOYS%20أرغب%20في%20الحصول%20على%20كود%20الدخول%20لقسم%20الجملة" target="_blank" class="btn-wa-top" style="padding: 12px 20px; font-size: 1rem;">
-        اطلب كود الجملة عبر واتساب
+      <a href="https://wa.me/201000153839?text=مرحباً%20YAZZO%20TOYS%20أرغب%20في%20الحصول%20على%20كود%20الدخول%20لقسم%20الجملة" target="_blank" class="btn-wa-code">
+        طلب كود الجملة عبر واتساب (01000153839)
       </a>
     </div>
   </main>
@@ -628,44 +658,107 @@
         <button class="close-btn" onclick="closeCodeModal()">&times;</button>
       </div>
       <p style="font-size:0.95rem; color:#334155;">
-        الدخول إلى قسم الجملة والطلب بأسعار التجار يتطلب <strong>كود الجملة</strong> الخاص بالمتجر.
+        للدخول إلى قسم الجملة وإتمام طلبات الجملة عبر واتساب، يجب إدخال <strong>كود الجملة</strong> أولاً.
       </p>
-      <input type="text" id="wholesaleCodeInput" class="code-input" placeholder="أدخل كود الجملة هنا..." />
+      <div class="form-group">
+        <input type="text" id="wholesaleCodeInput" class="form-control" placeholder="أدخل كود الجملة هنا..." />
+      </div>
       <div id="codeError" class="error-msg">❌ الكود غير صحيح، يرجى طلب الكود من واتساب: 01000153839</div>
       <button class="btn-unlock" onclick="verifyWholesaleCode()">تفعيل كود الجملة</button>
-      <a href="https://wa.me/201000153839?text=مرحباً%20YAZZO%20TOYS%20أريد%20طلب%20كود%20الجملة%20للاطلاع%20على%20الأسعار" target="_blank" class="btn-request-code">
-        💬 ليس معي كود - اطلبه الآن عبر واتساب (01000153839)
+      <a href="https://wa.me/201000153839?text=مرحباً%20YAZZO%20TOYS%20أريد%20طلب%20كود%20الجملة" target="_blank" class="btn-request-code">
+        💬 ليس معي كود - اطلبه عبر واتساب (01000153839)
       </a>
     </div>
   </div>
 
-  <!-- Cart Modal -->
+  <!-- Cart & Checkout Modal -->
   <div class="modal-overlay" id="cartModal">
     <div class="modal-box">
       <div class="modal-header">
-        <h3>🛒 سلة الطلبات - YAZZO TOYS</h3>
+        <h3>🛒 سلة الطلبات وبيانات الشحن</h3>
         <button class="close-btn" onclick="toggleCart()">&times;</button>
       </div>
+
       <div id="cartItems"></div>
       <div class="cart-total" id="cartTotal">الإجمالي: 0 ج.م</div>
-      <button class="btn-checkout-wa" onclick="sendOrderWhatsApp()">
-        إرسال الطلب عبر واتساب (01000153839)
-      </button>
+
+      <form id="orderForm" class="checkout-section" onsubmit="submitOrder(event)">
+        <h4>بيانات العميل والشحن (إجبارية لإتمام الطلب)</h4>
+
+        <div class="form-group">
+          <label for="governorate">1. اختر المحافظة المراد الشحن إليها *</label>
+          <select id="governorate" class="form-control" required>
+            <option value="">-- اختر المحافظة (27 محافظة) --</option>
+            <option value="القاهرة">القاهرة</option>
+            <option value="الجيزة">الجيزة</option>
+            <option value="الإسكندرية">الإسكندرية</option>
+            <option value="الدقهلية">الدقهلية</option>
+            <option value="البحر الأحمر">البحر الأحمر</option>
+            <option value="البحيرة">البحيرة</option>
+            <option value="الفيوم">الفيوم</option>
+            <option value="الغربية">الغربية</option>
+            <option value="الإسماعيلية">الإسماعيلية</option>
+            <option value="المنوفية">المنوفية</option>
+            <option value="المنيا">المنيا</option>
+            <option value="القليوبية">القليوبية</option>
+            <option value="الوادي الجديد">الوادي الجديد</option>
+            <option value="السويس">السويس</option>
+            <option value="أسوان">أسوان</option>
+            <option value="أسيوط">أسيوط</option>
+            <option value="بني سويف">بني سويف</option>
+            <option value="بورسعيد">بورسعيد</option>
+            <option value="دمياط">دمياط</option>
+            <option value="جنوب سيناء">جنوب سيناء</option>
+            <option value="كفر الشيخ">كفر الشيخ</option>
+            <option value="مطروح">مطروح</option>
+            <option value="الأقصر">الأقصر</option>
+            <option value="قنا">قنا</option>
+            <option value="شمال سيناء">شمال سيناء</option>
+            <option value="سوهاج">سوهاج</option>
+          </select>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="firstName">2. الاسم الأول *</label>
+            <input type="text" id="firstName" class="form-control" placeholder="الاسم الأول" required />
+          </div>
+          <div class="form-group">
+            <label for="lastName">3. الاسم الأخير *</label>
+            <input type="text" id="lastName" class="form-control" placeholder="الاسم الأخير" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="customerEmail">4. البريد الإلكتروني الخاص بالعميل *</label>
+          <input type="email" id="customerEmail" class="form-control" placeholder="example@gmail.com" required />
+        </div>
+
+        <div class="form-group">
+          <label for="shippingAddress">5. عنوان الشحن بالتفصيل *</label>
+          <input type="text" id="shippingAddress" class="form-control" placeholder="الشارع، رقم العقار، الدور، علامة مميزة..." required />
+        </div>
+
+        <div class="form-group">
+          <label for="contactPhone">6. رقم التواصل *</label>
+          <input type="tel" id="contactPhone" class="form-control" placeholder="01xxxxxxxxx" required />
+        </div>
+
+        <div id="formError" class="error-msg"></div>
+
+        <div id="orderActionButtons"></div>
+      </form>
     </div>
   </div>
 
-  <!-- Floating WhatsApp Button -->
-  <a href="https://wa.me/201000153839?text=مرحباً%20YAZZO%20TOYS" target="_blank" class="floating-wa">
-    💬 تواصل واتساب: 01000153839
-  </a>
-
   <footer>
-    <p>جميع الحقوق محفوظة &copy; 2026 <strong>YAZZO TOYS</strong> | قطاعي وجملة | واتساب: 01000153839</p>
+    <p>جميع الحقوق محفوظة &copy; 2026 <strong>YAZZO TOYS</strong> | قطاعي عبر Gmail | جملة عبر واتساب: 01000153839</p>
   </footer>
 
   <script>
-    const WHATSAPP_NUMBER = "201000153839";
-    const WHOLESALE_ACCESS_CODE = "YAZZO2026"; // غيّر الكود ده لأي كود تريده
+    const RETAIL_GMAIL = "YOUR_GMAIL@gmail.com"; // استبدل هذا بإيميل الجيميل الخاص بك
+    const WHOLESALE_WHATSAPP = "201000153839";
+    const WHOLESALE_ACCESS_CODE = "YAZZO2026"; // كود الجملة - يمكنك تغييره
 
     const products = [
       {
@@ -754,7 +847,7 @@
       const entered = document.getElementById("wholesaleCodeInput").value.trim();
       if (entered === WHOLESALE_ACCESS_CODE) {
         wholesaleUnlocked = true;
-        document.getElementById("tab-wholesale").textContent = "🔓 قسم الجملة للمحلات والتجار";
+        document.getElementById("tab-wholesale").textContent = "🔓 قسم الجملة (عبر واتساب)";
         const actionToRun = pendingWholesaleAction;
         closeCodeModal();
         if (actionToRun) {
@@ -779,9 +872,9 @@
       btn.classList.add("active");
 
       const titleMap = {
-        all: "جميع الألعاب المتاحة (قطاعي وجملة)",
-        retail: "قسم القطاعي - أسعار القطعة الواحدة",
-        wholesale: "قسم الجملة - أسعار الكميات والتجار"
+        all: "جميع الألعاب المتاحة (قطاعي عبر Gmail - جملة عبر واتساب)",
+        retail: "قسم القطاعي - الطلب يُرسل عبر Gmail",
+        wholesale: "قسم الجملة - الطلب يُرسل عبر واتساب"
       };
       document.getElementById("sectionTitle").textContent = titleMap[mode];
       renderProducts();
@@ -858,6 +951,12 @@
     }
 
     function addToCart(productId, type) {
+      if (type === "wholesale" && !wholesaleUnlocked) {
+        pendingWholesaleAction = () => addToCart(productId, "wholesale");
+        openCodeModal();
+        return;
+      }
+
       const product = products.find(p => p.id === productId);
       const qty = type === "wholesale" ? product.minWholesale : 1;
       const unitPrice = type === "wholesale" ? product.wholesalePrice : product.retailPrice;
@@ -870,7 +969,8 @@
         cart.push({
           key,
           name: product.name,
-          type: type === "wholesale" ? "جملة" : "قطاعي",
+          typeCode: type,
+          typeLabel: type === "wholesale" ? "جملة" : "قطاعي",
           unitPrice,
           qty
         });
@@ -888,49 +988,132 @@
       document.getElementById("cartCount").textContent = count;
 
       const itemsContainer = document.getElementById("cartItems");
+      const actionsContainer = document.getElementById("orderActionButtons");
+
       if (cart.length === 0) {
-        itemsContainer.innerHTML = "<p style='color:#666; text-align:center; padding:16px 0;'>السلة فارغة حالياً</p>";
+        itemsContainer.innerHTML = "<p style='color:#666; text-align:center; padding:12px 0;'>السلة فارغة حالياً</p>";
         document.getElementById("cartTotal").textContent = "الإجمالي: 0 ج.م";
+        actionsContainer.innerHTML = "";
         return;
       }
 
       let total = 0;
+      let hasRetail = false;
+      let hasWholesale = false;
+
       itemsContainer.innerHTML = cart.map(item => {
+        if (item.typeCode === "retail") hasRetail = true;
+        if (item.typeCode === "wholesale") hasWholesale = true;
+
         const sub = item.unitPrice * item.qty;
         total += sub;
         return `
           <div class="cart-item">
             <div>
-              <strong>${item.name}</strong> <span style="font-size:0.8rem; color:#0d6efd;">(${item.type})</span><br/>
+              <strong>${item.name}</strong> <span style="font-size:0.8rem; color:${item.typeCode === 'wholesale' ? '#0d6efd' : '#b45309'}; font-weight:700;">(${item.typeLabel})</span><br/>
               <small>${item.qty} قطعة × ${item.unitPrice} ج.م = ${sub} ج.م</small>
             </div>
-            <button onclick="removeFromCart('${item.key}')" style="background:#fee2e2; color:#b91c1c; border:none; padding:4px 8px; border-radius:4px; cursor:pointer;">حذف</button>
+            <button type="button" onclick="removeFromCart('${item.key}')" style="background:#fee2e2; color:#b91c1c; border:none; padding:4px 8px; border-radius:4px; cursor:pointer;">حذف</button>
           </div>
         `;
       }).join("");
 
       document.getElementById("cartTotal").textContent = `الإجمالي: ${total} ج.م`;
+
+      let buttonsHtml = "";
+      if (hasRetail) {
+        buttonsHtml += `
+          <button type="submit" data-channel="gmail" class="btn-submit-retail">
+            ✉️ إرسال طلب القطاعي عبر Gmail
+          </button>
+        `;
+      }
+      if (hasWholesale) {
+        buttonsHtml += `
+          <button type="submit" data-channel="whatsapp" class="btn-submit-wholesale">
+            💬 إرسال طلب الجملة عبر واتساب (01000153839)
+          </button>
+        `;
+      }
+      actionsContainer.innerHTML = buttonsHtml;
     }
 
     function toggleCart() {
+      document.getElementById("formError").style.display = "none";
       document.getElementById("cartModal").classList.toggle("open");
       updateCartUI();
     }
 
-    function sendOrderWhatsApp() {
+    function submitOrder(event) {
+      event.preventDefault();
+      const clickedBtn = event.submitter;
+      const channel = clickedBtn ? clickedBtn.getAttribute("data-channel") : null;
+
+      const errorEl = document.getElementById("formError");
+      errorEl.style.display = "none";
+
       if (cart.length === 0) {
-        alert("يرجى إضافة منتجات إلى السلة أولاً");
+        errorEl.textContent = "يرجى إضافة منتجات إلى السلة أولاً.";
+        errorEl.style.display = "block";
         return;
       }
-      let message = "مرحباً YAZZO TOYS، أرغب في طلب المنتجات التالية:%0A%0A";
+
+      const governorate = document.getElementById("governorate").value.trim();
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const customerEmail = document.getElementById("customerEmail").value.trim();
+      const shippingAddress = document.getElementById("shippingAddress").value.trim();
+      const contactPhone = document.getElementById("contactPhone").value.trim();
+
+      if (!governorate || !firstName || !lastName || !customerEmail || !shippingAddress || !contactPhone) {
+        errorEl.textContent = "يرجى استكمال جميع البيانات المطلوبة (المحافظة، الاسم الأول، الاسم الأخير، البريد الإلكتروني، عنوان الشحن، رقم التواصل).";
+        errorEl.style.display = "block";
+        return;
+      }
+
+      if (channel === "whatsapp" && !wholesaleUnlocked) {
+        toggleCart();
+        openCodeModal();
+        return;
+      }
+
+      const targetItems = cart.filter(i => i.typeCode === (channel === "whatsapp" ? "wholesale" : "retail"));
+      if (targetItems.length === 0) return;
+
       let total = 0;
-      cart.forEach((item, index) => {
+      const lines = targetItems.map((item, idx) => {
         const sub = item.unitPrice * item.qty;
         total += sub;
-        message += `${index + 1}- ${item.name} [${item.type}] - الكمية: ${item.qty} - الإجمالي: ${sub} ج.م%0A`;
+        return `${idx + 1}- ${item.name} [${item.typeLabel}] | الكمية: ${item.qty} | الإجمالي: ${sub} ج.م`;
       });
-      message += `%0Aالإجمالي الكلي: ${total} ج.م`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${message}`, "_blank");
+
+      const orderSummary =
+`طلب جديد من متجر YAZZO TOYS (${channel === "whatsapp" ? "قسم الجملة" : "قسم القطاعي"})
+----------------------------------------
+المحافظة: ${governorate}
+الاسم الكامل: ${firstName} ${lastName}
+البريد الإلكتروني: ${customerEmail}
+عنوان الشحن: ${shippingAddress}
+رقم التواصل: ${contactPhone}
+----------------------------------------
+المنتجات:
+${lines.join("\n")}
+----------------------------------------
+الإجمالي الكلي: ${total} ج.م`;
+
+      if (channel === "gmail") {
+        if (!RETAIL_GMAIL || RETAIL_GMAIL.includes("YOUR_GMAIL")) {
+          errorEl.textContent = "تنبيه: يرجى استبدال YOUR_GMAIL@gmail.com بإيميل الجيميل الخاص بك داخل الكود.";
+          errorEl.style.display = "block";
+          return;
+        }
+        const subject = encodeURIComponent(`طلب قطاعي جديد - YAZZO TOYS - ${firstName} ${lastName} (${governorate})`);
+        const body = encodeURIComponent(orderSummary);
+        window.location.href = `mailto:${RETAIL_GMAIL}?subject=${subject}&body=${body}`;
+      } else if (channel === "whatsapp") {
+        const encodedMsg = encodeURIComponent(orderSummary);
+        window.open(`https://wa.me/${WHOLESALE_WHATSAPP}?text=${encodedMsg}`, "_blank");
+      }
     }
 
     renderProducts();
