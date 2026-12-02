@@ -30,14 +30,15 @@
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
     .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; display: flex; flex-direction: column; justify-content: space-between; }
-    .pic { height: 140px; background: #f8fafc; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 46px; margin-bottom: 10px; }
+    .pic { height: 130px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; color: #1e293b; margin-bottom: 10px; }
     .p-cat { font-size: 12px; color: #64748b; font-weight: bold; }
     .p-name { font-size: 16px; font-weight: bold; margin: 4px 0 10px; }
     .p-price-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 8px 10px; margin-bottom: 12px; font-size: 14px; }
     .p-line { display: flex; justify-content: space-between; margin-bottom: 4px; }
     .p-line:last-child { margin-bottom: 0; }
 
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-row { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .btn-row.two { grid-template-columns: 1fr 1fr; }
     .buy-btn { background: #ff9900; color: #131921; border: none; padding: 9px; border-radius: 6px; font-weight: bold; cursor: pointer; }
     .w-action-btn { background: #0d6efd; color: #fff; border: none; padding: 9px; border-radius: 6px; font-weight: bold; cursor: pointer; }
 
@@ -200,5 +201,81 @@
     var SECRET_W_CODE = "YAZZO2026";
 
     var catalog = [
-      { id: 1, name: "سيارة ريموت شحن", cat: "سيارات", icon: "Car", retail: 350, wholesale: 275, minW: 6 },
-      { id: 2, name: "مكعبات بناء 120 قطعة", cat: "تعليم
+      { id: 1, name: "سيارة ريموت شحن", cat: "سيارات", tag: "سيارات", retail: 350, wholesale: 275, minW: 6 },
+      { id: 2, name: "مكعبات بناء 120 قطعة", cat: "تعليمية", tag: "تعليمية", retail: 220, wholesale: 165, minW: 12 },
+      { id: 3, name: "عروسة وإكسسوارات", cat: "بنات", tag: "بنات", retail: 280, wholesale: 215, minW: 6 },
+      { id: 4, name: "سكوتر أطفال 3 عجلات", cat: "حركية", tag: "حركية", retail: 650, wholesale: 520, minW: 4 },
+      { id: 5, name: "طقم مطبخ أطفال", cat: "بنات", tag: "بنات", retail: 310, wholesale: 240, minW: 6 },
+      { id: 6, name: "بازل حروف وأرقام", cat: "تعليمية", tag: "تعليمية", retail: 140, wholesale: 95, minW: 12 }
+    ];
+
+    var viewMode = "all";
+    var catFilter = "الكل";
+    var wUnlocked = false;
+    var afterCodeCb = null;
+    var cartList = [];
+
+    function clickWholesaleTab(btn) {
+      if (wUnlocked) {
+        setViewMode("wholesale", btn);
+      } else {
+        afterCodeCb = function() { setViewMode("wholesale", btn); };
+        openCodeBox();
+      }
+    }
+
+    function openCodeBox() {
+      document.getElementById("codeField").value = "";
+      document.getElementById("codeErrMsg").style.display = "none";
+      document.getElementById("codeBox").classList.add("show");
+    }
+
+    function closeCodeBox() {
+      document.getElementById("codeBox").classList.remove("show");
+      afterCodeCb = null;
+    }
+
+    function submitCodeCheck() {
+      var val = document.getElementById("codeField").value.trim();
+      if (val === SECRET_W_CODE) {
+        wUnlocked = true;
+        var cb = afterCodeCb;
+        closeCodeBox();
+        if (cb) cb();
+        else renderList();
+      } else {
+        document.getElementById("codeErrMsg").style.display = "block";
+      }
+    }
+
+    function setViewMode(m, btn) {
+      if (m === "wholesale" && !wUnlocked) {
+        afterCodeCb = function() { setViewMode("wholesale", btn); };
+        openCodeBox();
+        return;
+      }
+      viewMode = m;
+      var tabs = document.querySelectorAll(".mode-btn");
+      for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove("active");
+      btn.classList.add("active");
+      var titles = { all: "المنتجات", retail: "شراء", wholesale: "جملة" };
+      document.getElementById("secHeading").textContent = titles[m];
+      renderList();
+    }
+
+    function setCatFilter(c, btn) {
+      catFilter = c;
+      var btns = document.querySelectorAll(".cat-btn");
+      for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+      btn.classList.add("active");
+      renderList();
+    }
+
+    function renderList() {
+      var q = document.getElementById("qInput").value.trim().toLowerCase();
+      var grid = document.getElementById("itemsGrid");
+      grid.innerHTML = "";
+
+      for (var i = 0; i < catalog.length; i++) {
+        var p = catalog[i];
+        var okC = (catFilter ===
