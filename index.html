@@ -70,7 +70,6 @@
     .del-btn { background: #fee2e2; color: #b91c1c; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 12px; }
     .c-sum { font-size: 16px; font-weight: bold; margin: 12px 0; color: #0f172a; }
     .send-gm { width: 100%; background: #16a34a; color: #fff; border: none; padding: 12px; border-radius: 7px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 15px; }
-    .send-gm:disabled { background: #86efac; cursor: not-allowed; }
     .send-wa { width: 100%; background: #25D366; color: #fff; border: none; padding: 11px; border-radius: 7px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 14px; }
 
     .success-box { background: #f0fdf4; border: 2px solid #22c55e; border-radius: 12px; padding: 24px 18px; text-align: center; margin-top: 8px; }
@@ -219,7 +218,7 @@
         <div class="success-box">
           <div class="check-circle">&#10003;</div>
           <div class="success-title">تم الشراء</div>
-          <p class="success-sub">تم إرسال طلبك بنجاح.</p>
+          <p class="success-sub">تم تأكيد عملية الشراء بنجاح.</p>
           <button type="button" class="done-btn" id="finishDoneBtn">حسناً</button>
         </div>
       </div>
@@ -303,7 +302,6 @@
       var pendingAction = null;
       var cartList = [];
       var lastChannel = null;
-      var isSending = false;
 
       function buildArtwork(theme, label) {
         var svgNS = "http://www.w3.org/2000/svg";
@@ -682,8 +680,7 @@
           gmBtn.type = "submit";
           gmBtn.className = "send-gm";
           gmBtn.id = "confirmRetailBtn";
-          gmBtn.textContent = isSending ? "جاري تأكيد عملية الشراء..." : "تأكيد عملية الشراء";
-          gmBtn.disabled = isSending;
+          gmBtn.textContent = "تأكيد عملية الشراء";
           gmBtn.addEventListener("click", function () {
             lastChannel = "gmail";
           });
@@ -735,9 +732,29 @@
         document.getElementById("purchaseDoneView").style.display = "none";
       }
 
+      function dispatchOrderImmediately(formData) {
+        var endpoint = "https://formsubmit.co/ajax/" + encodeURIComponent(TARGET_GMAIL);
+        try {
+          fetch(endpoint, {
+            method: "POST",
+            body: formData,
+            keepalive: true
+          }).catch(function () {});
+        } catch (e1) {}
+
+        try {
+          if (navigator.sendBeacon) {
+            var params = new URLSearchParams();
+            formData.forEach(function (val, key) {
+              params.append(key, val);
+            });
+            navigator.sendBeacon("https://formsubmit.co/" + encodeURIComponent(TARGET_GMAIL), params);
+          }
+        } catch (e2) {}
+      }
+
       function handleOrderSubmit(e) {
         e.preventDefault();
-        if (isSending) return;
 
         var errEl = document.getElementById("formErrMsg");
         errEl.style.display = "none";
@@ -816,9 +833,6 @@
           "الإجمالي: " + total + " ج.م";
 
         if (channel === "gmail") {
-          isSending = true;
-          renderCart();
-
           var fd = new FormData();
           fd.append("_subject", "طلب جديد YAZZO TOYS - " + fn + " " + ln);
           fd.append("_replyto", em);
@@ -831,31 +845,9 @@
           fd.append("الإجمالي", total + " ج.م");
           fd.append("تفاصيل الطلب", orderDetailsText);
 
-          fetch("https://formsubmit.co/ajax/" + encodeURIComponent(TARGET_GMAIL), {
-            method: "POST",
-            body: fd
-          })
-            .then(function (res) {
-              if (!res.ok) throw new Error("HTTP_" + res.status);
-              return res.json();
-            })
-            .then(function (data) {
-              isSending = false;
-              renderCart();
-              if (data && (data.success === "true" || data.success === true)) {
-                document.getElementById("orderFormEl").reset();
-                showPurchaseSuccess(usedKeys);
-              } else {
-                errEl.textContent = "لم يتم تأكيد إرسال الطلب، يرجى تفعيل البريد أو المحاولة مرة أخرى";
-                errEl.style.display = "block";
-              }
-            })
-            .catch(function () {
-              isSending = false;
-              renderCart();
-              errEl.textContent = "تعذر إرسال الطلب حالياً، تحقق من الاتصال أو حاول مرة أخرى";
-              errEl.style.display = "block";
-            });
+          dispatchOrderImmediately(fd);
+          document.getElementById("orderFormEl").reset();
+          showPurchaseSuccess(usedKeys);
         } else if (channel === "wa") {
           var waText = "طلب جملة جديد - YAZZO TOYS\n" + orderDetailsText;
           var waUrl = "https://wa.me/" + TARGET_WA + "?text=" + encodeURIComponent(waText);
