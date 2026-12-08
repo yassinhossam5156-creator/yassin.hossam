@@ -69,8 +69,15 @@
     .c-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f1f5f9; gap: 8px; }
     .del-btn { background: #fee2e2; color: #b91c1c; border: none; padding: 5px 10px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 12px; }
     .c-sum { font-size: 16px; font-weight: bold; margin: 12px 0; color: #0f172a; }
-    .send-gm { width: 100%; background: #ea4335; color: #fff; border: none; padding: 11px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 14px; }
-    .send-wa { width: 100%; background: #25D366; color: #fff; border: none; padding: 11px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 14px; }
+    .send-gm { width: 100%; background: #16a34a; color: #fff; border: none; padding: 12px; border-radius: 7px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 15px; }
+    .send-gm:disabled { background: #86efac; cursor: not-allowed; }
+    .send-wa { width: 100%; background: #25D366; color: #fff; border: none; padding: 11px; border-radius: 7px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 14px; }
+
+    .success-box { background: #f0fdf4; border: 2px solid #22c55e; border-radius: 12px; padding: 24px 18px; text-align: center; margin-top: 8px; }
+    .check-circle { width: 64px; height: 64px; border-radius: 50%; background: #16a34a; color: #fff; font-size: 36px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin: 0 auto 12px; box-shadow: 0 6px 16px rgba(22,163,74,0.28); }
+    .success-title { font-size: 22px; font-weight: bold; color: #15803d; margin-bottom: 6px; }
+    .success-sub { font-size: 14px; color: #166534; margin-bottom: 16px; }
+    .done-btn { background: #16a34a; color: #fff; border: none; padding: 10px 24px; border-radius: 7px; font-weight: bold; font-size: 14px; cursor: pointer; }
 
     footer { background: #131921; color: #cbd5e1; text-align: center; padding: 18px; margin-top: 34px; font-size: 13px; }
     @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
@@ -135,76 +142,87 @@
   <div class="overlay" id="cartBox">
     <div class="box">
       <div class="box-hdr">
-        <h3>سلة الطلب وبيانات الشحن</h3>
+        <h3>إتمام الطلب</h3>
         <button type="button" class="x-btn" id="closeCartBtn">&times;</button>
       </div>
 
-      <div id="cartRows"></div>
-      <div class="c-sum" id="cartSum">الإجمالي: 0 ج.م</div>
+      <div id="checkoutContent">
+        <div id="cartRows"></div>
+        <div class="c-sum" id="cartSum">الإجمالي: 0 ج.م</div>
 
-      <form id="orderFormEl">
-        <div class="f-group">
-          <label for="govSelect">المحافظة</label>
-          <select id="govSelect" class="ctrl" required>
-            <option value="">اختر المحافظة</option>
-            <option value="القاهرة">القاهرة</option>
-            <option value="الجيزة">الجيزة</option>
-            <option value="الإسكندرية">الإسكندرية</option>
-            <option value="الدقهلية">الدقهلية</option>
-            <option value="البحر الأحمر">البحر الأحمر</option>
-            <option value="البحيرة">البحيرة</option>
-            <option value="الفيوم">الفيوم</option>
-            <option value="الغربية">الغربية</option>
-            <option value="الإسماعيلية">الإسماعيلية</option>
-            <option value="المنوفية">المنوفية</option>
-            <option value="المنيا">المنيا</option>
-            <option value="القليوبية">القليوبية</option>
-            <option value="الوادي الجديد">الوادي الجديد</option>
-            <option value="السويس">السويس</option>
-            <option value="أسوان">أسوان</option>
-            <option value="أسيوط">أسيوط</option>
-            <option value="بني سويف">بني سويف</option>
-            <option value="بورسعيد">بورسعيد</option>
-            <option value="دمياط">دمياط</option>
-            <option value="جنوب سيناء">جنوب سيناء</option>
-            <option value="كفر الشيخ">كفر الشيخ</option>
-            <option value="مطروح">مطروح</option>
-            <option value="الأقصر">الأقصر</option>
-            <option value="قنا">قنا</option>
-            <option value="شمال سيناء">شمال سيناء</option>
-            <option value="سوهاج">سوهاج</option>
-          </select>
-        </div>
-
-        <div class="two-col">
+        <form id="orderFormEl">
           <div class="f-group">
-            <label for="firstNameIn">الاسم الأول</label>
-            <input type="text" id="firstNameIn" class="ctrl" required />
+            <label for="govSelect">المحافظة</label>
+            <select id="govSelect" class="ctrl" required>
+              <option value="">اختر المحافظة</option>
+              <option value="القاهرة">القاهرة</option>
+              <option value="الجيزة">الجيزة</option>
+              <option value="الإسكندرية">الإسكندرية</option>
+              <option value="الدقهلية">الدقهلية</option>
+              <option value="البحر الأحمر">البحر الأحمر</option>
+              <option value="البحيرة">البحيرة</option>
+              <option value="الفيوم">الفيوم</option>
+              <option value="الغربية">الغربية</option>
+              <option value="الإسماعيلية">الإسماعيلية</option>
+              <option value="المنوفية">المنوفية</option>
+              <option value="المنيا">المنيا</option>
+              <option value="القليوبية">القليوبية</option>
+              <option value="الوادي الجديد">الوادي الجديد</option>
+              <option value="السويس">السويس</option>
+              <option value="أسوان">أسوان</option>
+              <option value="أسيوط">أسيوط</option>
+              <option value="بني سويف">بني سويف</option>
+              <option value="بورسعيد">بورسعيد</option>
+              <option value="دمياط">دمياط</option>
+              <option value="جنوب سيناء">جنوب سيناء</option>
+              <option value="كفر الشيخ">كفر الشيخ</option>
+              <option value="مطروح">مطروح</option>
+              <option value="الأقصر">الأقصر</option>
+              <option value="قنا">قنا</option>
+              <option value="شمال سيناء">شمال سيناء</option>
+              <option value="سوهاج">سوهاج</option>
+            </select>
           </div>
+
+          <div class="two-col">
+            <div class="f-group">
+              <label for="firstNameIn">الاسم الأول</label>
+              <input type="text" id="firstNameIn" class="ctrl" required />
+            </div>
+            <div class="f-group">
+              <label for="lastNameIn">الاسم الأخير</label>
+              <input type="text" id="lastNameIn" class="ctrl" required />
+            </div>
+          </div>
+
           <div class="f-group">
-            <label for="lastNameIn">الاسم الأخير</label>
-            <input type="text" id="lastNameIn" class="ctrl" required />
+            <label for="emailIn">البريد الإلكتروني</label>
+            <input type="email" id="emailIn" class="ctrl" required />
           </div>
-        </div>
 
-        <div class="f-group">
-          <label for="emailIn">البريد الإلكتروني</label>
-          <input type="email" id="emailIn" class="ctrl" required />
-        </div>
+          <div class="f-group">
+            <label for="addrIn">عنوان الشحن</label>
+            <input type="text" id="addrIn" class="ctrl" required />
+          </div>
 
-        <div class="f-group">
-          <label for="addrIn">عنوان الشحن</label>
-          <input type="text" id="addrIn" class="ctrl" required />
-        </div>
+          <div class="f-group">
+            <label for="phoneIn">رقم التواصل</label>
+            <input type="tel" id="phoneIn" class="ctrl" required />
+          </div>
 
-        <div class="f-group">
-          <label for="phoneIn">رقم التواصل</label>
-          <input type="tel" id="phoneIn" class="ctrl" required />
-        </div>
+          <div class="err-txt" id="formErrMsg"></div>
+          <div id="submitArea"></div>
+        </form>
+      </div>
 
-        <div class="err-txt" id="formErrMsg"></div>
-        <div id="submitArea"></div>
-      </form>
+      <div id="purchaseDoneView" style="display:none;">
+        <div class="success-box">
+          <div class="check-circle">&#10003;</div>
+          <div class="success-title">تم الشراء</div>
+          <p class="success-sub">تم استلام طلبك وإرساله بنجاح.</p>
+          <button type="button" class="done-btn" id="finishDoneBtn">حسناً</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -212,7 +230,7 @@
 
   <script>
     (function () {
-     TARGET_GMAIL = "yassinhossam@gmail.com";
+      var TARGET_GMAIL = "yassinhossam@gmail.com";
       var TARGET_WA = "201000153839";
       var SECRET_W_CODE = "YAZZO2026";
 
@@ -285,6 +303,7 @@
       var pendingAction = null;
       var cartList = [];
       var lastChannel = null;
+      var isSending = false;
 
       function buildArtwork(theme, label) {
         var svgNS = "http://www.w3.org/2000/svg";
@@ -662,7 +681,9 @@
           var gmBtn = document.createElement("button");
           gmBtn.type = "submit";
           gmBtn.className = "send-gm";
-          gmBtn.textContent = "إرسال طلب القطاعي (Gmail)";
+          gmBtn.id = "confirmRetailBtn";
+          gmBtn.textContent = isSending ? "جاري تأكيد الشراء..." : "تأكيد عملية الشراء";
+          gmBtn.disabled = isSending;
           gmBtn.addEventListener("click", function () {
             lastChannel = "gmail";
           });
@@ -673,7 +694,7 @@
           var waBtn = document.createElement("button");
           waBtn.type = "submit";
           waBtn.className = "send-wa";
-          waBtn.textContent = "إرسال طلب الجملة (واتساب)";
+          waBtn.textContent = "تأكيد طلب الجملة (واتساب)";
           waBtn.addEventListener("click", function () {
             lastChannel = "wa";
           });
@@ -681,18 +702,43 @@
         }
       }
 
+      function showPurchaseSuccess(removedKeys) {
+        var remaining = [];
+        for (var i = 0; i < cartList.length; i++) {
+          var skip = false;
+          for (var k = 0; k < removedKeys.length; k++) {
+            if (cartList[i].key === removedKeys[k]) {
+              skip = true;
+              break;
+            }
+          }
+          if (!skip) remaining.push(cartList[i]);
+        }
+        cartList = remaining;
+        renderCart();
+
+        document.getElementById("checkoutContent").style.display = "none";
+        document.getElementById("purchaseDoneView").style.display = "block";
+      }
+
       function openCartModal() {
         document.getElementById("formErrMsg").style.display = "none";
+        document.getElementById("checkoutContent").style.display = "block";
+        document.getElementById("purchaseDoneView").style.display = "none";
         document.getElementById("cartBox").classList.add("show");
         renderCart();
       }
 
       function closeCartModal() {
         document.getElementById("cartBox").classList.remove("show");
+        document.getElementById("checkoutContent").style.display = "block";
+        document.getElementById("purchaseDoneView").style.display = "none";
       }
 
       function handleOrderSubmit(e) {
         e.preventDefault();
+        if (isSending) return;
+
         var errEl = document.getElementById("formErrMsg");
         errEl.style.display = "none";
 
@@ -733,9 +779,11 @@
         }
 
         var selected = [];
+        var usedKeys = [];
         for (var i = 0; i < cartList.length; i++) {
           if (cartList[i].kind === (channel === "wa" ? "wholesale" : "retail")) {
             selected.push(cartList[i]);
+            usedKeys.push(cartList[i].key);
           }
         }
         if (selected.length === 0) return;
@@ -749,8 +797,7 @@
           lines.push((k + 1) + "- " + it.name + " [" + it.label + "] | الكمية: " + it.qty + " | السعر: " + sub + " ج.م");
         }
 
-        var bodyText =
-          "طلب جديد - YAZZO TOYS (" + (channel === "wa" ? "جملة" : "قطاعي") + ")\n" +
+        var orderDetailsText =
           "المحافظة: " + gov + "\n" +
           "الاسم: " + fn + " " + ln + "\n" +
           "البريد الإلكتروني: " + em + "\n" +
@@ -767,14 +814,54 @@
             errEl.style.display = "block";
             return;
           }
-          var mailUrl =
-            "mailto:" + TARGET_GMAIL +
-            "?subject=" + encodeURIComponent("طلب YAZZO TOYS - " + fn + " " + ln) +
-            "&body=" + encodeURIComponent(bodyText);
-          window.location.href = mailUrl;
+
+          isSending = true;
+          renderCart();
+
+          fetch("https://formsubmit.co/ajax/" + encodeURIComponent(TARGET_GMAIL), {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              _subject: "طلب جديد YAZZO TOYS - " + fn + " " + ln,
+              _replyto: em,
+              المحافظة: gov,
+              الاسم: fn + " " + ln,
+              البريد_الإلكتروني: em,
+              عنوان_الشحن: ad,
+              رقم_التواصل: ph,
+              الإجمالي: total + " ج.م",
+              تفاصيل_الطلب: orderDetailsText
+            })
+          })
+            .then(function (res) {
+              return res.json();
+            })
+            .then(function (data) {
+              isSending = false;
+              if (data && (data.success === "true" || data.success === true)) {
+                document.getElementById("orderFormEl").reset();
+                showPurchaseSuccess(usedKeys);
+              } else {
+                renderCart();
+                errEl.textContent = "تعذر إرسال الطلب حالياً، حاول مرة أخرى";
+                errEl.style.display = "block";
+              }
+            })
+            .catch(function () {
+              isSending = false;
+              renderCart();
+              errEl.textContent = "حدث خطأ في الاتصال، تأكد من الإنترنت وحاول مرة أخرى";
+              errEl.style.display = "block";
+            });
         } else if (channel === "wa") {
-          var waUrl = "https://wa.me/" + TARGET_WA + "?text=" + encodeURIComponent(bodyText);
+          var waText = "طلب جملة جديد - YAZZO TOYS\n" + orderDetailsText;
+          var waUrl = "https://wa.me/" + TARGET_WA + "?text=" + encodeURIComponent(waText);
           window.open(waUrl, "_blank");
+          document.getElementById("orderFormEl").reset();
+          showPurchaseSuccess(usedKeys);
         }
       }
 
@@ -801,6 +888,7 @@
       document.getElementById("submitCodeBtn").addEventListener("click", verifyCode);
       document.getElementById("closeCartBtn").addEventListener("click", closeCartModal);
       document.getElementById("orderFormEl").addEventListener("submit", handleOrderSubmit);
+      document.getElementById("finishDoneBtn").addEventListener("click", closeCartModal);
 
       updateModeButtons();
       updateCatButtons();
