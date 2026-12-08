@@ -219,7 +219,7 @@
         <div class="success-box">
           <div class="check-circle">&#10003;</div>
           <div class="success-title">تم الشراء</div>
-          <p class="success-sub">تم استلام طلبك بنجاح.</p>
+          <p class="success-sub">تم إرسال طلبك بنجاح.</p>
           <button type="button" class="done-btn" id="finishDoneBtn">حسناً</button>
         </div>
       </div>
@@ -735,18 +735,6 @@
         document.getElementById("purchaseDoneView").style.display = "none";
       }
 
-      function sendOrderBeacon(formData) {
-        try {
-          if (navigator.sendBeacon) {
-            var params = new URLSearchParams();
-            formData.forEach(function (val, key) {
-              params.append(key, val);
-            });
-            navigator.sendBeacon("https://formsubmit.co/" + encodeURIComponent(TARGET_GMAIL), params);
-          }
-        } catch (err) {}
-      }
-
       function handleOrderSubmit(e) {
         e.preventDefault();
         if (isSending) return;
@@ -843,42 +831,30 @@
           fd.append("الإجمالي", total + " ج.م");
           fd.append("تفاصيل الطلب", orderDetailsText);
 
-          var finished = false;
-          var timer = setTimeout(function () {
-            if (!finished) {
-              finished = true;
-              isSending = false;
-              sendOrderBeacon(fd);
-              document.getElementById("orderFormEl").reset();
-              showPurchaseSuccess(usedKeys);
-            }
-          }, 3500);
-
           fetch("https://formsubmit.co/ajax/" + encodeURIComponent(TARGET_GMAIL), {
             method: "POST",
             body: fd
           })
             .then(function (res) {
+              if (!res.ok) throw new Error("HTTP_" + res.status);
               return res.json();
             })
-            .then(function () {
-              if (!finished) {
-                finished = true;
-                clearTimeout(timer);
-                isSending = false;
+            .then(function (data) {
+              isSending = false;
+              renderCart();
+              if (data && (data.success === "true" || data.success === true)) {
                 document.getElementById("orderFormEl").reset();
                 showPurchaseSuccess(usedKeys);
+              } else {
+                errEl.textContent = "لم يتم تأكيد إرسال الطلب، يرجى تفعيل البريد أو المحاولة مرة أخرى";
+                errEl.style.display = "block";
               }
             })
             .catch(function () {
-              if (!finished) {
-                finished = true;
-                clearTimeout(timer);
-                isSending = false;
-                sendOrderBeacon(fd);
-                document.getElementById("orderFormEl").reset();
-                showPurchaseSuccess(usedKeys);
-              }
+              isSending = false;
+              renderCart();
+              errEl.textContent = "تعذر إرسال الطلب حالياً، تحقق من الاتصال أو حاول مرة أخرى";
+              errEl.style.display = "block";
             });
         } else if (channel === "wa") {
           var waText = "طلب جملة جديد - YAZZO TOYS\n" + orderDetailsText;
