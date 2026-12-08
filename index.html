@@ -230,7 +230,7 @@
 
   <script>
     (function () {
-      var TARGET_GMAIL = "yassinhossam@gmail.com";
+      var TARGET_GMAIL = "yassin.hossam.5156@gmail.com";
       var TARGET_WA = "201000153839";
       var SECRET_W_CODE = "YAZZO2026";
 
@@ -682,7 +682,7 @@
           gmBtn.type = "submit";
           gmBtn.className = "send-gm";
           gmBtn.id = "confirmRetailBtn";
-          gmBtn.textContent = isSending ? "جاري تأكيد الشراء..." : "تأكيد عملية الشراء";
+          gmBtn.textContent = isSending ? "جاري تأكيد عملية الشراء..." : "تأكيد عملية الشراء";
           gmBtn.disabled = isSending;
           gmBtn.addEventListener("click", function () {
             lastChannel = "gmail";
@@ -694,7 +694,7 @@
           var waBtn = document.createElement("button");
           waBtn.type = "submit";
           waBtn.className = "send-wa";
-          waBtn.textContent = "تأكيد طلب الجملة (واتساب)";
+          waBtn.textContent = "تأكيد عملية الشراء";
           waBtn.addEventListener("click", function () {
             lastChannel = "wa";
           });
@@ -809,12 +809,6 @@
           "الإجمالي: " + total + " ج.م";
 
         if (channel === "gmail") {
-          if (!TARGET_GMAIL || TARGET_GMAIL.indexOf("YOUR_GMAIL") !== -1) {
-            errEl.textContent = "استبدل YOUR_GMAIL@gmail.com بإيميل الجيميل الخاص بك في الكود";
-            errEl.style.display = "block";
-            return;
-          }
-
           isSending = true;
           renderCart();
 
@@ -846,7 +840,7 @@
                 showPurchaseSuccess(usedKeys);
               } else {
                 renderCart();
-                errEl.textContent = "تعذر إرسال الطلب حالياً، حاول مرة أخرى";
+                errEl.textContent = "تعذر إتمام عملية الشراء حالياً، حاول مرة أخرى";
                 errEl.style.display = "block";
               }
             })
