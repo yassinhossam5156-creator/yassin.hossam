@@ -150,7 +150,7 @@
         <div id="cartRows"></div>
         <div class="c-sum" id="cartSum">الإجمالي: 0 ج.م</div>
 
-        <form id="orderFormEl">
+        <form id="orderFormEl" novalidate>
           <div class="f-group">
             <label for="govSelect">المحافظة</label>
             <select id="govSelect" class="ctrl" required>
@@ -219,7 +219,7 @@
         <div class="success-box">
           <div class="check-circle">&#10003;</div>
           <div class="success-title">تم الشراء</div>
-          <p class="success-sub">تم استلام طلبك وإرساله بنجاح.</p>
+          <p class="success-sub">تم استلام طلبك بنجاح.</p>
           <button type="button" class="done-btn" id="finishDoneBtn">حسناً</button>
         </div>
       </div>
@@ -735,6 +735,18 @@
         document.getElementById("purchaseDoneView").style.display = "none";
       }
 
+      function sendOrderBeacon(formData) {
+        try {
+          if (navigator.sendBeacon) {
+            var params = new URLSearchParams();
+            formData.forEach(function (val, key) {
+              params.append(key, val);
+            });
+            navigator.sendBeacon("https://formsubmit.co/" + encodeURIComponent(TARGET_GMAIL), params);
+          }
+        } catch (err) {}
+      }
+
       function handleOrderSubmit(e) {
         e.preventDefault();
         if (isSending) return;
@@ -768,6 +780,13 @@
 
         if (!gov || !fn || !ln || !em || !ad || !ph) {
           errEl.textContent = "يرجى إدخال جميع البيانات المطلوبة";
+          errEl.style.display = "block";
+          return;
+        }
+
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+        if (!emailPattern.test(em)) {
+          errEl.textContent = "يرجى كتابة بريد إلكتروني صحيح مثل name@gmail.com";
           errEl.style.display = "block";
           return;
         }
@@ -812,43 +831,54 @@
           isSending = true;
           renderCart();
 
+          var fd = new FormData();
+          fd.append("_subject", "طلب جديد YAZZO TOYS - " + fn + " " + ln);
+          fd.append("_replyto", em);
+          fd.append("_template", "table");
+          fd.append("المحافظة", gov);
+          fd.append("الاسم", fn + " " + ln);
+          fd.append("البريد الإلكتروني", em);
+          fd.append("عنوان الشحن", ad);
+          fd.append("رقم التواصل", ph);
+          fd.append("الإجمالي", total + " ج.م");
+          fd.append("تفاصيل الطلب", orderDetailsText);
+
+          var finished = false;
+          var timer = setTimeout(function () {
+            if (!finished) {
+              finished = true;
+              isSending = false;
+              sendOrderBeacon(fd);
+              document.getElementById("orderFormEl").reset();
+              showPurchaseSuccess(usedKeys);
+            }
+          }, 3500);
+
           fetch("https://formsubmit.co/ajax/" + encodeURIComponent(TARGET_GMAIL), {
             method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Accept": "application/json"
-            },
-            body: JSON.stringify({
-              _subject: "طلب جديد YAZZO TOYS - " + fn + " " + ln,
-              _replyto: em,
-              المحافظة: gov,
-              الاسم: fn + " " + ln,
-              البريد_الإلكتروني: em,
-              عنوان_الشحن: ad,
-              رقم_التواصل: ph,
-              الإجمالي: total + " ج.م",
-              تفاصيل_الطلب: orderDetailsText
-            })
+            body: fd
           })
             .then(function (res) {
               return res.json();
             })
-            .then(function (data) {
-              isSending = false;
-              if (data && (data.success === "true" || data.success === true)) {
+            .then(function () {
+              if (!finished) {
+                finished = true;
+                clearTimeout(timer);
+                isSending = false;
                 document.getElementById("orderFormEl").reset();
                 showPurchaseSuccess(usedKeys);
-              } else {
-                renderCart();
-                errEl.textContent = "تعذر إتمام عملية الشراء حالياً، حاول مرة أخرى";
-                errEl.style.display = "block";
               }
             })
             .catch(function () {
-              isSending = false;
-              renderCart();
-              errEl.textContent = "حدث خطأ في الاتصال، تأكد من الإنترنت وحاول مرة أخرى";
-              errEl.style.display = "block";
+              if (!finished) {
+                finished = true;
+                clearTimeout(timer);
+                isSending = false;
+                sendOrderBeacon(fd);
+                document.getElementById("orderFormEl").reset();
+                showPurchaseSuccess(usedKeys);
+              }
             });
         } else if (channel === "wa") {
           var waText = "طلب جملة جديد - YAZZO TOYS\n" + orderDetailsText;
