@@ -44,7 +44,6 @@
       width: 100%;
       padding: 9px 12px;
       border: 1.5px solid #ffffff;
-      border-radius: 0 10px 10px 0;
       font-size: 14px;
       outline: none;
       background: #ffffff;
@@ -54,12 +53,16 @@
       background: #fb923c;
       color: #ffffff;
       border: 1.5px solid #ffffff;
-      border-right: none;
       padding: 0 16px;
       font-weight: bold;
-      border-radius: 10px 0 0 10px;
       cursor: pointer;
     }
+
+    html[dir="rtl"] .search-row input { border-radius: 0 10px 10px 0; }
+    html[dir="rtl"] .search-row button { border-radius: 10px 0 0 10px; border-right: none; }
+    html[dir="ltr"] .search-row input { border-radius: 10px 0 0 10px; }
+    html[dir="ltr"] .search-row button { border-radius: 0 10px 10px 0; border-left: none; }
+
     .cart-top-btn {
       background: #ffffff;
       color: #0c4a6e;
@@ -90,9 +93,10 @@
       background: rgba(255, 255, 255, 0.88);
       padding: 4px 12px;
       border-radius: 14px;
-      margin-right: auto;
       font-weight: bold;
     }
+    html[dir="rtl"] .w-status { margin-right: auto; }
+    html[dir="ltr"] .w-status { margin-left: auto; }
 
     .banner {
       background: linear-gradient(135deg, #fef9c3 0%, #e0f2fe 50%, #dcfce7 100%);
@@ -264,32 +268,21 @@
         <input type="text" id="qInput" placeholder="ابحث عن لعبة..." />
         <button type="button" id="searchBtn">بحث</button>
       </div>
-      <button type="button" class="cart-top-btn" id="openCartTopBtn">السلة (<span id="cCount">0</span>)</button>
+      <button type="button" class="cart-top-btn" id="openCartTopBtn"><span id="cartBtnLabel">السلة</span> (<span id="cCount">0</span>)</button>
     </div>
 
-    <div class="nav-modes">
-      <button type="button" class="mode-btn active" data-mode="all">الكل</button>
-      <button type="button" class="mode-btn" data-mode="retail">قطاعي</button>
-      <button type="button" class="mode-btn w-btn" data-mode="wholesale">جملة</button>
-      <span class="w-status" id="wStatusText">الجملة مغلقة بكود</span>
-    </div>
+    <div class="nav-modes" id="modesBar"></div>
   </header>
 
   <section class="banner">
     <img src="Yazzo%20Toys%20Boy%20and%20Teddy%20Logo.png" alt="YAZZO TOYS" class="banner-logo" />
-    <p>متجر ألعاب أطفال — بيع قطاعي وجملة لجميع محافظات مصر</p>
+    <p id="bannerSub">متجر ألعاب أطفال — بيع قطاعي وجملة لجميع محافظات مصر</p>
   </section>
 
   <main class="wrap">
     <div class="bar-top">
       <h2 id="secHeading">المنتجات</h2>
-      <div class="cats" id="catsBar">
-        <button type="button" class="cat-btn active" data-cat="الكل">الكل</button>
-        <button type="button" class="cat-btn" data-cat="سيارات">سيارات</button>
-        <button type="button" class="cat-btn" data-cat="عرايس">عرايس</button>
-        <button type="button" class="cat-btn" data-cat="تعليمية">تعليمية</button>
-        <button type="button" class="cat-btn" data-cat="حركية">حركية</button>
-      </div>
+      <div class="cats" id="catsBar"></div>
     </div>
 
     <div class="grid" id="itemsGrid"></div>
@@ -298,23 +291,23 @@
   <div class="overlay" id="codeBox">
     <div class="box">
       <div class="box-hdr">
-        <h3>إدخال كود الجملة</h3>
+        <h3 id="codeModalTitle">إدخال كود الجملة</h3>
         <button type="button" class="x-btn" id="closeCodeBtn">&times;</button>
       </div>
       <div class="f-group">
-        <label for="codeField">كود الجملة</label>
+        <label for="codeField" id="codeFieldLabel">كود الجملة</label>
         <input type="text" id="codeField" class="ctrl" placeholder="اكتب كود الجملة" />
       </div>
       <div class="err-txt" id="codeErrMsg">الكود غير صحيح، حاول مرة أخرى</div>
       <button type="button" class="code-ok-btn" id="submitCodeBtn">تفعيل الجملة</button>
-      <a href="https://wa.me/201000153839?text=طلب%20كود%20الجملة%20-%20YAZZO%20TOYS" target="_blank" rel="noopener" class="code-req-link">طلب كود الجملة عبر واتساب</a>
+      <a href="https://wa.me/201000153839?text=طلب%20كود%20الجملة%20-%20YAZZO%20TOYS" target="_blank" rel="noopener" class="code-req-link" id="reqCodeLink">طلب كود الجملة عبر واتساب</a>
     </div>
   </div>
 
   <div class="overlay" id="cartBox">
     <div class="box">
       <div class="box-hdr">
-        <h3>إتمام الطلب</h3>
+        <h3 id="cartModalTitle">إتمام الطلب</h3>
         <button type="button" class="x-btn" id="closeCartBtn">&times;</button>
       </div>
 
@@ -324,61 +317,33 @@
 
         <form id="orderFormEl" novalidate>
           <div class="f-group">
-            <label for="govSelect">المحافظة</label>
-            <select id="govSelect" class="ctrl" required>
-              <option value="">اختر المحافظة</option>
-              <option value="القاهرة">القاهرة</option>
-              <option value="الجيزة">الجيزة</option>
-              <option value="الإسكندرية">الإسكندرية</option>
-              <option value="الدقهلية">الدقهلية</option>
-              <option value="البحر الأحمر">البحر الأحمر</option>
-              <option value="البحيرة">البحيرة</option>
-              <option value="الفيوم">الفيوم</option>
-              <option value="الغربية">الغربية</option>
-              <option value="الإسماعيلية">الإسماعيلية</option>
-              <option value="المنوفية">المنوفية</option>
-              <option value="المنيا">المنيا</option>
-              <option value="القليوبية">القليوبية</option>
-              <option value="الوادي الجديد">الوادي الجديد</option>
-              <option value="السويس">السويس</option>
-              <option value="أسوان">أسوان</option>
-              <option value="أسيوط">أسيوط</option>
-              <option value="بني سويف">بني سويف</option>
-              <option value="بورسعيد">بورسعيد</option>
-              <option value="دمياط">دمياط</option>
-              <option value="جنوب سيناء">جنوب سيناء</option>
-              <option value="كفر الشيخ">كفر الشيخ</option>
-              <option value="مطروح">مطروح</option>
-              <option value="الأقصر">الأقصر</option>
-              <option value="قنا">قنا</option>
-              <option value="شمال سيناء">شمال سيناء</option>
-              <option value="سوهاج">سوهاج</option>
-            </select>
+            <label for="govSelect" id="govLabel">المحافظة</label>
+            <select id="govSelect" class="ctrl" required></select>
           </div>
 
           <div class="two-col">
             <div class="f-group">
-              <label for="firstNameIn">الاسم الأول</label>
+              <label for="firstNameIn" id="fnLabel">الاسم الأول</label>
               <input type="text" id="firstNameIn" class="ctrl" required />
             </div>
             <div class="f-group">
-              <label for="lastNameIn">الاسم الأخير</label>
+              <label for="lastNameIn" id="lnLabel">الاسم الأخير</label>
               <input type="text" id="lastNameIn" class="ctrl" required />
             </div>
           </div>
 
           <div class="f-group">
-            <label for="emailIn">البريد الإلكتروني</label>
+            <label for="emailIn" id="emLabel">البريد الإلكتروني</label>
             <input type="email" id="emailIn" class="ctrl" required />
           </div>
 
           <div class="f-group">
-            <label for="addrIn">عنوان الشحن</label>
+            <label for="addrIn" id="adLabel">عنوان الشحن</label>
             <input type="text" id="addrIn" class="ctrl" required />
           </div>
 
           <div class="f-group">
-            <label for="phoneIn">رقم التواصل</label>
+            <label for="phoneIn" id="phLabel">رقم التواصل</label>
             <input type="tel" id="phoneIn" class="ctrl" required />
           </div>
 
@@ -390,15 +355,15 @@
       <div id="purchaseDoneView" style="display:none;">
         <div class="success-box">
           <div class="check-circle">&#10003;</div>
-          <div class="success-title">تم الشراء</div>
-          <p class="success-sub">تم تأكيد عملية الشراء بنجاح.</p>
+          <div class="success-title" id="doneTitle">تم الشراء</div>
+          <p class="success-sub" id="doneSub">تم تأكيد عملية الشراء بنجاح.</p>
           <button type="button" class="done-btn" id="finishDoneBtn">حسناً</button>
         </div>
       </div>
     </div>
   </div>
 
-  <footer>YAZZO TOYS — جميع الحقوق محفوظة</footer>
+  <footer id="footerTxt">YAZZO TOYS — جميع الحقوق محفوظة</footer>
 
   <script>
     (function () {
@@ -406,12 +371,185 @@
       var TARGET_WA = "201000153839";
       var SECRET_W_CODE = "YAZZO2026";
 
+      function detectDeviceLang() {
+        var langs = [];
+        if (navigator.languages && navigator.languages.length) {
+          langs = navigator.languages;
+        } else if (navigator.language) {
+          langs = [navigator.language];
+        } else if (navigator.userLanguage) {
+          langs = [navigator.userLanguage];
+        }
+        for (var i = 0; i < langs.length; i++) {
+          var l = String(langs[i] || "").toLowerCase();
+          if (l.indexOf("en") === 0) return "en";
+          if (l.indexOf("ar") === 0) return "ar";
+        }
+        return "ar";
+      }
+
+      var lang = detectDeviceLang();
+
+      var i18n = {
+        ar: {
+          dir: "rtl",
+          searchPlaceholder: "ابحث عن لعبة...",
+          searchBtn: "بحث",
+          cartBtn: "السلة",
+          modeAll: "الكل",
+          modeRetail: "قطاعي",
+          modeWholesale: "جملة",
+          wLockedStatus: "الجملة مغلقة بكود",
+          wUnlockedStatus: "الجملة مفعّلة",
+          bannerSub: "متجر ألعاب أطفال — بيع قطاعي وجملة لجميع محافظات مصر",
+          headingAll: "جميع المنتجات",
+          headingRetail: "منتجات القطاعي",
+          headingWholesale: "منتجات الجملة",
+          catAll: "الكل",
+          catCars: "سيارات",
+          catDolls: "عرايس",
+          catEdu: "تعليمية",
+          catActive: "حركية",
+          retailPriceLbl: "سعر القطاعي:",
+          wholesalePriceLbl: "جملة (أقل كمية {min}):",
+          lockNote: "أدخل كود الجملة لإظهار أسعار الجملة",
+          buyBtn: "شراء",
+          orderWholesaleBtn: "طلب جملة ({min})",
+          emptyProducts: "لا توجد منتجات مطابقة للاختيار الحالي",
+          codeModalTitle: "إدخال كود الجملة",
+          codeFieldLabel: "كود الجملة",
+          codeFieldPlaceholder: "اكتب كود الجملة",
+          codeErrMsg: "الكود غير صحيح، حاول مرة أخرى",
+          submitCodeBtn: "تفعيل الجملة",
+          reqCodeLink: "طلب كود الجملة عبر واتساب",
+          cartModalTitle: "إتمام الطلب",
+          emptyCart: "السلة فارغة حالياً",
+          totalLbl: "الإجمالي:",
+          currency: "ج.م",
+          retailLabel: "قطاعي",
+          wholesaleLabel: "جملة",
+          deleteBtn: "حذف",
+          confirmOrderBtn: "تأكيد عملية الشراء",
+          govLabel: "المحافظة",
+          govChoose: "اختر المحافظة",
+          fnLabel: "الاسم الأول",
+          lnLabel: "الاسم الأخير",
+          emLabel: "البريد الإلكتروني",
+          adLabel: "عنوان الشحن",
+          phLabel: "رقم التواصل",
+          errAddFirst: "يرجى إضافة منتج إلى السلة أولاً",
+          errMissing: "يرجى إدخال جميع البيانات المطلوبة",
+          errEmail: "يرجى كتابة بريد إلكتروني صحيح مثل name@gmail.com",
+          doneTitle: "تم الشراء",
+          doneSub: "تم تأكيد عملية الشراء بنجاح.",
+          doneBtn: "حسناً",
+          footerTxt: "YAZZO TOYS — جميع الحقوق محفوظة"
+        },
+        en: {
+          dir: "ltr",
+          searchPlaceholder: "Search for a toy...",
+          searchBtn: "Search",
+          cartBtn: "Cart",
+          modeAll: "All",
+          modeRetail: "Retail",
+          modeWholesale: "Wholesale",
+          wLockedStatus: "Wholesale locked by code",
+          wUnlockedStatus: "Wholesale unlocked",
+          bannerSub: "Kids Toy Store — Retail & Wholesale across Egypt",
+          headingAll: "All Products",
+          headingRetail: "Retail Products",
+          headingWholesale: "Wholesale Products",
+          catAll: "All",
+          catCars: "Cars",
+          catDolls: "Dolls",
+          catEdu: "Educational",
+          catActive: "Active",
+          retailPriceLbl: "Retail Price:",
+          wholesalePriceLbl: "Wholesale (Min {min}):",
+          lockNote: "Enter wholesale code to view wholesale prices",
+          buyBtn: "Buy",
+          orderWholesaleBtn: "Order Wholesale ({min})",
+          emptyProducts: "No products match the current selection",
+          codeModalTitle: "Enter Wholesale Code",
+          codeFieldLabel: "Wholesale Code",
+          codeFieldPlaceholder: "Enter wholesale code",
+          codeErrMsg: "Invalid code, please try again",
+          submitCodeBtn: "Unlock Wholesale",
+          reqCodeLink: "Request wholesale code on WhatsApp",
+          cartModalTitle: "Checkout",
+          emptyCart: "Your cart is currently empty",
+          totalLbl: "Total:",
+          currency: "EGP",
+          retailLabel: "Retail",
+          wholesaleLabel: "Wholesale",
+          deleteBtn: "Remove",
+          confirmOrderBtn: "Confirm Purchase",
+          govLabel: "Governorate",
+          govChoose: "Select governorate",
+          fnLabel: "First Name",
+          lnLabel: "Last Name",
+          emLabel: "Email",
+          adLabel: "Shipping Address",
+          phLabel: "Phone Number",
+          errAddFirst: "Please add an item to the cart first",
+          errMissing: "Please fill in all required fields",
+          errEmail: "Please enter a valid email such as name@gmail.com",
+          doneTitle: "Order Confirmed",
+          doneSub: "Your purchase has been confirmed successfully.",
+          doneBtn: "OK",
+          footerTxt: "YAZZO TOYS — All rights reserved"
+        }
+      };
+
+      var t = i18n[lang] || i18n.ar;
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      var governorates = [
+        { ar: "القاهرة", en: "Cairo" },
+        { ar: "الجيزة", en: "Giza" },
+        { ar: "الإسكندرية", en: "Alexandria" },
+        { ar: "الدقهلية", en: "Dakahlia" },
+        { ar: "البحر الأحمر", en: "Red Sea" },
+        { ar: "البحيرة", en: "Beheira" },
+        { ar: "الفيوم", en: "Fayoum" },
+        { ar: "الغربية", en: "Gharbia" },
+        { ar: "الإسماعيلية", en: "Ismailia" },
+        { ar: "المنوفية", en: "Monufia" },
+        { ar: "المنيا", en: "Minya" },
+        { ar: "القليوبية", en: "Qalyubia" },
+        { ar: "الوادي الجديد", en: "New Valley" },
+        { ar: "السويس", en: "Suez" },
+        { ar: "أسوان", en: "Aswan" },
+        { ar: "أسيوط", en: "Assiut" },
+        { ar: "بني سويف", en: "Beni Suef" },
+        { ar: "بورسعيد", en: "Port Said" },
+        { ar: "دمياط", en: "Damietta" },
+        { ar: "جنوب سيناء", en: "South Sinai" },
+        { ar: "كفر الشيخ", en: "Kafr El Sheikh" },
+        { ar: "مطروح", en: "Matrouh" },
+        { ar: "الأقصر", en: "Luxor" },
+        { ar: "قنا", en: "Qena" },
+        { ar: "شمال سيناء", en: "North Sinai" },
+        { ar: "سوهاج", en: "Sohag" }
+      ];
+
+      var categories = [
+        { key: "all", ar: "الكل", en: "All", label: t.catAll },
+        { key: "cars", ar: "سيارات", en: "Cars", label: t.catCars },
+        { key: "dolls", ar: "عرايس", en: "Dolls", label: t.catDolls },
+        { key: "edu", ar: "تعليمية", en: "Educational", label: t.catEdu },
+        { key: "active", ar: "حركية", en: "Active", label: t.catActive }
+      ];
+
       var catalog = [
         {
           id: 1,
-          name: "سيارة سباق ريموت شحن",
-          cat: "سيارات",
-          desc: "سيارة سريعة بريموت تحكم وبطارية قابلة للشحن ومصابيح أمامية.",
+          catKey: "cars",
+          nameAr: "سيارة سباق ريموت شحن",
+          nameEn: "Rechargeable RC Racing Car",
+          descAr: "سيارة سريعة بريموت تحكم وبطارية قابلة للشحن ومصابيح أمامية.",
+          descEn: "Fast remote-control car with rechargeable battery and headlights.",
           retail: 600,
           wholesale: 470,
           minW: 6,
@@ -419,9 +557,11 @@
         },
         {
           id: 2,
-          name: "عروسة أميرة وإكسسوارات",
-          cat: "عرايس",
-          desc: "عروسة بتفاصيل جميلة مع فستان إضافي ومشط وحقيبة صغيرة.",
+          catKey: "dolls",
+          nameAr: "عروسة أميرة وإكسسوارات",
+          nameEn: "Princess Doll & Accessories Set",
+          descAr: "عروسة بتفاصيل جميلة مع فستان إضافي ومشط وحقيبة صغيرة.",
+          descEn: "Cute doll with an extra dress, comb, and mini bag.",
           retail: 280,
           wholesale: 210,
           minW: 6,
@@ -429,9 +569,11 @@
         },
         {
           id: 3,
-          name: "مكعبات بناء تعليمية 120 قطعة",
-          cat: "تعليمية",
-          desc: "مكعبات ملونة آمنة لتنمية الابتكار والتركيز لدى الأطفال.",
+          catKey: "edu",
+          nameAr: "مكعبات بناء تعليمية 120 قطعة",
+          nameEn: "Educational Building Blocks 120 pcs",
+          descAr: "مكعبات ملونة آمنة لتنمية الابتكار والتركيز لدى الأطفال.",
+          descEn: "Safe colorful blocks to boost creativity and focus in kids.",
           retail: 220,
           wholesale: 160,
           minW: 12,
@@ -439,9 +581,11 @@
         },
         {
           id: 4,
-          name: "سكوتر أطفال 3 عجلات مضيء",
-          cat: "حركية",
-          desc: "سكوتر ثابت بثلاث عجلات بإضاءة مع ارتفاع قابل للتعديل.",
+          catKey: "active",
+          nameAr: "سكوتر أطفال 3 عجلات مضيء",
+          nameEn: "LED 3-Wheel Kids Scooter",
+          descAr: "سكوتر ثابت بثلاث عجلات بإضاءة مع ارتفاع قابل للتعديل.",
+          descEn: "Stable 3-wheel scooter with LED wheels and adjustable height.",
           retail: 650,
           wholesale: 510,
           minW: 4,
@@ -449,9 +593,11 @@
         },
         {
           id: 5,
-          name: "عروسة بيت الدمية وأثاث",
-          cat: "عرايس",
-          desc: "طقم عروسة مع قطع أثاث مصغرة للعب التخيلي الممتع.",
+          catKey: "dolls",
+          nameAr: "عروسة بيت الدمية وأثاث",
+          nameEn: "Dollhouse & Mini Furniture Set",
+          descAr: "طقم عروسة مع قطع أثاث مصغرة للعب التخيلي الممتع.",
+          descEn: "Doll playset with mini furniture pieces for imaginative play.",
           retail: 310,
           wholesale: 235,
           minW: 6,
@@ -459,9 +605,11 @@
         },
         {
           id: 6,
-          name: "سيارة جيب دفع رباعي كبيرة",
-          cat: "سيارات",
-          desc: "سيارة جيب بإطارات قوية مناسبة للعب الداخلي والخارجي.",
+          catKey: "cars",
+          nameAr: "سيارة جيب دفع رباعي كبيرة",
+          nameEn: "Heavy Duty 4x4 Off-Road Jeep",
+          descAr: "سيارة جيب بإطارات قوية مناسبة للعب الداخلي والخارجي.",
+          descEn: "Sturdy 4x4 jeep with strong wheels for indoor and outdoor play.",
           retail: 420,
           wholesale: 325,
           minW: 6,
@@ -470,11 +618,110 @@
       ];
 
       var viewMode = "all";
-      var catFilter = "الكل";
+      var catFilter = "all";
       var wUnlocked = false;
       var pendingAction = null;
       var cartList = [];
       var lastChannel = null;
+
+      function getCatLabel(catKey) {
+        for (var i = 0; i < categories.length; i++) {
+          if (categories[i].key === catKey) return categories[i].label;
+        }
+        return "";
+      }
+
+      function getProdName(p) {
+        return (lang === "en") ? p.nameEn : p.nameAr;
+      }
+
+      function getProdDesc(p) {
+        return (lang === "en") ? p.descEn : p.descAr;
+      }
+
+      function applyStaticTranslations() {
+        document.getElementById("qInput").placeholder = t.searchPlaceholder;
+        document.getElementById("searchBtn").textContent = t.searchBtn;
+        document.getElementById("cartBtnLabel").textContent = t.cartBtn;
+        document.getElementById("bannerSub").textContent = t.bannerSub;
+        document.getElementById("codeModalTitle").textContent = t.codeModalTitle;
+        document.getElementById("codeFieldLabel").textContent = t.codeFieldLabel;
+        document.getElementById("codeField").placeholder = t.codeFieldPlaceholder;
+        document.getElementById("codeErrMsg").textContent = t.codeErrMsg;
+        document.getElementById("submitCodeBtn").textContent = t.submitCodeBtn;
+        document.getElementById("reqCodeLink").textContent = t.reqCodeLink;
+        document.getElementById("cartModalTitle").textContent = t.cartModalTitle;
+        document.getElementById("govLabel").textContent = t.govLabel;
+        document.getElementById("fnLabel").textContent = t.fnLabel;
+        document.getElementById("lnLabel").textContent = t.lnLabel;
+        document.getElementById("emLabel").textContent = t.emLabel;
+        document.getElementById("adLabel").textContent = t.adLabel;
+        document.getElementById("phLabel").textContent = t.phLabel;
+        document.getElementById("doneTitle").textContent = t.doneTitle;
+        document.getElementById("doneSub").textContent = t.doneSub;
+        document.getElementById("finishDoneBtn").textContent = t.doneBtn;
+        document.getElementById("footerTxt").textContent = t.footerTxt;
+
+        var govSelect = document.getElementById("govSelect");
+        govSelect.innerHTML = "";
+        var opt0 = document.createElement("option");
+        opt0.value = "";
+        opt0.textContent = t.govChoose;
+        govSelect.appendChild(opt0);
+
+        for (var g = 0; g < governorates.length; g++) {
+          var opt = document.createElement("option");
+          opt.value = (lang === "en") ? governorates[g].en : governorates[g].ar;
+          opt.textContent = (lang === "en") ? governorates[g].en : governorates[g].ar;
+          govSelect.appendChild(opt);
+        }
+
+        var modesBar = document.getElementById("modesBar");
+        modesBar.innerHTML = "";
+
+        var modeDefs = [
+          { mode: "all", text: t.modeAll, extraClass: "" },
+          { mode: "retail", text: t.modeRetail, extraClass: "" },
+          { mode: "wholesale", text: t.modeWholesale, extraClass: " w-btn" }
+        ];
+
+        for (var m = 0; m < modeDefs.length; m++) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "mode-btn" + modeDefs[m].extraClass;
+          b.setAttribute("data-mode", modeDefs[m].mode);
+          b.textContent = modeDefs[m].text;
+          (function (md) {
+            b.addEventListener("click", function () {
+              switchMode(md);
+            });
+          })(modeDefs[m].mode);
+          modesBar.appendChild(b);
+        }
+
+        var st = document.createElement("span");
+        st.className = "w-status";
+        st.id = "wStatusText";
+        modesBar.appendChild(st);
+
+        var catsBar = document.getElementById("catsBar");
+        catsBar.innerHTML = "";
+        for (var c = 0; c < categories.length; c++) {
+          var cb = document.createElement("button");
+          cb.type = "button";
+          cb.className = "cat-btn";
+          cb.setAttribute("data-cat", categories[c].key);
+          cb.textContent = categories[c].label;
+          (function (ck) {
+            cb.addEventListener("click", function () {
+              catFilter = ck;
+              updateCatButtons();
+              renderProducts();
+            });
+          })(categories[c].key);
+          catsBar.appendChild(cb);
+        }
+      }
 
       function elSvg(tag, attrs) {
         var el = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -533,12 +780,12 @@
           }
         }
         var headingMap = {
-          all: "جميع المنتجات",
-          retail: "منتجات القطاعي",
-          wholesale: "منتجات الجملة"
+          all: t.headingAll,
+          retail: t.headingRetail,
+          wholesale: t.headingWholesale
         };
-        document.getElementById("secHeading").textContent = headingMap[viewMode] || "المنتجات";
-        document.getElementById("wStatusText").textContent = wUnlocked ? "الجملة مفعّلة" : "الجملة مغلقة بكود";
+        document.getElementById("secHeading").textContent = headingMap[viewMode] || t.headingAll;
+        document.getElementById("wStatusText").textContent = wUnlocked ? t.wUnlockedStatus : t.wLockedStatus;
       }
 
       function updateCatButtons() {
@@ -604,12 +851,16 @@
 
         for (var i = 0; i < catalog.length; i++) {
           var p = catalog[i];
-          var matchCat = (catFilter === "الكل" || p.cat === catFilter);
+          var catLabel = getCatLabel(p.catKey);
+          var prodName = getProdName(p);
+          var prodDesc = getProdDesc(p);
+
+          var matchCat = (catFilter === "all" || p.catKey === catFilter);
           var matchQ = (
             q === "" ||
-            p.name.toLowerCase().indexOf(q) !== -1 ||
-            p.cat.toLowerCase().indexOf(q) !== -1 ||
-            p.desc.toLowerCase().indexOf(q) !== -1
+            prodName.toLowerCase().indexOf(q) !== -1 ||
+            catLabel.toLowerCase().indexOf(q) !== -1 ||
+            prodDesc.toLowerCase().indexOf(q) !== -1
           );
 
           if (!matchCat || !matchQ) continue;
@@ -625,22 +876,22 @@
 
           var picBox = document.createElement("div");
           picBox.className = "pic-box";
-          picBox.appendChild(buildArtwork(p.theme, p.cat));
+          picBox.appendChild(buildArtwork(p.theme, catLabel));
           topPart.appendChild(picBox);
 
           var catBadge = document.createElement("span");
           catBadge.className = "p-cat";
-          catBadge.textContent = p.cat;
+          catBadge.textContent = catLabel;
           topPart.appendChild(catBadge);
 
           var titleEl = document.createElement("div");
           titleEl.className = "p-name";
-          titleEl.textContent = p.name;
+          titleEl.textContent = prodName;
           topPart.appendChild(titleEl);
 
           var descEl = document.createElement("p");
           descEl.className = "p-desc";
-          descEl.textContent = p.desc;
+          descEl.textContent = prodDesc;
           topPart.appendChild(descEl);
 
           var priceBox = document.createElement("div");
@@ -650,9 +901,9 @@
             var rRow = document.createElement("div");
             rRow.className = "p-line";
             var rLbl = document.createElement("span");
-            rLbl.textContent = "سعر القطاعي:";
+            rLbl.textContent = t.retailPriceLbl;
             var rVal = document.createElement("strong");
-            rVal.textContent = p.retail + " ج.م";
+            rVal.textContent = p.retail + " " + t.currency;
             rRow.appendChild(rLbl);
             rRow.appendChild(rVal);
             priceBox.appendChild(rRow);
@@ -662,9 +913,9 @@
             var wRow = document.createElement("div");
             wRow.className = "p-line";
             var wLbl = document.createElement("span");
-            wLbl.textContent = "جملة (أقل كمية " + p.minW + "):";
+            wLbl.textContent = t.wholesalePriceLbl.replace("{min}", p.minW);
             var wVal = document.createElement("strong");
-            wVal.textContent = p.wholesale + " ج.م";
+            wVal.textContent = p.wholesale + " " + t.currency;
             wRow.appendChild(wLbl);
             wRow.appendChild(wVal);
             priceBox.appendChild(wRow);
@@ -673,7 +924,7 @@
             lockRow.className = "p-line";
             var lockSpan = document.createElement("span");
             lockSpan.className = "locked-note";
-            lockSpan.textContent = "أدخل كود الجملة لإظهار أسعار الجملة";
+            lockSpan.textContent = t.lockNote;
             lockRow.appendChild(lockSpan);
             priceBox.appendChild(lockRow);
           }
@@ -688,7 +939,7 @@
             var buyBtn = document.createElement("button");
             buyBtn.type = "button";
             buyBtn.className = "buy-btn";
-            buyBtn.textContent = "شراء";
+            buyBtn.textContent = t.buyBtn;
             (function (prodId) {
               buyBtn.addEventListener("click", function () {
                 addItemToCart(prodId, "retail");
@@ -702,7 +953,7 @@
             var wBtn = document.createElement("button");
             wBtn.type = "button";
             wBtn.className = "w-action-btn";
-            wBtn.textContent = "طلب جملة (" + p.minW + ")";
+            wBtn.textContent = t.orderWholesaleBtn.replace("{min}", p.minW);
             (function (prodId) {
               wBtn.addEventListener("click", function () {
                 if (!wUnlocked) {
@@ -726,7 +977,7 @@
         if (visibleCount === 0) {
           var empty = document.createElement("div");
           empty.className = "empty-msg";
-          empty.textContent = "لا توجد منتجات مطابقة للاختيار الحالي";
+          empty.textContent = t.emptyProducts;
           grid.appendChild(empty);
         }
       }
@@ -765,9 +1016,10 @@
         } else {
           cartList.push({
             key: key,
-            name: prod.name,
+            prodId: prod.id,
+            nameAr: prod.nameAr,
+            nameEn: prod.nameEn,
             kind: kind,
-            label: (kind === "wholesale") ? "جملة" : "قطاعي",
             unit: unit,
             qty: qty
           });
@@ -803,9 +1055,9 @@
           pEmpty.style.textAlign = "center";
           pEmpty.style.color = "#64748b";
           pEmpty.style.padding = "12px 0";
-          pEmpty.textContent = "السلة فارغة حالياً";
+          pEmpty.textContent = t.emptyCart;
           rowsEl.appendChild(pEmpty);
-          sumEl.textContent = "الإجمالي: 0 ج.م";
+          sumEl.textContent = t.totalLbl + " 0 " + t.currency;
           return;
         }
 
@@ -818,6 +1070,8 @@
           if (item.kind === "retail") hasRetail = true;
           if (item.kind === "wholesale") hasWholesale = true;
 
+          var itemName = (lang === "en") ? item.nameEn : item.nameAr;
+          var itemKindLabel = (item.kind === "wholesale") ? t.wholesaleLabel : t.retailLabel;
           var sub = item.unit * item.qty;
           total += sub;
 
@@ -826,10 +1080,10 @@
 
           var info = document.createElement("div");
           var strong = document.createElement("strong");
-          strong.textContent = item.name + " (" + item.label + ")";
+          strong.textContent = itemName + " (" + itemKindLabel + ")";
           var br = document.createElement("br");
           var small = document.createElement("small");
-          small.textContent = item.qty + " × " + item.unit + " = " + sub + " ج.م";
+          small.textContent = item.qty + " × " + item.unit + " = " + sub + " " + t.currency;
 
           info.appendChild(strong);
           info.appendChild(br);
@@ -838,7 +1092,7 @@
           var delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "del-btn";
-          delBtn.textContent = "حذف";
+          delBtn.textContent = t.deleteBtn;
           (function (itemKey) {
             delBtn.addEventListener("click", function () {
               removeCartItem(itemKey);
@@ -850,14 +1104,14 @@
           rowsEl.appendChild(row);
         }
 
-        sumEl.textContent = "الإجمالي: " + total + " ج.م";
+        sumEl.textContent = t.totalLbl + " " + total + " " + t.currency;
 
         if (hasRetail) {
           var gmBtn = document.createElement("button");
           gmBtn.type = "submit";
           gmBtn.className = "send-gm";
           gmBtn.id = "confirmRetailBtn";
-          gmBtn.textContent = "تأكيد عملية الشراء";
+          gmBtn.textContent = t.confirmOrderBtn;
           gmBtn.addEventListener("click", function () {
             lastChannel = "gmail";
           });
@@ -868,7 +1122,7 @@
           var waBtn = document.createElement("button");
           waBtn.type = "submit";
           waBtn.className = "send-wa";
-          waBtn.textContent = "تأكيد عملية الشراء";
+          waBtn.textContent = t.confirmOrderBtn;
           waBtn.addEventListener("click", function () {
             lastChannel = "wa";
           });
@@ -948,7 +1202,7 @@
         }
 
         if (!channel || cartList.length === 0) {
-          errEl.textContent = "يرجى إضافة منتج إلى السلة أولاً";
+          errEl.textContent = t.errAddFirst;
           errEl.style.display = "block";
           return;
         }
@@ -961,14 +1215,14 @@
         var ph = document.getElementById("phoneIn").value.trim();
 
         if (!gov || !fn || !ln || !em || !ad || !ph) {
-          errEl.textContent = "يرجى إدخال جميع البيانات المطلوبة";
+          errEl.textContent = t.errMissing;
           errEl.style.display = "block";
           return;
         }
 
         var emailPattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
         if (!emailPattern.test(em)) {
-          errEl.textContent = "يرجى كتابة بريد إلكتروني صحيح مثل name@gmail.com";
+          errEl.textContent = t.errEmail;
           errEl.style.display = "block";
           return;
         }
@@ -995,38 +1249,40 @@
           var it = selected[k];
           var sub = it.unit * it.qty;
           total += sub;
-          lines.push((k + 1) + "- " + it.name + " [" + it.label + "] | الكمية: " + it.qty + " | السعر: " + sub + " ج.م");
+          var itemName = (lang === "en") ? it.nameEn : it.nameAr;
+          var itemKindLabel = (it.kind === "wholesale") ? t.wholesaleLabel : t.retailLabel;
+          lines.push((k + 1) + "- " + itemName + " [" + itemKindLabel + "] | " + it.qty + " × " + it.unit + " = " + sub + " " + t.currency);
         }
 
         var orderDetailsText =
-          "المحافظة: " + gov + "\n" +
-          "الاسم: " + fn + " " + ln + "\n" +
-          "البريد الإلكتروني: " + em + "\n" +
-          "عنوان الشحن: " + ad + "\n" +
-          "رقم التواصل: " + ph + "\n" +
+          t.govLabel + ": " + gov + "\n" +
+          (lang === "en" ? "Name" : "الاسم") + ": " + fn + " " + ln + "\n" +
+          t.emLabel + ": " + em + "\n" +
+          t.adLabel + ": " + ad + "\n" +
+          t.phLabel + ": " + ph + "\n" +
           "-------------------------\n" +
           lines.join("\n") + "\n" +
           "-------------------------\n" +
-          "الإجمالي: " + total + " ج.م";
+          t.totalLbl + " " + total + " " + t.currency;
 
         if (channel === "gmail") {
           var fd = new FormData();
-          fd.append("_subject", "طلب جديد YAZZO TOYS - " + fn + " " + ln);
+          fd.append("_subject", "New Order YAZZO TOYS - " + fn + " " + ln);
           fd.append("_replyto", em);
           fd.append("_template", "table");
-          fd.append("المحافظة", gov);
-          fd.append("الاسم", fn + " " + ln);
-          fd.append("البريد الإلكتروني", em);
-          fd.append("عنوان الشحن", ad);
-          fd.append("رقم التواصل", ph);
-          fd.append("الإجمالي", total + " ج.م");
-          fd.append("تفاصيل الطلب", orderDetailsText);
+          fd.append(t.govLabel, gov);
+          fd.append(lang === "en" ? "Name" : "الاسم", fn + " " + ln);
+          fd.append(t.emLabel, em);
+          fd.append(t.adLabel, ad);
+          fd.append(t.phLabel, ph);
+          fd.append(t.totalLbl, total + " " + t.currency);
+          fd.append(lang === "en" ? "Order Details" : "تفاصيل الطلب", orderDetailsText);
 
           dispatchOrderImmediately(fd);
           document.getElementById("orderFormEl").reset();
           showPurchaseSuccess(usedKeys);
         } else if (channel === "wa") {
-          var waText = "طلب جملة جديد - YAZZO TOYS\n" + orderDetailsText;
+          var waText = (lang === "en" ? "New Wholesale Order - YAZZO TOYS\n" : "طلب جملة جديد - YAZZO TOYS\n") + orderDetailsText;
           var waUrl = "https://wa.me/" + TARGET_WA + "?text=" + encodeURIComponent(waText);
           window.open(waUrl, "_blank");
           document.getElementById("orderFormEl").reset();
@@ -1034,21 +1290,11 @@
         }
       }
 
-      var modeButtons = document.querySelectorAll(".mode-btn");
-      for (var m = 0; m < modeButtons.length; m++) {
-        modeButtons[m].addEventListener("click", function () {
-          switchMode(this.getAttribute("data-mode"));
-        });
-      }
-
-      var catButtons = document.querySelectorAll(".cat-btn");
-      for (var c = 0; c < catButtons.length; c++) {
-        catButtons[c].addEventListener("click", function () {
-          catFilter = this.getAttribute("data-cat");
-          updateCatButtons();
-          renderProducts();
-        });
-      }
+      applyStaticTranslations();
+      updateModeButtons();
+      updateCatButtons();
+      renderProducts();
+      renderCart();
 
       document.getElementById("qInput").addEventListener("input", renderProducts);
       document.getElementById("searchBtn").addEventListener("click", renderProducts);
@@ -1058,11 +1304,6 @@
       document.getElementById("closeCartBtn").addEventListener("click", closeCartModal);
       document.getElementById("orderFormEl").addEventListener("submit", handleOrderSubmit);
       document.getElementById("finishDoneBtn").addEventListener("click", closeCartModal);
-
-      updateModeButtons();
-      updateCatButtons();
-      renderProducts();
-      renderCart();
     })();
   </script>
 </body>
