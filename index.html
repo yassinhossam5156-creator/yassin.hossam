@@ -28,12 +28,16 @@
       display: inline-flex;
       align-items: center;
       text-decoration: none;
-      line-height: 1;
+      background: #ffffff;
+      padding: 4px 10px;
+      border-radius: 14px;
+      border: 1.5px solid #38bdf8;
     }
-    .brand svg {
-      width: 148px;
-      height: 76px;
+    .brand img {
+      height: 54px;
+      width: auto;
       display: block;
+      border-radius: 10px;
     }
     .search-row { display: flex; flex: 1; min-width: 220px; }
     .search-row input {
@@ -66,7 +70,7 @@
       cursor: pointer;
     }
 
-    .nav-modes { max-width: 1180px; margin: 10px auto 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .nav-modes { max-width: 1180px; margin: 12px auto 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .mode-btn {
       background: rgba(255, 255, 255, 0.82);
       color: #0f172a;
@@ -98,11 +102,13 @@
       border-bottom: 2px dashed #7dd3fc;
     }
     .banner-logo {
-      width: 210px;
+      max-height: 150px;
       max-width: 100%;
+      width: auto;
       height: auto;
       display: block;
       margin: 0 auto 10px;
+      border-radius: 16px;
     }
     .banner p { color: #1e3a5f; font-size: 14px; font-weight: bold; }
 
@@ -252,11 +258,7 @@
   <header>
     <div class="hdr-wrap">
       <a href="#" class="brand" aria-label="YAZZO TOYS">
-        <svg viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">
-          <path d="M52 104 C28 104 16 86 22 66 C16 47 30 28 52 28 C60 8 86 0 108 8 C130 -2 158 8 166 28 C188 30 198 50 190 70 C196 88 182 104 158 104 Z" fill="#ffffff" stroke="#0284c7" stroke-width="3.5" />
-          <text x="108" y="60" text-anchor="middle" font-size="21" font-weight="900" fill="#0369a1">YAZZO TOYS</text>
-          <text x="108" y="85" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0f172a">في خدمة النونو <tspan fill="#e11d48">❤</tspan></text>
-        </svg>
+        <img src="Yazzo%20Toys%20Boy%20and%20Teddy%20Logo.png" alt="YAZZO TOYS" />
       </a>
       <div class="search-row">
         <input type="text" id="qInput" placeholder="ابحث عن لعبة..." />
@@ -274,11 +276,7 @@
   </header>
 
   <section class="banner">
-    <svg class="banner-logo" viewBox="0 0 220 120" xmlns="http://www.w3.org/2000/svg">
-      <path d="M52 104 C28 104 16 86 22 66 C16 47 30 28 52 28 C60 8 86 0 108 8 C130 -2 158 8 166 28 C188 30 198 50 190 70 C196 88 182 104 158 104 Z" fill="#e0f2fe" stroke="#38bdf8" stroke-width="3.5" />
-      <text x="108" y="60" text-anchor="middle" font-size="21" font-weight="900" fill="#0369a1">YAZZO TOYS</text>
-      <text x="108" y="85" text-anchor="middle" font-size="13.5" font-weight="bold" fill="#0f172a">في خدمة النونو <tspan fill="#e11d48">❤</tspan></text>
-    </svg>
+    <img src="Yazzo%20Toys%20Boy%20and%20Teddy%20Logo.png" alt="YAZZO TOYS" class="banner-logo" />
     <p>متجر ألعاب أطفال — بيع قطاعي وجملة لجميع محافظات مصر</p>
   </section>
 
@@ -400,7 +398,7 @@
     </div>
   </div>
 
-  <footer>YAZZO TOYS — في خدمة النونو ❤</footer>
+  <footer>YAZZO TOYS — جميع الحقوق محفوظة</footer>
 
   <script>
     (function () {
