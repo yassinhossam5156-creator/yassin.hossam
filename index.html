@@ -191,7 +191,7 @@
     .locked-note { font-size: 12px; color: #0284c7; font-weight: bold; }
 
     .btn-group-col { display: flex; flex-direction: column; gap: 8px; }
-    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: stretch; }
     .buy-btn {
       background: #fb923c;
       color: #ffffff;
@@ -216,10 +216,39 @@
       transition: 0.15s;
     }
     .add-cart-btn:hover { background: #e0f2fe; }
-    .add-cart-btn.added {
-      background: #dcfce7;
-      color: #15803d;
-      border-color: #22c55e;
+    .card-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f0f9ff;
+      border: 1.5px solid #38bdf8;
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .card-step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: none;
+      background: #ffffff;
+      color: #0c4a6e;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+    .card-step-btn:hover { background: #e0f2fe; }
+    .card-step-qty {
+      flex: 1;
+      text-align: center;
+      font-weight: bold;
+      font-size: 13px;
+      color: #0f172a;
+      min-width: 18px;
     }
     .w-action-btn {
       background: #38bdf8;
@@ -585,7 +614,6 @@
           lockNote: "أدخل كود الجملة لإظهار أسعار الجملة",
           buyNowBtn: "Buy Now",
           addToCartBtn: "Add to Cart",
-          addedToCartBtn: "Added ✓",
           emptyProducts: "لا توجد منتجات مطابقة للاختيار الحالي",
           codeModalTitle: "إدخال كود الجملة",
           codeFieldLabel: "كود الجملة",
@@ -646,7 +674,6 @@
           lockNote: "Enter wholesale code to view wholesale prices",
           buyNowBtn: "Buy Now",
           addToCartBtn: "Add to Cart",
-          addedToCartBtn: "Added ✓",
           emptyProducts: "No products match the current selection",
           codeModalTitle: "Enter Wholesale Code",
           codeFieldLabel: "Wholesale Code",
@@ -880,6 +907,14 @@
       var lastChannel = null;
       var activeScreen = "store";
 
+      function findCartItem(prodId, kind) {
+        var key = prodId + "-" + kind;
+        for (var i = 0; i < cartList.length; i++) {
+          if (cartList[i].key === key) return cartList[i];
+        }
+        return null;
+      }
+
       function applyScreenState(screenName, pushToHistory) {
         activeScreen = screenName;
 
@@ -914,6 +949,7 @@
           applyScreenState("confirmation", false);
         } else {
           applyScreenState("store", false);
+          renderProducts();
         }
       });
 
@@ -1166,6 +1202,83 @@
         renderProducts();
       }
 
+      function buildCartSlot(prodId, kind) {
+        var existing = findCartItem(prodId, kind);
+
+        if (!existing) {
+          var addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "add-cart-btn";
+          addBtn.textContent = t.addToCartBtn;
+          (function (pId, knd) {
+            addBtn.addEventListener("click", function () {
+              if (knd === "wholesale" && !wUnlocked) {
+                openCodeModal(function () {
+                  addItemToCart(pId, knd);
+                });
+                return;
+              }
+              addItemToCart(pId, knd);
+            });
+          })(prodId, kind);
+          return addBtn;
+        }
+
+        var stepper = document.createElement("div");
+        stepper.className = "card-stepper";
+
+        var minusBtn = document.createElement("button");
+        minusBtn.type = "button";
+        minusBtn.className = "card-step-btn";
+        minusBtn.textContent = "-";
+        (function (pId, knd) {
+          minusBtn.addEventListener("click", function () {
+            stepProductOnCard(pId, knd, -1);
+          });
+        })(prodId, kind);
+
+        var qtyEl = document.createElement("span");
+        qtyEl.className = "card-step-qty";
+        qtyEl.textContent = existing.qty;
+
+        var plusBtn = document.createElement("button");
+        plusBtn.type = "button";
+        plusBtn.className = "card-step-btn";
+        plusBtn.textContent = "+";
+        (function (pId, knd) {
+          plusBtn.addEventListener("click", function () {
+            stepProductOnCard(pId, knd, 1);
+          });
+        })(prodId, kind);
+
+        stepper.appendChild(minusBtn);
+        stepper.appendChild(qtyEl);
+        stepper.appendChild(plusBtn);
+        return stepper;
+      }
+
+      function stepProductOnCard(prodId, kind, delta) {
+        var prod = getProductById(prodId);
+        if (!prod) return;
+        var key = prodId + "-" + kind;
+        var step = (kind === "wholesale") ? prod.minW : 1;
+        var minAllowed = (kind === "wholesale") ? prod.minW : 1;
+
+        for (var i = 0; i < cartList.length; i++) {
+          if (cartList[i].key === key) {
+            var nextQty = cartList[i].qty + (delta * step);
+            if (nextQty < minAllowed) {
+              removeCartItem(key);
+            } else {
+              cartList[i].qty = nextQty;
+              saveCartToStorage();
+              renderCart();
+            }
+            return;
+          }
+        }
+      }
+
       function renderProducts() {
         var q = document.getElementById("qInput").value.trim().toLowerCase();
         var grid = document.getElementById("itemsGrid");
@@ -1274,24 +1387,8 @@
               });
             })(p.id);
 
-            var addCartBtn = document.createElement("button");
-            addCartBtn.type = "button";
-            addCartBtn.className = "add-cart-btn";
-            addCartBtn.textContent = t.addToCartBtn;
-            (function (prodId, btnEl) {
-              addCartBtn.addEventListener("click", function () {
-                addItemToCart(prodId, "retail");
-                btnEl.textContent = t.addedToCartBtn;
-                btnEl.classList.add("added");
-                setTimeout(function () {
-                  btnEl.textContent = t.addToCartBtn;
-                  btnEl.classList.remove("added");
-                }, 1100);
-              });
-            })(p.id, addCartBtn);
-
             retailRow.appendChild(buyNowBtn);
-            retailRow.appendChild(addCartBtn);
+            retailRow.appendChild(buildCartSlot(p.id, "retail"));
             btnGroup.appendChild(retailRow);
           }
 
@@ -1317,36 +1414,8 @@
               });
             })(p.id);
 
-            var wAddCart = document.createElement("button");
-            wAddCart.type = "button";
-            wAddCart.className = "add-cart-btn";
-            wAddCart.textContent = t.addToCartBtn;
-            (function (prodId, btnEl) {
-              wAddCart.addEventListener("click", function () {
-                if (!wUnlocked) {
-                  openCodeModal(function () {
-                    addItemToCart(prodId, "wholesale");
-                    btnEl.textContent = t.addedToCartBtn;
-                    btnEl.classList.add("added");
-                    setTimeout(function () {
-                      btnEl.textContent = t.addToCartBtn;
-                      btnEl.classList.remove("added");
-                    }, 1100);
-                  });
-                  return;
-                }
-                addItemToCart(prodId, "wholesale");
-                btnEl.textContent = t.addedToCartBtn;
-                btnEl.classList.add("added");
-                setTimeout(function () {
-                  btnEl.textContent = t.addToCartBtn;
-                  btnEl.classList.remove("added");
-                }, 1100);
-              });
-            })(p.id, wAddCart);
-
             wRowBtns.appendChild(wBuyNow);
-            wRowBtns.appendChild(wAddCart);
+            wRowBtns.appendChild(buildCartSlot(p.id, "wholesale"));
             btnGroup.appendChild(wRowBtns);
           }
 
@@ -1437,6 +1506,10 @@
           count += cartList[i].qty;
         }
         document.getElementById("basketCountLabel").textContent = count;
+
+        if (activeScreen === "store") {
+          renderProducts();
+        }
 
         var rowsEl = document.getElementById("cartRows");
         var sumEl = document.getElementById("cartSum");
@@ -1597,6 +1670,7 @@
 
       function goBackToStore() {
         applyScreenState("store", true);
+        renderProducts();
       }
 
       function renderOrderConfirmationCard(refCode, summaryText) {
