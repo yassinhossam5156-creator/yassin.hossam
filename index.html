@@ -153,6 +153,7 @@
       justify-content: space-between;
       box-shadow: 0 4px 12px rgba(2, 132, 199, 0.08);
     }
+    .clickable-prod { cursor: pointer; }
     .pic-box {
       height: 160px;
       background: #f0f9ff;
@@ -176,7 +177,19 @@
       margin-bottom: 6px;
     }
     .p-name { font-size: 16px; font-weight: bold; color: #0f172a; margin-bottom: 5px; }
+    .p-name:hover { color: #0284c7; }
     .p-desc { font-size: 13px; color: #475569; margin-bottom: 10px; }
+    .details-link-btn {
+      background: transparent;
+      border: none;
+      color: #0284c7;
+      font-weight: bold;
+      font-size: 12px;
+      cursor: pointer;
+      padding: 0 0 8px;
+      display: inline-block;
+      text-decoration: underline;
+    }
     .p-price-box {
       background: #fefce8;
       border: 1.5px solid #fde047;
@@ -271,7 +284,7 @@
     }
     .standalone-screen.active { display: block; }
     .screen-container {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
       background: linear-gradient(180deg, #ffffff 0%, #fefce8 55%, #f0f9ff 100%);
       border: 2px solid #7dd3fc;
@@ -301,6 +314,28 @@
       cursor: pointer;
       font-size: 13px;
     }
+
+    .detail-hero-pic {
+      height: 210px;
+      background: #f0f9ff;
+      border: 2px dashed #7dd3fc;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .detail-hero-pic svg { width: 100%; height: 100%; display: block; }
+    .detail-title { font-size: 22px; font-weight: bold; color: #0f172a; margin: 6px 0 8px; }
+    .detail-desc { font-size: 14px; color: #334155; margin-bottom: 14px; }
+    .detail-features {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+    }
+    .detail-features-title { font-size: 13px; font-weight: bold; color: #0c4a6e; margin-bottom: 6px; }
+    .detail-features ul { padding-inline-start: 18px; font-size: 13px; color: #1e293b; }
+    .detail-features li { margin-bottom: 4px; }
 
     .empty-cart-card {
       text-align: center;
@@ -476,6 +511,16 @@
     <footer id="footerTxt">YAZZO TOYS — جميع الحقوق محفوظة</footer>
   </div>
 
+  <div id="detailsPage" class="standalone-screen" aria-hidden="true">
+    <div class="screen-container">
+      <div class="screen-top-bar">
+        <h2 id="detailsPageTitle">تفاصيل اللعبة</h2>
+        <button type="button" class="back-store-btn" id="backFromDetailsBtn">العودة للمتجر</button>
+      </div>
+      <div id="detailsBody"></div>
+    </div>
+  </div>
+
   <div id="checkoutPage" class="standalone-screen" aria-hidden="true">
     <div class="screen-container">
       <div class="screen-top-bar">
@@ -612,6 +657,9 @@
           retailPriceLbl: "سعر القطاعي:",
           wholesalePriceLbl: "جملة (أقل كمية {min}):",
           lockNote: "أدخل كود الجملة لإظهار أسعار الجملة",
+          viewDetailsBtn: "عرض التفاصيل",
+          detailsPageTitle: "تفاصيل اللعبة",
+          highlightsTitle: "مميزات اللعبة",
           buyNowBtn: "Buy Now",
           addToCartBtn: "Add to Cart",
           emptyProducts: "لا توجد منتجات مطابقة للاختيار الحالي",
@@ -672,6 +720,9 @@
           retailPriceLbl: "Retail Price:",
           wholesalePriceLbl: "Wholesale (Min {min}):",
           lockNote: "Enter wholesale code to view wholesale prices",
+          viewDetailsBtn: "View Details",
+          detailsPageTitle: "Toy Details",
+          highlightsTitle: "Key Highlights",
           buyNowBtn: "Buy Now",
           addToCartBtn: "Add to Cart",
           emptyProducts: "No products match the current selection",
@@ -762,6 +813,16 @@
           nameEn: "Rechargeable RC Racing Car",
           descAr: "سيارة سريعة بريموت تحكم وبطارية قابلة للشحن ومصابيح أمامية.",
           descEn: "Fast remote-control car with rechargeable battery and headlights.",
+          featuresAr: [
+            "ريموت تحكم استجابة سريعة للعب الممتع",
+            "بطارية قابلة للشحن ومصابيح أمامية مضيئة",
+            "هيكل متين مناسب للعب اليومي"
+          ],
+          featuresEn: [
+            "Responsive remote control for smooth play",
+            "Rechargeable battery with bright front headlights",
+            "Durable body built for everyday play"
+          ],
           retail: 600,
           wholesale: 470,
           minW: 6,
@@ -774,6 +835,16 @@
           nameEn: "Princess Doll & Accessories Set",
           descAr: "عروسة بتفاصيل جميلة مع فستان إضافي ومشط وحقيبة صغيرة.",
           descEn: "Cute doll with an extra dress, comb, and mini bag.",
+          featuresAr: [
+            "تأتي مع فستان إضافي وإكسسوارات متنوعة",
+            "خامات لطيفة وتفاصيل جذابة",
+            "مناسبة للعب التخيلي والهدايا"
+          ],
+          featuresEn: [
+            "Includes an extra outfit and matching accessories",
+            "Friendly materials with detailed styling",
+            "Great for imaginative play and gifting"
+          ],
           retail: 280,
           wholesale: 210,
           minW: 6,
@@ -786,6 +857,16 @@
           nameEn: "Educational Building Blocks 120 pcs",
           descAr: "مكعبات ملونة آمنة لتنمية الابتكار والتركيز لدى الأطفال.",
           descEn: "Safe colorful blocks to boost creativity and focus in kids.",
+          featuresAr: [
+            "120 قطعة بألوان زاهية وأشكال متنوعة",
+            "تساعد على تنمية التركيز والابتكار وحل المشكلات",
+            "سهولة التركيب والفك المتكرر"
+          ],
+          featuresEn: [
+            "120 pieces in bright colors and varied shapes",
+            "Supports focus, creativity, and problem solving",
+            "Easy to snap together and rebuild"
+          ],
           retail: 220,
           wholesale: 160,
           minW: 12,
@@ -798,6 +879,16 @@
           nameEn: "LED 3-Wheel Kids Scooter",
           descAr: "سكوتر ثابت بثلاث عجلات بإضاءة مع ارتفاع قابل للتعديل.",
           descEn: "Stable 3-wheel scooter with LED wheels and adjustable height.",
+          featuresAr: [
+            "تصميم ثلاثي العجلات بثبات عالٍ وسهولة تحكم",
+            "عجلات مضيئة أثناء الحركة",
+            "إمكانية تعديل ارتفاع المقود حسب الطول"
+          ],
+          featuresEn: [
+            "3-wheel design for extra stability and balance",
+            "Wheels light up while rolling",
+            "Adjustable handlebar height"
+          ],
           retail: 650,
           wholesale: 510,
           minW: 4,
@@ -810,6 +901,16 @@
           nameEn: "Dollhouse & Mini Furniture Set",
           descAr: "طقم عروسة مع قطع أثاث مصغرة للعب التخيلي الممتع.",
           descEn: "Doll playset with mini furniture pieces for imaginative play.",
+          featuresAr: [
+            "يشمل قطع أثاث مصغرة لتنسيق الغرف",
+            "يشجع على ابتكار قصص ومشاهد متنوعة",
+            "تخزين وترتيب سهل بعد اللعب"
+          ],
+          featuresEn: [
+            "Comes with mini furniture pieces for room setups",
+            "Encourages creative storytelling and roleplay",
+            "Easy to pack away after playtime"
+          ],
           retail: 310,
           wholesale: 235,
           minW: 6,
@@ -822,6 +923,16 @@
           nameEn: "Heavy Duty 4x4 Off-Road Jeep",
           descAr: "سيارة جيب بإطارات قوية مناسبة للعب الداخلي والخارجي.",
           descEn: "Sturdy 4x4 jeep with strong wheels for indoor and outdoor play.",
+          featuresAr: [
+            "إطارات كبيرة وقوية لتحمّل مختلف الأسطح",
+            "مناسبة للعب داخل المنزل وخارجه",
+            "تصميم جيب بارز وجذاب"
+          ],
+          featuresEn: [
+            "Large sturdy wheels built for different surfaces",
+            "Suitable for both indoor and outdoor play",
+            "Bold off-road jeep styling"
+          ],
           retail: 420,
           wholesale: 325,
           minW: 6,
@@ -906,6 +1017,7 @@
       var cartList = loadCartFromStorage();
       var lastChannel = null;
       var activeScreen = "store";
+      var activeProductId = null;
 
       function findCartItem(prodId, kind) {
         var key = prodId + "-" + kind;
@@ -919,10 +1031,13 @@
         activeScreen = screenName;
 
         var storeEl = document.getElementById("storeView");
+        var detailsEl = document.getElementById("detailsPage");
         var checkoutEl = document.getElementById("checkoutPage");
         var confirmEl = document.getElementById("confirmationPage");
 
         storeEl.style.display = (screenName === "store") ? "block" : "none";
+        detailsEl.classList.toggle("active", screenName === "details");
+        detailsEl.setAttribute("aria-hidden", screenName === "details" ? "false" : "true");
         checkoutEl.classList.toggle("active", screenName === "checkout");
         checkoutEl.setAttribute("aria-hidden", screenName === "checkout" ? "false" : "true");
         confirmEl.classList.toggle("active", screenName === "confirmation");
@@ -930,10 +1045,11 @@
 
         if (pushToHistory && window.history && window.history.pushState) {
           var targetHash = "#store";
+          if (screenName === "details") targetHash = "#product-details";
           if (screenName === "checkout") targetHash = "#checkout";
           if (screenName === "confirmation") targetHash = "#order-confirmed";
           try {
-            window.history.pushState({ yazzoScreen: screenName }, "", targetHash);
+            window.history.pushState({ yazzoScreen: screenName, prodId: activeProductId }, "", targetHash);
           } catch (err) {}
         }
 
@@ -942,7 +1058,11 @@
 
       window.addEventListener("popstate", function (event) {
         var st = event.state && event.state.yazzoScreen;
-        if (st === "checkout") {
+        if (st === "details") {
+          if (event.state && event.state.prodId) activeProductId = event.state.prodId;
+          applyScreenState("details", false);
+          renderProductDetails();
+        } else if (st === "checkout") {
           applyScreenState("checkout", false);
           renderCart();
         } else if (st === "confirmation") {
@@ -968,6 +1088,10 @@
         return (lang === "en") ? p.descEn : p.descAr;
       }
 
+      function getProdFeatures(p) {
+        return (lang === "en") ? p.featuresEn : p.featuresAr;
+      }
+
       function applyStaticTranslations() {
         document.getElementById("qInput").placeholder = t.searchPlaceholder;
         document.getElementById("searchBtn").textContent = t.searchBtn;
@@ -979,6 +1103,8 @@
         document.getElementById("submitCodeBtn").textContent = t.submitCodeBtn;
         document.getElementById("reqCodeLink").textContent = t.reqCodeLink;
 
+        document.getElementById("detailsPageTitle").textContent = t.detailsPageTitle;
+        document.getElementById("backFromDetailsBtn").textContent = t.backToStoreBtn;
         document.getElementById("checkoutPageTitle").textContent = t.checkoutPageTitle;
         document.getElementById("confirmPageTitle").textContent = t.confirmPageTitle;
         document.getElementById("backFromCheckoutBtn").textContent = t.backToStoreBtn;
@@ -1180,6 +1306,7 @@
           closeCodeModal();
           updateModeButtons();
           renderProducts();
+          if (activeScreen === "details") renderProductDetails();
           if (typeof cb === "function") {
             cb();
           }
@@ -1279,6 +1406,134 @@
         }
       }
 
+      function openProductDetails(prodId) {
+        activeProductId = prodId;
+        renderProductDetails();
+        applyScreenState("details", true);
+      }
+
+      function renderProductDetails() {
+        var bodyEl = document.getElementById("detailsBody");
+        bodyEl.innerHTML = "";
+        var p = getProductById(activeProductId) || catalog[0];
+        if (!p) return;
+
+        var catLabel = getCatLabel(p.catKey);
+        var prodName = getProdName(p);
+        var prodDesc = getProdDesc(p);
+        var feats = getProdFeatures(p);
+
+        var heroPic = document.createElement("div");
+        heroPic.className = "detail-hero-pic";
+        heroPic.appendChild(buildArtwork(p.theme));
+        bodyEl.appendChild(heroPic);
+
+        var badge = document.createElement("span");
+        badge.className = "p-cat";
+        badge.textContent = catLabel;
+        bodyEl.appendChild(badge);
+
+        var titleEl = document.createElement("h3");
+        titleEl.className = "detail-title";
+        titleEl.textContent = prodName;
+        bodyEl.appendChild(titleEl);
+
+        var descEl = document.createElement("p");
+        descEl.className = "detail-desc";
+        descEl.textContent = prodDesc;
+        bodyEl.appendChild(descEl);
+
+        if (feats && feats.length) {
+          var featBox = document.createElement("div");
+          featBox.className = "detail-features";
+          var featTitle = document.createElement("div");
+          featTitle.className = "detail-features-title";
+          featTitle.textContent = t.highlightsTitle;
+          var ul = document.createElement("ul");
+          for (var f = 0; f < feats.length; f++) {
+            var li = document.createElement("li");
+            li.textContent = feats[f];
+            ul.appendChild(li);
+          }
+          featBox.appendChild(featTitle);
+          featBox.appendChild(ul);
+          bodyEl.appendChild(featBox);
+        }
+
+        var priceBox = document.createElement("div");
+        priceBox.className = "p-price-box";
+
+        var rRow = document.createElement("div");
+        rRow.className = "p-line";
+        var rLbl = document.createElement("span");
+        rLbl.textContent = t.retailPriceLbl;
+        var rVal = document.createElement("strong");
+        rVal.textContent = p.retail + " " + t.currency;
+        rRow.appendChild(rLbl);
+        rRow.appendChild(rVal);
+        priceBox.appendChild(rRow);
+
+        var wRow = document.createElement("div");
+        wRow.className = "p-line";
+        var wLbl = document.createElement("span");
+        wLbl.textContent = t.wholesalePriceLbl.replace("{min}", p.minW);
+        var wVal = document.createElement("strong");
+        wVal.textContent = wUnlocked ? (p.wholesale + " " + t.currency) : t.lockNote;
+        wRow.appendChild(wLbl);
+        wRow.appendChild(wVal);
+        priceBox.appendChild(wRow);
+
+        bodyEl.appendChild(priceBox);
+
+        var btnGroup = document.createElement("div");
+        btnGroup.className = "btn-group-col";
+
+        var retailRow = document.createElement("div");
+        retailRow.className = "btn-row";
+
+        var buyNowBtn = document.createElement("button");
+        buyNowBtn.type = "button";
+        buyNowBtn.className = "buy-btn";
+        buyNowBtn.textContent = t.buyNowBtn;
+        (function (prodId) {
+          buyNowBtn.addEventListener("click", function () {
+            addItemToCart(prodId, "retail");
+            openCheckoutScreen();
+          });
+        })(p.id);
+
+        retailRow.appendChild(buyNowBtn);
+        retailRow.appendChild(buildCartSlot(p.id, "retail"));
+        btnGroup.appendChild(retailRow);
+
+        var wRowBtns = document.createElement("div");
+        wRowBtns.className = "btn-row";
+
+        var wBuyNow = document.createElement("button");
+        wBuyNow.type = "button";
+        wBuyNow.className = "w-action-btn";
+        wBuyNow.textContent = t.buyNowBtn;
+        (function (prodId) {
+          wBuyNow.addEventListener("click", function () {
+            if (!wUnlocked) {
+              openCodeModal(function () {
+                addItemToCart(prodId, "wholesale");
+                openCheckoutScreen();
+              });
+              return;
+            }
+            addItemToCart(prodId, "wholesale");
+            openCheckoutScreen();
+          });
+        })(p.id);
+
+        wRowBtns.appendChild(wBuyNow);
+        wRowBtns.appendChild(buildCartSlot(p.id, "wholesale"));
+        btnGroup.appendChild(wRowBtns);
+
+        bodyEl.appendChild(btnGroup);
+      }
+
       function renderProducts() {
         var q = document.getElementById("qInput").value.trim().toLowerCase();
         var grid = document.getElementById("itemsGrid");
@@ -1312,8 +1567,13 @@
           var topPart = document.createElement("div");
 
           var picBox = document.createElement("div");
-          picBox.className = "pic-box";
+          picBox.className = "pic-box clickable-prod";
           picBox.appendChild(buildArtwork(p.theme));
+          (function (prodId) {
+            picBox.addEventListener("click", function () {
+              openProductDetails(prodId);
+            });
+          })(p.id);
           topPart.appendChild(picBox);
 
           var catBadge = document.createElement("span");
@@ -1322,14 +1582,30 @@
           topPart.appendChild(catBadge);
 
           var titleEl = document.createElement("div");
-          titleEl.className = "p-name";
+          titleEl.className = "p-name clickable-prod";
           titleEl.textContent = prodName;
+          (function (prodId) {
+            titleEl.addEventListener("click", function () {
+              openProductDetails(prodId);
+            });
+          })(p.id);
           topPart.appendChild(titleEl);
 
           var descEl = document.createElement("p");
           descEl.className = "p-desc";
           descEl.textContent = prodDesc;
           topPart.appendChild(descEl);
+
+          var detBtn = document.createElement("button");
+          detBtn.type = "button";
+          detBtn.className = "details-link-btn";
+          detBtn.textContent = t.viewDetailsBtn;
+          (function (prodId) {
+            detBtn.addEventListener("click", function () {
+              openProductDetails(prodId);
+            });
+          })(p.id);
+          topPart.appendChild(detBtn);
 
           var priceBox = document.createElement("div");
           priceBox.className = "p-price-box";
@@ -1509,6 +1785,8 @@
 
         if (activeScreen === "store") {
           renderProducts();
+        } else if (activeScreen === "details") {
+          renderProductDetails();
         }
 
         var rowsEl = document.getElementById("cartRows");
@@ -1866,6 +2144,7 @@
       document.getElementById("qInput").addEventListener("input", renderProducts);
       document.getElementById("searchBtn").addEventListener("click", renderProducts);
       document.getElementById("openBasketTopBtn").addEventListener("click", openCheckoutScreen);
+      document.getElementById("backFromDetailsBtn").addEventListener("click", goBackToStore);
       document.getElementById("backFromCheckoutBtn").addEventListener("click", goBackToStore);
       document.getElementById("backFromConfirmBtn").addEventListener("click", goBackToStore);
       document.getElementById("finishConfirmBtn").addEventListener("click", goBackToStore);
