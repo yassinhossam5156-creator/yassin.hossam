@@ -10,7 +10,7 @@
       color: #1e293b;
       line-height: 1.6;
       background-color: #fffbeb;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke-width='2.2' opacity='0.24'%3E%3Cpolygon points='35,14 41,28 56,30 45,40 48,55 35,47 22,55 25,40 14,30 29,28' stroke='%23f59e0b' fill='%23fef08a'/%3E%3Crect x='145' y='24' width='32' height='32' rx='7' stroke='%230284c7' fill='%23bae6fd'/%3E%3Ccircle cx='161' cy='40' r='6' fill='%2338bdf8'/%3E%3Ccircle cx='52' cy='155' r='18' stroke='%2310b981' fill='%23a7f3d0'/%3E%3Cpath d='M52 173 Q48 186 55 198' stroke='%2310b981'/%3E%3Cpolygon points='165,135 195,152 172,160 165,178 158,158' stroke='%23f97316' fill='%23fed7aa'/%3E%3Ccircle cx='112' cy='98' r='5' fill='%230ea5e9'/%3E%3Ccircle cx='24' cy='96' r='4' fill='%23facc15'/%3E%3Ccircle cx='196' cy='95' r='4' fill='%2334d399'/%3E%3C/g%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke-width='2.2' opacity='0.28'%3E%3Cpolygon points='35,14 41,28 56,30 45,40 48,55 35,47 22,55 25,40 14,30 29,28' stroke='%23f59e0b' fill='%23fef08a'/%3E%3Crect x='145' y='24' width='32' height='32' rx='7' stroke='%230284c7' fill='%23bae6fd'/%3E%3Ccircle cx='161' cy='40' r='6' fill='%2338bdf8'/%3E%3Ccircle cx='52' cy='155' r='18' stroke='%2310b981' fill='%23a7f3d0'/%3E%3Cpath d='M52 173 Q48 186 55 198' stroke='%2310b981'/%3E%3Cpolygon points='165,135 195,152 172,160 165,178 158,158' stroke='%23f97316' fill='%23fed7aa'/%3E%3Ccircle cx='112' cy='98' r='5' fill='%230ea5e9'/%3E%3Ccircle cx='24' cy='96' r='4' fill='%23facc15'/%3E%3Ccircle cx='196' cy='95' r='4' fill='%2334d399'/%3E%3C/g%3E%3C/svg%3E");
     }
 
     header {
@@ -234,39 +234,41 @@
 
     .empty-msg { grid-column: 1 / -1; text-align: center; background: #ffffff; padding: 30px; border-radius: 12px; border: 1.5px dashed #bae6fd; color: #475569; font-weight: bold; }
 
-    /* Standalone full-screen views for Checkout & Order Confirmation */
+    /* Standalone full-screen views with YAZZO TOYS playful background */
     .standalone-screen {
       display: none;
       min-height: 100vh;
-      background: #f8fafc;
+      background: transparent;
       padding: 20px 16px 40px;
     }
     .standalone-screen.active { display: block; }
     .screen-container {
       max-width: 680px;
       margin: 0 auto;
-      background: #ffffff;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #fefce8 55%, #f0f9ff 100%);
+      border: 2px solid #7dd3fc;
+      border-radius: 18px;
       padding: 22px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.12);
     }
     .screen-top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-bottom: 14px;
+      padding: 12px 14px;
       margin-bottom: 18px;
-      border-bottom: 1.5px solid #e2e8f0;
+      background: linear-gradient(90deg, #fde047 0%, #7dd3fc 55%, #86efac 100%);
+      border-radius: 14px;
+      border: 1.5px solid #ffffff;
     }
-    .screen-top-bar h2 { font-size: 20px; color: #0f172a; }
+    .screen-top-bar h2 { font-size: 19px; color: #0f172a; }
     .back-store-btn {
-      background: #f1f5f9;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #0c4a6e;
+      border: 1.5px solid #38bdf8;
       padding: 8px 14px;
-      border-radius: 9px;
+      border-radius: 10px;
       font-weight: bold;
       cursor: pointer;
       font-size: 13px;
@@ -290,26 +292,32 @@
     .x-btn { background: #fef2f2; border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 20px; cursor: pointer; color: #e11d48; }
 
     .f-group { margin-bottom: 12px; }
-    .f-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #1e293b; }
-    .ctrl { width: 100%; padding: 10px 12px; border: 1.5px solid #cbd5e1; border-radius: 9px; font-size: 14px; background: #ffffff; color: #0f172a; }
+    .f-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #0c4a6e; }
+    .ctrl { width: 100%; padding: 10px 12px; border: 1.5px solid #7dd3fc; border-radius: 10px; font-size: 14px; background: #ffffff; color: #0f172a; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .code-ok-btn { width: 100%; background: #38bdf8; color: #ffffff; border: 1.5px solid #0284c7; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 8px; font-size: 14px; }
     .code-req-link { display: block; text-align: center; width: 100%; background: #4ade80; color: #052e16; border: 1.5px solid #22c55e; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 14px; }
     .err-txt { color: #dc2626; font-size: 13px; font-weight: bold; margin-bottom: 10px; display: none; }
 
-    .c-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid #f1f5f9; gap: 8px; }
-    .del-btn { background: #fee2e2; color: #b91c1c; border: none; padding: 6px 11px; border-radius: 7px; cursor: pointer; font-weight: bold; font-size: 12px; }
-    .c-sum { font-size: 17px; font-weight: bold; margin: 14px 0; color: #0f172a; background: #f8fafc; padding: 10px 12px; border-radius: 10px; border: 1px solid #e2e8f0; }
-    .send-gm { width: 100%; background: #22c55e; color: #ffffff; border: 1.5px solid #16a34a; padding: 12px; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 15px; }
-    .send-wa { width: 100%; background: #0284c7; color: #ffffff; border: 1.5px solid #0369a1; padding: 11px; border-radius: 10px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 14px; }
+    .c-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; border-bottom: 1px dashed #bae6fd; gap: 8px; background: rgba(255, 255, 255, 0.85); border-radius: 10px; margin-bottom: 6px; }
+    .del-btn { background: #fee2e2; color: #b91c1c; border: none; padding: 6px 11px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 12px; }
+    .c-sum { font-size: 17px; font-weight: bold; margin: 14px 0; color: #0f172a; background: #fef9c3; padding: 11px 14px; border-radius: 12px; border: 1.5px solid #fde047; }
+    .send-gm { width: 100%; background: #fb923c; color: #ffffff; border: 1.5px solid #f97316; padding: 12px; border-radius: 12px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 15px; }
+    .send-wa { width: 100%; background: #38bdf8; color: #ffffff; border: 1.5px solid #0284c7; padding: 11px; border-radius: 12px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 14px; }
 
-    .confirm-card { background: #f0fdf4; border: 2px solid #4ade80; border-radius: 14px; padding: 28px 20px; text-align: center; }
-    .check-circle { width: 70px; height: 70px; border-radius: 50%; background: #22c55e; color: #fff; font-size: 40px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; box-shadow: 0 8px 18px rgba(34,197,94,0.25); }
+    .confirm-card {
+      background: linear-gradient(135deg, #fef9c3 0%, #f0fdf4 50%, #e0f2fe 100%);
+      border: 2px solid #4ade80;
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .check-circle { width: 70px; height: 70px; border-radius: 50%; background: #22c55e; color: #fff; font-size: 40px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; box-shadow: 0 8px 18px rgba(34,197,94,0.25); border: 3px solid #ffffff; }
     .confirm-title { font-size: 24px; font-weight: bold; color: #15803d; margin-bottom: 8px; }
-    .confirm-sub { font-size: 15px; color: #166534; margin-bottom: 18px; }
-    .confirm-meta { text-align: start; background: #ffffff; border: 1px solid #bbf7d0; border-radius: 10px; padding: 12px 14px; font-size: 13px; color: #1e293b; margin-bottom: 18px; white-space: pre-line; }
-    .done-btn { background: #22c55e; color: #ffffff; border: 1.5px solid #16a34a; padding: 11px 26px; border-radius: 10px; font-weight: bold; font-size: 14px; cursor: pointer; }
+    .confirm-sub { font-size: 15px; font-weight: bold; color: #0c4a6e; margin-bottom: 18px; }
+    .confirm-meta { text-align: start; background: rgba(255, 255, 255, 0.92); border: 1.5px solid #bae6fd; border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #1e293b; margin-bottom: 18px; white-space: pre-line; }
+    .done-btn { background: #fb923c; color: #ffffff; border: 1.5px solid #f97316; padding: 11px 26px; border-radius: 12px; font-weight: bold; font-size: 14px; cursor: pointer; }
 
     footer {
       background: linear-gradient(90deg, #86efac 0%, #7dd3fc 52%, #fde047 100%);
@@ -426,7 +434,7 @@
       <div class="confirm-card">
         <div class="check-circle">&#10003;</div>
         <div class="confirm-title" id="confirmTitle">تم تأكيد الأوردر</div>
-        <p class="confirm-sub" id="confirmSub">تم استلام طلبك وتأكيده بنجاح.</p>
+        <p class="confirm-sub" id="confirmSub">تشرفنا بشرائك من YAZZO TOYS — شكراً لثقتك بنا!</p>
         <div class="confirm-meta" id="confirmSummaryBox" style="display:none;"></div>
         <button type="button" class="done-btn" id="finishConfirmBtn">العودة إلى المتجر</button>
       </div>
@@ -527,7 +535,7 @@
           errMissing: "يرجى إدخال جميع البيانات المطلوبة",
           errEmail: "يرجى كتابة بريد إلكتروني صحيح مثل name@gmail.com",
           confirmTitle: "تم تأكيد الأوردر",
-          confirmSub: "تم استلام طلبك وتأكيده بنجاح.",
+          confirmSub: "تشرفنا بشرائك من YAZZO TOYS — شكراً لثقتك بنا!",
           finishConfirmBtn: "العودة إلى المتجر",
           footerTxt: "YAZZO TOYS — جميع الحقوق محفوظة"
         },
@@ -583,7 +591,7 @@
           errMissing: "Please fill in all required fields",
           errEmail: "Please enter a valid email such as name@gmail.com",
           confirmTitle: "Order Confirmed",
-          confirmSub: "Your order has been confirmed successfully.",
+          confirmSub: "Thank you for purchasing from YAZZO TOYS — We’re honored to have you!",
           finishConfirmBtn: "Back to Store",
           footerTxt: "YAZZO TOYS — All rights reserved"
         }
@@ -711,7 +719,7 @@
       var pendingAction = null;
       var cartList = [];
       var lastChannel = null;
-      var activeScreen = "store"; // "store" | "checkout" | "confirmation"
+      var activeScreen = "store";
 
       function applyScreenState(screenName, pushToHistory) {
         activeScreen = screenName;
