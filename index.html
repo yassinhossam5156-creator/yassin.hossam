@@ -273,6 +273,27 @@
       font-size: 13px;
     }
 
+    .empty-cart-card {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px dashed #7dd3fc;
+      border-radius: 14px;
+      padding: 24px 16px;
+      margin-bottom: 12px;
+    }
+    .empty-cart-title { font-size: 16px; font-weight: bold; color: #0c4a6e; margin-bottom: 6px; }
+    .empty-cart-sub { font-size: 13px; color: #475569; margin-bottom: 16px; }
+    .browse-toys-btn {
+      background: #fb923c;
+      color: #ffffff;
+      border: 1.5px solid #f97316;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
     .overlay { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45); display: none; align-items: center; justify-content: center; z-index: 120; padding: 14px; }
     .overlay.show { display: flex; }
     .box {
@@ -299,7 +320,35 @@
     .code-req-link { display: block; text-align: center; width: 100%; background: #4ade80; color: #052e16; border: 1.5px solid #22c55e; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 14px; }
     .err-txt { color: #dc2626; font-size: 13px; font-weight: bold; margin-bottom: 10px; display: none; }
 
-    .c-item { display: flex; justify-content: space-between; align-items: center; padding: 9px 10px; border-bottom: 1px dashed #bae6fd; gap: 8px; background: rgba(255, 255, 255, 0.85); border-radius: 10px; margin-bottom: 6px; }
+    .c-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 10px 12px;
+      border-bottom: 1px dashed #bae6fd;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 12px;
+      margin-bottom: 8px;
+    }
+    .qty-controls { display: inline-flex; align-items: center; gap: 6px; }
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1.5px solid #7dd3fc;
+      background: #f0f9ff;
+      color: #0c4a6e;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-btn:hover { background: #e0f2fe; }
+    .qty-val { min-width: 24px; text-align: center; font-weight: bold; font-size: 14px; color: #0f172a; }
     .del-btn { background: #fee2e2; color: #b91c1c; border: none; padding: 6px 11px; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 12px; }
     .c-sum { font-size: 17px; font-weight: bold; margin: 14px 0; color: #0f172a; background: #fef9c3; padding: 11px 14px; border-radius: 12px; border: 1.5px solid #fde047; }
     .send-gm { width: 100%; background: #fb923c; color: #ffffff; border: 1.5px solid #f97316; padding: 12px; border-radius: 12px; font-weight: bold; cursor: pointer; margin-top: 8px; font-size: 15px; }
@@ -309,12 +358,35 @@
       background: linear-gradient(135deg, #fef9c3 0%, #f0fdf4 50%, #e0f2fe 100%);
       border: 2px solid #4ade80;
       border-radius: 16px;
-      padding: 28px 20px;
+      padding: 26px 20px;
       text-align: center;
     }
     .check-circle { width: 70px; height: 70px; border-radius: 50%; background: #22c55e; color: #fff; font-size: 40px; font-weight: bold; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; box-shadow: 0 8px 18px rgba(34,197,94,0.25); border: 3px solid #ffffff; }
     .confirm-title { font-size: 24px; font-weight: bold; color: #15803d; margin-bottom: 8px; }
-    .confirm-sub { font-size: 15px; font-weight: bold; color: #0c4a6e; margin-bottom: 18px; }
+    .confirm-sub { font-size: 15px; font-weight: bold; color: #0c4a6e; margin-bottom: 16px; }
+    .status-badge-card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: #ffffff;
+      border: 1.5px solid #86efac;
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+    .status-pill {
+      background: #dcfce7;
+      color: #15803d;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
     .confirm-meta { text-align: start; background: rgba(255, 255, 255, 0.92); border: 1.5px solid #bae6fd; border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #1e293b; margin-bottom: 18px; white-space: pre-line; }
     .done-btn { background: #fb923c; color: #ffffff; border: 1.5px solid #f97316; padding: 11px 26px; border-radius: 12px; font-weight: bold; font-size: 14px; cursor: pointer; }
 
@@ -434,6 +506,12 @@
         <div class="check-circle">&#10003;</div>
         <div class="confirm-title" id="confirmTitle">تم تأكيد الأوردر</div>
         <p class="confirm-sub" id="confirmSub">تشرفنا بشرائك من YAZZO TOYS — شكراً لثقتك بنا! ❤️</p>
+
+        <div class="status-badge-card" id="orderStatusCard" style="display:none;">
+          <div><span id="refCodeLabel">رقم الطلب:</span> <strong id="orderRefValue">-</strong></div>
+          <span class="status-pill" id="orderStatusValue">-</span>
+        </div>
+
         <div class="confirm-meta" id="confirmSummaryBox" style="display:none;"></div>
         <button type="button" class="done-btn" id="finishConfirmBtn">العودة إلى المتجر</button>
       </div>
@@ -461,6 +539,8 @@
       var TARGET_GMAIL = "yassin.hossam.5156@gmail.com";
       var TARGET_WA = "201000153839";
       var SECRET_W_CODE = "YAZZO2026";
+      var STORAGE_CART_KEY = "yazzo_toys_cart_v1";
+      var STORAGE_LAST_ORDER_KEY = "yazzo_toys_last_order_v1";
 
       function detectDeviceLang() {
         var langs = [];
@@ -516,11 +596,14 @@
           checkoutPageTitle: "إتمام الطلب",
           confirmPageTitle: "تأكيد الأوردر",
           backToStoreBtn: "العودة للمتجر",
-          emptyCart: "سلة المشتريات فارغة حالياً",
+          emptyCartTitle: "سلة المشتريات فارغة حالياً",
+          emptyCartSub: "يمكنك إضافة الألعاب التي تعجبك من المتجر ثم إتمام طلبك بسهولة.",
+          browseToysBtn: "تصفح الألعاب",
           totalLbl: "الإجمالي:",
           currency: "ج.م",
           retailLabel: "قطاعي",
           wholesaleLabel: "جملة",
+          minQtyNote: "الحد الأدنى للجملة: {min}",
           deleteBtn: "حذف",
           confirmOrderBtn: "تأكيد عملية الشراء",
           govLabel: "المحافظة",
@@ -535,6 +618,8 @@
           errEmail: "يرجى كتابة بريد إلكتروني صحيح مثل name@gmail.com",
           confirmTitle: "تم تأكيد الأوردر",
           confirmSub: "تشرفنا بشرائك من YAZZO TOYS — شكراً لثقتك بنا! ❤️",
+          refCodeLabel: "رقم الطلب:",
+          statusConfirmed: "تم التأكيد",
           finishConfirmBtn: "العودة إلى المتجر",
           footerTxt: "YAZZO TOYS — جميع الحقوق محفوظة"
         },
@@ -572,11 +657,14 @@
           checkoutPageTitle: "Checkout",
           confirmPageTitle: "Order Confirmation",
           backToStoreBtn: "Back to Store",
-          emptyCart: "Your basket is currently empty",
+          emptyCartTitle: "Your basket is currently empty",
+          emptyCartSub: "Add toys from the store to proceed with your order.",
+          browseToysBtn: "Browse Toys",
           totalLbl: "Total:",
           currency: "EGP",
           retailLabel: "Retail",
           wholesaleLabel: "Wholesale",
+          minQtyNote: "Wholesale min: {min}",
           deleteBtn: "Remove",
           confirmOrderBtn: "Confirm Purchase",
           govLabel: "Governorate",
@@ -591,6 +679,8 @@
           errEmail: "Please enter a valid email such as name@gmail.com",
           confirmTitle: "Order Confirmed",
           confirmSub: "Thank you for purchasing from YAZZO TOYS — We’re honored to have you! ❤️",
+          refCodeLabel: "Order Ref:",
+          statusConfirmed: "Confirmed",
           finishConfirmBtn: "Back to Store",
           footerTxt: "YAZZO TOYS — All rights reserved"
         }
@@ -712,11 +802,81 @@
         }
       ];
 
+      function getProductById(prodId) {
+        for (var i = 0; i < catalog.length; i++) {
+          if (catalog[i].id === prodId) return catalog[i];
+        }
+        return null;
+      }
+
+      function loadCartFromStorage() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_CART_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          var clean = [];
+          for (var i = 0; i < parsed.length; i++) {
+            var it = parsed[i];
+            var prod = getProductById(it.prodId);
+            if (!prod) continue;
+            var kind = (it.kind === "wholesale") ? "wholesale" : "retail";
+            var minQ = (kind === "wholesale") ? prod.minW : 1;
+            var qty = parseInt(it.qty, 10);
+            if (isNaN(qty) || qty < minQ) qty = minQ;
+            var unit = (kind === "wholesale") ? prod.wholesale : prod.retail;
+            clean.push({
+              key: prod.id + "-" + kind,
+              prodId: prod.id,
+              nameAr: prod.nameAr,
+              nameEn: prod.nameEn,
+              kind: kind,
+              unit: unit,
+              qty: qty,
+              minQty: minQ
+            });
+          }
+          return clean;
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveCartToStorage() {
+        try {
+          window.localStorage.setItem(STORAGE_CART_KEY, JSON.stringify(cartList));
+        } catch (err) {}
+      }
+
+      function saveLastOrderToStorage(refCode, summaryText) {
+        try {
+          window.localStorage.setItem(STORAGE_LAST_ORDER_KEY, JSON.stringify({
+            refCode: refCode,
+            summaryText: summaryText
+          }));
+        } catch (err) {}
+      }
+
+      function loadLastOrderFromStorage() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_LAST_ORDER_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function generateOrderRef() {
+        var rnd = Math.floor(100000 + Math.random() * 900000);
+        return "YZ-" + rnd;
+      }
+
       var viewMode = "all";
       var catFilter = "all";
       var wUnlocked = false;
       var pendingAction = null;
-      var cartList = [];
+      var cartList = loadCartFromStorage();
       var lastChannel = null;
       var activeScreen = "store";
 
@@ -797,6 +957,8 @@
 
         document.getElementById("confirmTitle").textContent = t.confirmTitle;
         document.getElementById("confirmSub").textContent = t.confirmSub;
+        document.getElementById("refCodeLabel").textContent = t.refCodeLabel;
+        document.getElementById("orderStatusValue").textContent = t.statusConfirmed;
         document.getElementById("finishConfirmBtn").textContent = t.finishConfirmBtn;
         document.getElementById("footerTxt").textContent = t.footerTxt;
 
@@ -1208,16 +1370,10 @@
           return;
         }
 
-        var prod = null;
-        for (var i = 0; i < catalog.length; i++) {
-          if (catalog[i].id === id) {
-            prod = catalog[i];
-            break;
-          }
-        }
+        var prod = getProductById(id);
         if (!prod) return;
 
-        var qty = (kind === "wholesale") ? prod.minW : 1;
+        var minQ = (kind === "wholesale") ? prod.minW : 1;
         var unit = (kind === "wholesale") ? prod.wholesale : prod.retail;
         var key = id + "-" + kind;
 
@@ -1230,7 +1386,7 @@
         }
 
         if (existing) {
-          existing.qty += qty;
+          existing.qty += minQ;
         } else {
           cartList.push({
             key: key,
@@ -1239,9 +1395,29 @@
             nameEn: prod.nameEn,
             kind: kind,
             unit: unit,
-            qty: qty
+            qty: minQ,
+            minQty: minQ
           });
         }
+        saveCartToStorage();
+        renderCart();
+      }
+
+      function adjustCartQty(key, delta) {
+        for (var i = 0; i < cartList.length; i++) {
+          if (cartList[i].key === key) {
+            var item = cartList[i];
+            var step = (item.kind === "wholesale") ? (item.minQty || 1) : 1;
+            var minAllowed = (item.kind === "wholesale") ? (item.minQty || 1) : 1;
+            var nextQty = item.qty + (delta * step);
+            if (nextQty < minAllowed) {
+              nextQty = minAllowed;
+            }
+            item.qty = nextQty;
+            break;
+          }
+        }
+        saveCartToStorage();
         renderCart();
       }
 
@@ -1251,6 +1427,7 @@
           if (cartList[i].key !== key) next.push(cartList[i]);
         }
         cartList = next;
+        saveCartToStorage();
         renderCart();
       }
 
@@ -1264,20 +1441,41 @@
         var rowsEl = document.getElementById("cartRows");
         var sumEl = document.getElementById("cartSum");
         var subArea = document.getElementById("submitArea");
+        var formEl = document.getElementById("orderFormEl");
 
         rowsEl.innerHTML = "";
         subArea.innerHTML = "";
 
         if (cartList.length === 0) {
-          var pEmpty = document.createElement("p");
-          pEmpty.style.textAlign = "center";
-          pEmpty.style.color = "#64748b";
-          pEmpty.style.padding = "12px 0";
-          pEmpty.textContent = t.emptyCart;
-          rowsEl.appendChild(pEmpty);
-          sumEl.textContent = t.totalLbl + " 0 " + t.currency;
+          var emptyCard = document.createElement("div");
+          emptyCard.className = "empty-cart-card";
+
+          var titleP = document.createElement("div");
+          titleP.className = "empty-cart-title";
+          titleP.textContent = t.emptyCartTitle;
+
+          var subP = document.createElement("div");
+          subP.className = "empty-cart-sub";
+          subP.textContent = t.emptyCartSub;
+
+          var browseBtn = document.createElement("button");
+          browseBtn.type = "button";
+          browseBtn.className = "browse-toys-btn";
+          browseBtn.textContent = t.browseToysBtn;
+          browseBtn.addEventListener("click", goBackToStore);
+
+          emptyCard.appendChild(titleP);
+          emptyCard.appendChild(subP);
+          emptyCard.appendChild(browseBtn);
+          rowsEl.appendChild(emptyCard);
+
+          sumEl.style.display = "none";
+          formEl.style.display = "none";
           return;
         }
+
+        sumEl.style.display = "block";
+        formEl.style.display = "block";
 
         var total = 0;
         var hasRetail = false;
@@ -1290,6 +1488,7 @@
 
           var itemName = (lang === "en") ? item.nameEn : item.nameAr;
           var itemKindLabel = (item.kind === "wholesale") ? t.wholesaleLabel : t.retailLabel;
+          var minQ = (item.kind === "wholesale") ? (item.minQty || 1) : 1;
           var sub = item.unit * item.qty;
           total += sub;
 
@@ -1307,6 +1506,43 @@
           info.appendChild(br);
           info.appendChild(small);
 
+          if (item.kind === "wholesale") {
+            var br2 = document.createElement("br");
+            var minSmall = document.createElement("small");
+            minSmall.style.color = "#0284c7";
+            minSmall.style.fontWeight = "bold";
+            minSmall.textContent = t.minQtyNote.replace("{min}", minQ);
+            info.appendChild(br2);
+            info.appendChild(minSmall);
+          }
+
+          var actionsWrap = document.createElement("div");
+          actionsWrap.className = "qty-controls";
+
+          var minusBtn = document.createElement("button");
+          minusBtn.type = "button";
+          minusBtn.className = "qty-btn";
+          minusBtn.textContent = "-";
+          (function (itemKey) {
+            minusBtn.addEventListener("click", function () {
+              adjustCartQty(itemKey, -1);
+            });
+          })(item.key);
+
+          var qtySpan = document.createElement("span");
+          qtySpan.className = "qty-val";
+          qtySpan.textContent = item.qty;
+
+          var plusBtn = document.createElement("button");
+          plusBtn.type = "button";
+          plusBtn.className = "qty-btn";
+          plusBtn.textContent = "+";
+          (function (itemKey) {
+            plusBtn.addEventListener("click", function () {
+              adjustCartQty(itemKey, 1);
+            });
+          })(item.key);
+
           var delBtn = document.createElement("button");
           delBtn.type = "button";
           delBtn.className = "del-btn";
@@ -1317,8 +1553,13 @@
             });
           })(item.key);
 
+          actionsWrap.appendChild(minusBtn);
+          actionsWrap.appendChild(qtySpan);
+          actionsWrap.appendChild(plusBtn);
+          actionsWrap.appendChild(delBtn);
+
           row.appendChild(info);
-          row.appendChild(delBtn);
+          row.appendChild(actionsWrap);
           rowsEl.appendChild(row);
         }
 
@@ -1358,7 +1599,29 @@
         applyScreenState("store", true);
       }
 
-      function showConfirmationScreen(removedKeys, summaryText) {
+      function renderOrderConfirmationCard(refCode, summaryText) {
+        var statusCard = document.getElementById("orderStatusCard");
+        var refValEl = document.getElementById("orderRefValue");
+        var statusValEl = document.getElementById("orderStatusValue");
+        var box = document.getElementById("confirmSummaryBox");
+
+        if (refCode) {
+          refValEl.textContent = refCode;
+          statusValEl.textContent = t.statusConfirmed;
+          statusCard.style.display = "flex";
+        } else {
+          statusCard.style.display = "none";
+        }
+
+        if (summaryText) {
+          box.textContent = summaryText;
+          box.style.display = "block";
+        } else {
+          box.style.display = "none";
+        }
+      }
+
+      function showConfirmationScreen(removedKeys, refCode, summaryText) {
         var remaining = [];
         for (var i = 0; i < cartList.length; i++) {
           var skip = false;
@@ -1371,16 +1634,10 @@
           if (!skip) remaining.push(cartList[i]);
         }
         cartList = remaining;
+        saveCartToStorage();
+        saveLastOrderToStorage(refCode, summaryText);
         renderCart();
-
-        var box = document.getElementById("confirmSummaryBox");
-        if (summaryText) {
-          box.textContent = summaryText;
-          box.style.display = "block";
-        } else {
-          box.style.display = "none";
-        }
-
+        renderOrderConfirmationCard(refCode, summaryText);
         applyScreenState("confirmation", true);
       }
 
@@ -1463,6 +1720,7 @@
         }
         if (selected.length === 0) return;
 
+        var orderRef = generateOrderRef();
         var total = 0;
         var lines = [];
         for (var k = 0; k < selected.length; k++) {
@@ -1475,6 +1733,7 @@
         }
 
         var orderDetailsText =
+          t.refCodeLabel + " " + orderRef + "\n" +
           t.govLabel + ": " + gov + "\n" +
           (lang === "en" ? "Name" : "الاسم") + ": " + fn + " " + ln + "\n" +
           t.emLabel + ": " + em + "\n" +
@@ -1487,9 +1746,10 @@
 
         if (channel === "gmail") {
           var fd = new FormData();
-          fd.append("_subject", "New Order YAZZO TOYS - " + fn + " " + ln);
+          fd.append("_subject", "New Order (" + orderRef + ") YAZZO TOYS - " + fn + " " + ln);
           fd.append("_replyto", em);
           fd.append("_template", "table");
+          fd.append(t.refCodeLabel, orderRef);
           fd.append(t.govLabel, gov);
           fd.append(lang === "en" ? "Name" : "الاسم", fn + " " + ln);
           fd.append(t.emLabel, em);
@@ -1501,14 +1761,14 @@
           dispatchOrderImmediately(fd);
           document.getElementById("orderFormEl").reset();
           lastChannel = null;
-          showConfirmationScreen(usedKeys, orderDetailsText);
+          showConfirmationScreen(usedKeys, orderRef, orderDetailsText);
         } else if (channel === "wa") {
           var waText = (lang === "en" ? "New Wholesale Order - YAZZO TOYS\n" : "طلب جملة جديد - YAZZO TOYS\n") + orderDetailsText;
           var waUrl = "https://wa.me/" + TARGET_WA + "?text=" + encodeURIComponent(waText);
           window.open(waUrl, "_blank");
           document.getElementById("orderFormEl").reset();
           lastChannel = null;
-          showConfirmationScreen(usedKeys, orderDetailsText);
+          showConfirmationScreen(usedKeys, orderRef, orderDetailsText);
         }
       }
 
@@ -1517,6 +1777,11 @@
       updateCatButtons();
       renderProducts();
       renderCart();
+
+      var savedOrder = loadLastOrderFromStorage();
+      if (savedOrder) {
+        renderOrderConfirmationCard(savedOrder.refCode, savedOrder.summaryText);
+      }
 
       if (window.history && window.history.replaceState) {
         try {
