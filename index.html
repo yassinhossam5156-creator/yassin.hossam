@@ -818,7 +818,6 @@
       color: #ea580c;
     }
 
-    /* Interactive Lightbox over Website Background */
     .lightbox-overlay {
       position: fixed;
       inset: 0;
@@ -2012,7 +2011,6 @@
       var activeProductId = null;
       var drawerSubView = "main";
 
-      /* Lightbox State */
       var lbProductId = null;
       var lbIndex = 0;
       var lbZoomed = false;
@@ -3667,4 +3665,188 @@
         var ln = document.getElementById("lastNameIn").value.trim();
         var em = document.getElementById("emailIn").value.trim();
         var ad = document.getElementById("addrIn").value.trim();
-        var ph = document.getElementById("phoneIn").value.trim
+        var ph = document.getElementById("phoneIn").value.trim();
+        var notes = document.getElementById("notesIn").value.trim();
+
+        if (!gov || !fn || !ln || !em || !ad || !ph) {
+          errEl.textContent = t.errMissing;
+          errEl.style.display = "block";
+          return;
+        }
+
+        var emailPattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
+        if (!emailPattern.test(em)) {
+          errEl.textContent = t.errEmail;
+          errEl.style.display = "block";
+          return;
+        }
+
+        if (channel === "wa" && !wUnlocked) {
+          openCodeModal();
+          return;
+        }
+
+        var selected = [];
+        var usedKeys = [];
+        for (var i = 0; i < cartList.length; i++) {
+          if (cartList[i].kind === (channel === "wa" ? "wholesale" : "retail")) {
+            selected.push(cartList[i]);
+            usedKeys.push(cartList[i].key);
+          }
+        }
+        if (selected.length === 0) return;
+
+        var orderRef = generateOrderRef();
+        var total = 0;
+        var lines = [];
+        var itemsSnapshot = [];
+
+        for (var k = 0; k < selected.length; k++) {
+          var it = selected[k];
+          var sub = it.unit * it.qty;
+          total += sub;
+          var itemName = (lang === "en") ? it.nameEn : it.nameAr;
+          var codeTag = it.code ? (" (" + it.code + ")") : "";
+          var itemKindLabel = (it.kind === "wholesale") ? t.wholesaleLabel : t.retailLabel;
+          lines.push((k + 1) + "- " + itemName + codeTag + " [" + itemKindLabel + "] | " + it.qty + " × " + it.unit + " = " + sub + " " + t.currency);
+          itemsSnapshot.push({
+            prodId: it.prodId,
+            code: it.code || "",
+            name: itemName,
+            kindLabel: itemKindLabel,
+            image: it.image || getFirstImageForProduct(it.prodId),
+            theme: it.theme || "car",
+            qty: it.qty,
+            unit: it.unit
+          });
+        }
+
+        var notesLine = notes ? (t.notesSummaryLbl + ": " + notes + "\n") : "";
+
+        var orderDetailsText =
+          t.refCodeLabel + " " + orderRef + "\n" +
+          t.govLabel + ": " + gov + "\n" +
+          (lang === "en" ? "Name" : "الاسم") + ": " + fn + " " + ln + "\n" +
+          t.emLabel + ": " + em + "\n" +
+          t.adLabel + ": " + ad + "\n" +
+          t.phLabel + ": " + ph + "\n" +
+          notesLine +
+          "-------------------------\n" +
+          lines.join("\n") + "\n" +
+          "-------------------------\n" +
+          t.totalLbl + " " + total + " " + t.currency;
+
+        if (channel === "gmail") {
+          var fd = new FormData();
+          fd.append("_subject", "New Order (" + orderRef + ") YAZZO TOYS - " + fn + " " + ln);
+          fd.append("_replyto", em);
+          fd.append("_template", "table");
+          fd.append(t.refCodeLabel, orderRef);
+          fd.append(t.govLabel, gov);
+          fd.append(lang === "en" ? "Name" : "الاسم", fn + " " + ln);
+          fd.append(t.emLabel, em);
+          fd.append(t.adLabel, ad);
+          fd.append(t.phLabel, ph);
+          if (notes) fd.append(t.notesSummaryLbl, notes);
+          fd.append(t.totalLbl, total + " " + t.currency);
+          fd.append(lang === "en" ? "Order Details" : "تفاصيل الطلب", orderDetailsText);
+
+          dispatchOrderImmediately(fd);
+          document.getElementById("orderFormEl").reset();
+          lastChannel = null;
+          showConfirmationScreen(usedKeys, orderRef, orderDetailsText, itemsSnapshot);
+        } else if (channel === "wa") {
+          var waText = (lang === "en" ? "New Wholesale Order - YAZZO TOYS\n" : "طلب جملة جديد - YAZZO TOYS\n") + orderDetailsText;
+          var waUrl = "https://wa.me/" + TARGET_WA + "?text=" + encodeURIComponent(waText);
+          window.open(waUrl, "_blank");
+          document.getElementById("orderFormEl").reset();
+          lastChannel = null;
+          showConfirmationScreen(usedKeys, orderRef, orderDetailsText, itemsSnapshot);
+        }
+      }
+
+      applyStaticTranslations();
+      updateModeButtons();
+      updateCatButtons();
+      updateFavoriteBadges();
+      renderProducts();
+      renderCart();
+
+      var savedOrder = loadLastOrderFromStorage();
+      if (savedOrder) {
+        renderOrderConfirmationCard(savedOrder.refCode, savedOrder.summaryText, savedOrder.items);
+      }
+
+      if (window.history && window.history.replaceState) {
+        try {
+          window.history.replaceState({ yazzoScreen: "store" }, "", "#store");
+        } catch (eInit) {}
+      }
+
+      document.getElementById("openDrawerBtn").addEventListener("click", openSideDrawer);
+      document.getElementById("closeDrawerBtn").addEventListener("click", closeSideDrawer);
+      document.getElementById("drawerBackdrop").addEventListener("click", closeSideDrawer);
+      document.getElementById("drawerBackBtn").addEventListener("click", function () {
+        setDrawerView("main");
+      });
+      document.getElementById("navHomeBtn").addEventListener("click", goBackToStore);
+      document.getElementById("navCategoriesBtn").addEventListener("click", function () {
+        setDrawerView("categories");
+      });
+      document.getElementById("navFavoritesBtn").addEventListener("click", function () {
+        setDrawerView("favorites");
+      });
+      document.getElementById("langArBtn").addEventListener("click", function () {
+        setLanguage("ar");
+      });
+      document.getElementById("langEnBtn").addEventListener("click", function () {
+        setLanguage("en");
+      });
+      document.getElementById("navSupportBtn").addEventListener("click", openSupportScreen);
+      document.getElementById("brandHomeLink").addEventListener("click", function (ev) {
+        ev.preventDefault();
+        goBackToStore();
+      });
+
+      document.getElementById("qInput").addEventListener("input", renderProducts);
+      document.getElementById("searchBtn").addEventListener("click", renderProducts);
+      document.getElementById("openBasketTopBtn").addEventListener("click", openCheckoutScreen);
+      document.getElementById("backFromSupportBtn").addEventListener("click", goBackToStore);
+      document.getElementById("backFromDetailsBtn").addEventListener("click", goBackToStore);
+      document.getElementById("backFromCheckoutBtn").addEventListener("click", goBackToStore);
+      document.getElementById("backFromConfirmBtn").addEventListener("click", goBackToStore);
+      document.getElementById("finishConfirmBtn").addEventListener("click", goBackToStore);
+      document.getElementById("closeCodeBtn").addEventListener("click", closeCodeModal);
+      document.getElementById("submitCodeBtn").addEventListener("click", verifyCode);
+      document.getElementById("orderFormEl").addEventListener("submit", handleOrderSubmit);
+
+      document.getElementById("lbCloseBtn").addEventListener("click", closeLightbox);
+      document.getElementById("lbZoomBtn").addEventListener("click", function () {
+        lbZoomed = !lbZoomed;
+        renderLightbox();
+      });
+      document.getElementById("lbPrevBtn").addEventListener("click", function () {
+        var p = getProductById(lbProductId);
+        if (!p) return;
+        var imgs = getLightboxImages(p);
+        lbZoomed = false;
+        lbIndex = (lbIndex - 1 + imgs.length) % imgs.length;
+        renderLightbox();
+      });
+      document.getElementById("lbNextBtn").addEventListener("click", function () {
+        var p = getProductById(lbProductId);
+        if (!p) return;
+        var imgs = getLightboxImages(p);
+        lbZoomed = false;
+        lbIndex = (lbIndex + 1) % imgs.length;
+        renderLightbox();
+      });
+      document.getElementById("lbStage").addEventListener("click", function (ev) {
+        if (ev.target === this || ev.target === document.getElementById("lbImgWrap")) {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
