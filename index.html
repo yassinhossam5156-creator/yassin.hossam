@@ -470,11 +470,33 @@
       flex-wrap: wrap;
       padding: 10px 12px;
       border-bottom: 1px dashed #bae6fd;
-      gap: 10px;
-      background: rgba(255, 255, 255, 0.9);
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.92);
       border-radius: 12px;
       margin-bottom: 8px;
     }
+    .c-item-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 210px;
+    }
+    .c-thumb {
+      width: 68px;
+      height: 54px;
+      border-radius: 10px;
+      border: 1.5px solid #7dd3fc;
+      background: #f0f9ff;
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .c-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .c-thumb svg { width: 100%; height: 100%; display: block; }
+
     .qty-controls { display: inline-flex; align-items: center; gap: 6px; }
     .qty-btn {
       width: 28px;
@@ -530,6 +552,21 @@
       font-size: 12px;
       font-weight: bold;
     }
+    .confirm-items-list {
+      text-align: start;
+      margin-bottom: 14px;
+    }
+    .confirm-toy-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+    .confirm-toy-info { flex: 1; font-size: 13px; color: #0f172a; }
     .confirm-meta { text-align: start; background: rgba(255, 255, 255, 0.92); border: 1.5px solid #bae6fd; border-radius: 12px; padding: 12px 14px; font-size: 13px; color: #1e293b; margin-bottom: 18px; white-space: pre-line; }
     .done-btn { background: #fb923c; color: #ffffff; border: 1.5px solid #f97316; padding: 11px 26px; border-radius: 12px; font-weight: bold; font-size: 14px; cursor: pointer; }
 
@@ -665,6 +702,7 @@
           <span class="status-pill" id="orderStatusValue">-</span>
         </div>
 
+        <div class="confirm-items-list" id="confirmItemsBox" style="display:none;"></div>
         <div class="confirm-meta" id="confirmSummaryBox" style="display:none;"></div>
         <button type="button" class="done-btn" id="finishConfirmBtn">العودة إلى المتجر</button>
       </div>
@@ -1112,6 +1150,12 @@
         return null;
       }
 
+      function getFirstImageForProduct(prodId) {
+        var prod = getProductById(prodId);
+        if (prod && prod.images && prod.images.length) return prod.images[0];
+        return "";
+      }
+
       function loadCartFromStorage() {
         try {
           var raw = window.localStorage.getItem(STORAGE_CART_KEY);
@@ -1134,6 +1178,8 @@
               code: prod.code || "",
               nameAr: prod.nameAr,
               nameEn: prod.nameEn,
+              image: it.image || getFirstImageForProduct(prod.id),
+              theme: prod.theme || "car",
               kind: kind,
               unit: unit,
               qty: qty,
@@ -1152,11 +1198,12 @@
         } catch (err) {}
       }
 
-      function saveLastOrderToStorage(refCode, summaryText) {
+      function saveLastOrderToStorage(refCode, summaryText, itemsSnapshot) {
         try {
           window.localStorage.setItem(STORAGE_LAST_ORDER_KEY, JSON.stringify({
             refCode: refCode,
-            summaryText: summaryText
+            summaryText: summaryText,
+            items: itemsSnapshot || []
           }));
         } catch (err) {}
       }
@@ -1419,6 +1466,26 @@
         }
 
         return svg;
+      }
+
+      function buildThumbBox(imgSrc, altText, fallbackTheme) {
+        var box = document.createElement("div");
+        box.className = "c-thumb";
+
+        if (!imgSrc) {
+          box.appendChild(buildArtwork(fallbackTheme || "car"));
+          return box;
+        }
+
+        var img = document.createElement("img");
+        img.src = imgSrc;
+        img.alt = altText || "";
+        img.onerror = function () {
+          box.innerHTML = "";
+          box.appendChild(buildArtwork(fallbackTheme || "car"));
+        };
+        box.appendChild(img);
+        return box;
       }
 
       function buildMediaSlider(p, isDetailView, onSlideChange) {
@@ -2000,6 +2067,7 @@
         var minQ = (kind === "wholesale") ? prod.minW : 1;
         var unit = (kind === "wholesale") ? prod.wholesale : prod.retail;
         var key = id + "-" + kind;
+        var firstImg = getFirstImageForProduct(prod.id);
 
         var existing = null;
         for (var j = 0; j < cartList.length; j++) {
@@ -2011,6 +2079,7 @@
 
         if (existing) {
           existing.qty += minQ;
+          if (!existing.image && firstImg) existing.image = firstImg;
         } else {
           cartList.push({
             key: key,
@@ -2018,6 +2087,8 @@
             code: prod.code || "",
             nameAr: prod.nameAr,
             nameEn: prod.nameEn,
+            image: firstImg,
+            theme: prod.theme || "car",
             kind: kind,
             unit: unit,
             qty: minQ,
@@ -2127,6 +2198,12 @@
           var row = document.createElement("div");
           row.className = "c-item";
 
+          var mainWrap = document.createElement("div");
+          mainWrap.className = "c-item-main";
+
+          var thumb = buildThumbBox(item.image || getFirstImageForProduct(item.prodId), itemName, item.theme);
+          mainWrap.appendChild(thumb);
+
           var info = document.createElement("div");
           var strong = document.createElement("strong");
           strong.textContent = codePrefix + itemName + " (" + itemKindLabel + ")";
@@ -2147,6 +2224,8 @@
             info.appendChild(br2);
             info.appendChild(minSmall);
           }
+
+          mainWrap.appendChild(info);
 
           var actionsWrap = document.createElement("div");
           actionsWrap.className = "qty-controls";
@@ -2190,7 +2269,7 @@
           actionsWrap.appendChild(plusBtn);
           actionsWrap.appendChild(delBtn);
 
-          row.appendChild(info);
+          row.appendChild(mainWrap);
           row.appendChild(actionsWrap);
           rowsEl.appendChild(row);
         }
@@ -2232,10 +2311,11 @@
         renderProducts();
       }
 
-      function renderOrderConfirmationCard(refCode, summaryText) {
+      function renderOrderConfirmationCard(refCode, summaryText, itemsSnapshot) {
         var statusCard = document.getElementById("orderStatusCard");
         var refValEl = document.getElementById("orderRefValue");
         var statusValEl = document.getElementById("orderStatusValue");
+        var itemsBox = document.getElementById("confirmItemsBox");
         var box = document.getElementById("confirmSummaryBox");
 
         if (refCode) {
@@ -2246,6 +2326,36 @@
           statusCard.style.display = "none";
         }
 
+        itemsBox.innerHTML = "";
+        if (Array.isArray(itemsSnapshot) && itemsSnapshot.length > 0) {
+          for (var i = 0; i < itemsSnapshot.length; i++) {
+            var it = itemsSnapshot[i];
+            var toyRow = document.createElement("div");
+            toyRow.className = "confirm-toy-row";
+
+            var thumb = buildThumbBox(it.image || getFirstImageForProduct(it.prodId), it.name || "", it.theme || "car");
+            toyRow.appendChild(thumb);
+
+            var info = document.createElement("div");
+            info.className = "confirm-toy-info";
+            var titleStrong = document.createElement("strong");
+            titleStrong.textContent = (it.code ? ("[" + it.code + "] ") : "") + (it.name || "");
+            var br1 = document.createElement("br");
+            var lineSmall = document.createElement("small");
+            lineSmall.textContent = (it.kindLabel ? (it.kindLabel + " — ") : "") + it.qty + " × " + it.unit + " = " + (it.qty * it.unit) + " " + t.currency;
+
+            info.appendChild(titleStrong);
+            info.appendChild(br1);
+            info.appendChild(lineSmall);
+            toyRow.appendChild(info);
+
+            itemsBox.appendChild(toyRow);
+          }
+          itemsBox.style.display = "block";
+        } else {
+          itemsBox.style.display = "none";
+        }
+
         if (summaryText) {
           box.textContent = summaryText;
           box.style.display = "block";
@@ -2254,7 +2364,7 @@
         }
       }
 
-      function showConfirmationScreen(removedKeys, refCode, summaryText) {
+      function showConfirmationScreen(removedKeys, refCode, summaryText, itemsSnapshot) {
         var remaining = [];
         for (var i = 0; i < cartList.length; i++) {
           var skip = false;
@@ -2268,9 +2378,9 @@
         }
         cartList = remaining;
         saveCartToStorage();
-        saveLastOrderToStorage(refCode, summaryText);
+        saveLastOrderToStorage(refCode, summaryText, itemsSnapshot);
         renderCart();
-        renderOrderConfirmationCard(refCode, summaryText);
+        renderOrderConfirmationCard(refCode, summaryText, itemsSnapshot);
         applyScreenState("confirmation", true);
       }
 
@@ -2356,6 +2466,8 @@
         var orderRef = generateOrderRef();
         var total = 0;
         var lines = [];
+        var itemsSnapshot = [];
+
         for (var k = 0; k < selected.length; k++) {
           var it = selected[k];
           var sub = it.unit * it.qty;
@@ -2364,6 +2476,16 @@
           var codeTag = it.code ? (" (" + it.code + ")") : "";
           var itemKindLabel = (it.kind === "wholesale") ? t.wholesaleLabel : t.retailLabel;
           lines.push((k + 1) + "- " + itemName + codeTag + " [" + itemKindLabel + "] | " + it.qty + " × " + it.unit + " = " + sub + " " + t.currency);
+          itemsSnapshot.push({
+            prodId: it.prodId,
+            code: it.code || "",
+            name: itemName,
+            kindLabel: itemKindLabel,
+            image: it.image || getFirstImageForProduct(it.prodId),
+            theme: it.theme || "car",
+            qty: it.qty,
+            unit: it.unit
+          });
         }
 
         var orderDetailsText =
@@ -2395,14 +2517,14 @@
           dispatchOrderImmediately(fd);
           document.getElementById("orderFormEl").reset();
           lastChannel = null;
-          showConfirmationScreen(usedKeys, orderRef, orderDetailsText);
+          showConfirmationScreen(usedKeys, orderRef, orderDetailsText, itemsSnapshot);
         } else if (channel === "wa") {
           var waText = (lang === "en" ? "New Wholesale Order - YAZZO TOYS\n" : "طلب جملة جديد - YAZZO TOYS\n") + orderDetailsText;
           var waUrl = "https://wa.me/" + TARGET_WA + "?text=" + encodeURIComponent(waText);
           window.open(waUrl, "_blank");
           document.getElementById("orderFormEl").reset();
           lastChannel = null;
-          showConfirmationScreen(usedKeys, orderRef, orderDetailsText);
+          showConfirmationScreen(usedKeys, orderRef, orderDetailsText, itemsSnapshot);
         }
       }
 
@@ -2414,7 +2536,7 @@
 
       var savedOrder = loadLastOrderFromStorage();
       if (savedOrder) {
-        renderOrderConfirmationCard(savedOrder.refCode, savedOrder.summaryText);
+        renderOrderConfirmationCard(savedOrder.refCode, savedOrder.summaryText, savedOrder.items);
       }
 
       if (window.history && window.history.replaceState) {
