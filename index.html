@@ -24,6 +24,32 @@
       border-bottom: 2px solid #ffffff;
     }
     .hdr-wrap { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .hdr-start { display: inline-flex; align-items: center; gap: 8px; }
+    .menu-burger-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #0c4a6e;
+      border: 1.5px solid #38bdf8;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: 0.15s;
+    }
+    .menu-burger-btn:hover { background: #e0f2fe; }
+    .menu-burger-btn span {
+      display: block;
+      width: 20px;
+      height: 2.5px;
+      background: #0c4a6e;
+      border-radius: 2px;
+    }
+
     .brand {
       display: inline-flex;
       align-items: center;
@@ -39,7 +65,7 @@
       display: block;
       border-radius: 10px;
     }
-    .search-row { display: flex; flex: 1; min-width: 220px; }
+    .search-row { display: flex; flex: 1; min-width: 200px; }
     .search-row input {
       width: 100%;
       padding: 9px 12px;
@@ -102,6 +128,101 @@
     }
     html[dir="rtl"] .w-status { margin-right: auto; }
     html[dir="ltr"] .w-status { margin-left: auto; }
+
+    /* Sidebar Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.48);
+      z-index: 140;
+      display: none;
+    }
+    .drawer-backdrop.show { display: block; }
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 290px;
+      max-width: 84vw;
+      background: linear-gradient(180deg, #ffffff 0%, #fefce8 60%, #f0f9ff 100%);
+      z-index: 150;
+      box-shadow: 0 10px 32px rgba(15, 23, 42, 0.22);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease;
+    }
+    html[dir="rtl"] .side-drawer {
+      right: 0;
+      border-left: 2px solid #7dd3fc;
+      transform: translateX(105%);
+    }
+    html[dir="ltr"] .side-drawer {
+      left: 0;
+      border-right: 2px solid #7dd3fc;
+      transform: translateX(-105%);
+    }
+    .side-drawer.open { transform: translateX(0) !important; }
+
+    .drawer-hdr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      background: linear-gradient(90deg, #fde047 0%, #7dd3fc 55%, #86efac 100%);
+      border-bottom: 1.5px solid #ffffff;
+    }
+    .drawer-hdr h3 { font-size: 17px; color: #0f172a; }
+    .drawer-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: #ffffff;
+      color: #e11d48;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .drawer-list {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      overflow-y: auto;
+    }
+    .drawer-item-btn {
+      width: 100%;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: start;
+      transition: 0.15s;
+    }
+    .drawer-item-btn:hover { background: #e0f2fe; border-color: #38bdf8; }
+    .drawer-item-btn.active { background: #38bdf8; color: #ffffff; border-color: #0284c7; }
+    .drawer-item-left { display: inline-flex; align-items: center; gap: 10px; }
+    .drawer-badge {
+      background: #fef08a;
+      color: #854d0e;
+      font-size: 12px;
+      padding: 2px 9px;
+      border-radius: 12px;
+      font-weight: bold;
+    }
+    .drawer-item-btn.active .drawer-badge {
+      background: #ffffff;
+      color: #0c4a6e;
+    }
 
     .banner {
       background: linear-gradient(135deg, #fef9c3 0%, #e0f2fe 50%, #dcfce7 100%);
@@ -286,6 +407,28 @@
       transition: 0.15s;
     }
     .add-cart-btn:hover { background: #e0f2fe; }
+    .fav-btn {
+      width: 100%;
+      background: #fff1f2;
+      color: #be123c;
+      border: 1.5px solid #fda4af;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.15s;
+    }
+    .fav-btn:hover { background: #ffe4e6; }
+    .fav-btn.saved {
+      background: #e11d48;
+      color: #ffffff;
+      border-color: #be123c;
+    }
     .card-stepper {
       display: flex;
       align-items: center;
@@ -370,6 +513,120 @@
       font-weight: bold;
       cursor: pointer;
       font-size: 13px;
+    }
+
+    /* Categories Stacked List Screen */
+    .cat-stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cat-stack-card {
+      width: 100%;
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: start;
+      transition: 0.15s;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.06);
+    }
+    .cat-stack-card:hover {
+      border-color: #38bdf8;
+      background: #f0f9ff;
+    }
+    .cat-stack-title {
+      font-size: 17px;
+      font-weight: bold;
+      color: #0f172a;
+    }
+    .cat-stack-sub {
+      font-size: 13px;
+      color: #475569;
+    }
+    .cat-stack-count {
+      background: #fef08a;
+      color: #854d0e;
+      border: 1px solid #fde047;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    /* Help & Support Screen */
+    .support-card {
+      background: #ffffff;
+      border: 2px solid #bae6fd;
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+    }
+    .support-title {
+      font-size: 20px;
+      font-weight: bold;
+      color: #0c4a6e;
+      margin-bottom: 8px;
+    }
+    .support-desc {
+      font-size: 14px;
+      color: #475569;
+      margin-bottom: 18px;
+    }
+    .support-phone-box {
+      background: #fefce8;
+      border: 2px solid #fde047;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .support-phone-lbl {
+      font-size: 13px;
+      font-weight: bold;
+      color: #0c4a6e;
+      margin-bottom: 4px;
+    }
+    .support-phone-num {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ea580c;
+      direction: ltr;
+      letter-spacing: 1px;
+    }
+    .support-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .support-call-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #38bdf8;
+      color: #ffffff;
+      border: 1.5px solid #0284c7;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .support-wa-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: #22c55e;
+      color: #ffffff;
+      border: 1.5px solid #16a34a;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 14px;
     }
 
     .detail-hero-pic {
@@ -457,6 +714,7 @@
     .f-group { margin-bottom: 12px; }
     .f-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 5px; color: #0c4a6e; }
     .ctrl { width: 100%; padding: 10px 12px; border: 1.5px solid #7dd3fc; border-radius: 10px; font-size: 14px; background: #ffffff; color: #0f172a; }
+    textarea.ctrl { min-height: 78px; resize: vertical; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
     .code-ok-btn { width: 100%; background: #38bdf8; color: #ffffff; border: 1.5px solid #0284c7; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 8px; font-size: 14px; }
@@ -580,17 +838,50 @@
       font-weight: bold;
       border-top: 2px solid #ffffff;
     }
-    @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+    @media (max-width: 520px) {
+      .two-col, .support-actions { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
 
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="sideDrawer" class="side-drawer" aria-hidden="true">
+    <div class="drawer-hdr">
+      <h3 id="drawerTitle">القائمة</h3>
+      <button type="button" class="drawer-close-btn" id="closeDrawerBtn" aria-label="Close">&times;</button>
+    </div>
+    <div class="drawer-list">
+      <button type="button" class="drawer-item-btn active" id="navHomeBtn">
+        <span class="drawer-item-left"><span>🏠</span><span id="navHomeTxt">الصفحة الرئيسية</span></span>
+      </button>
+      <button type="button" class="drawer-item-btn" id="navCategoriesBtn">
+        <span class="drawer-item-left"><span>🧸</span><span id="navCategoriesTxt">الأقسام</span></span>
+        <span>&#8250;</span>
+      </button>
+      <button type="button" class="drawer-item-btn" id="navFavoritesBtn">
+        <span class="drawer-item-left"><span>❤️</span><span id="navFavoritesTxt">المفضلة</span></span>
+        <span class="drawer-badge" id="navFavBadge">0</span>
+      </button>
+      <button type="button" class="drawer-item-btn" id="navSupportBtn">
+        <span class="drawer-item-left"><span>📞</span><span id="navSupportTxt">المساعدة والدعم</span></span>
+      </button>
+    </div>
+  </aside>
+
   <div id="storeView">
     <header>
       <div class="hdr-wrap">
-        <a href="#" class="brand" aria-label="YAZZO TOYS">
-          <img src="Yazzo%20Toys%20Boy%20and%20Teddy%20Logo.png" alt="YAZZO TOYS" />
-        </a>
+        <div class="hdr-start">
+          <button type="button" class="menu-burger-btn" id="openDrawerBtn" aria-label="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+          <a href="#" class="brand" id="brandHomeLink" aria-label="YAZZO TOYS">
+            <img src="Yazzo%20Toys%20Boy%20and%20Teddy%20Logo.png" alt="YAZZO TOYS" />
+          </a>
+        </div>
         <div class="search-row">
           <input type="text" id="qInput" placeholder="ابحث عن لعبة..." />
           <button type="button" id="searchBtn">بحث</button>
@@ -625,6 +916,47 @@
     </main>
 
     <footer id="footerTxt">YAZZO TOYS — جميع الحقوق محفوظة</footer>
+  </div>
+
+  <div id="categoriesPage" class="standalone-screen" aria-hidden="true">
+    <div class="screen-container">
+      <div class="screen-top-bar">
+        <h2 id="categoriesPageTitle">الأقسام</h2>
+        <button type="button" class="back-store-btn" id="backFromCategoriesBtn">العودة للمتجر</button>
+      </div>
+      <div id="categoriesListWrap" class="cat-stack-list"></div>
+    </div>
+  </div>
+
+  <div id="favoritesPage" class="standalone-screen" aria-hidden="true">
+    <div class="screen-container">
+      <div class="screen-top-bar">
+        <h2 id="favoritesPageTitle">المفضلة</h2>
+        <button type="button" class="back-store-btn" id="backFromFavoritesBtn">العودة للمتجر</button>
+      </div>
+      <div id="favoritesBody"></div>
+    </div>
+  </div>
+
+  <div id="supportPage" class="standalone-screen" aria-hidden="true">
+    <div class="screen-container">
+      <div class="screen-top-bar">
+        <h2 id="supportPageTitle">المساعدة والدعم</h2>
+        <button type="button" class="back-store-btn" id="backFromSupportBtn">العودة للمتجر</button>
+      </div>
+      <div class="support-card">
+        <div class="support-title" id="supportCardHeading">تواصل معنا لأي استفسار أو مساعدة</div>
+        <p class="support-desc" id="supportCardSub">فريق YAZZO TOYS جاهز للرد على استفساراتكم بخصوص الألعاب أو الطلبات أو أسعار الجملة.</p>
+        <div class="support-phone-box">
+          <div class="support-phone-lbl" id="supportPhoneLbl">رقم التواصل المباشر</div>
+          <div class="support-phone-num">01000153839</div>
+        </div>
+        <div class="support-actions">
+          <a href="tel:01000153839" class="support-call-btn" id="supportCallLink">اتصال هاتفي مباشر</a>
+          <a href="https://wa.me/201000153839" target="_blank" rel="noopener" class="support-wa-btn" id="supportWaLink">تواصل عبر واتساب</a>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div id="detailsPage" class="standalone-screen" aria-hidden="true">
@@ -679,6 +1011,11 @@
           <input type="tel" id="phoneIn" class="ctrl" required />
         </div>
 
+        <div class="f-group">
+          <label for="notesIn" id="notesLabel">ملاحظات أو اقتراحات للطلب (اختياري)</label>
+          <textarea id="notesIn" class="ctrl" placeholder="اكتب أي ملاحظات إضافية بخصوص الطلب أو التوصيل (اختياري)"></textarea>
+        </div>
+
         <div class="err-txt" id="formErrMsg"></div>
         <div id="submitArea"></div>
       </form>
@@ -731,6 +1068,7 @@
       var TARGET_WA = "201000153839";
       var SECRET_W_CODE = "YAZZO2026";
       var STORAGE_CART_KEY = "yazzo_toys_cart_v1";
+      var STORAGE_FAV_KEY = "yazzo_toys_favs_v1";
       var STORAGE_LAST_ORDER_KEY = "yazzo_toys_last_order_v1";
 
       function detectDeviceLang() {
@@ -755,6 +1093,25 @@
       var i18n = {
         ar: {
           dir: "rtl",
+          drawerTitle: "القائمة",
+          navHome: "الصفحة الرئيسية",
+          navCategories: "الأقسام",
+          navFavorites: "المفضلة",
+          navSupport: "المساعدة والدعم",
+          categoriesPageTitle: "الأقسام",
+          favoritesPageTitle: "المفضلة",
+          supportPageTitle: "المساعدة والدعم",
+          supportCardHeading: "تواصل معنا لأي استفسار أو مساعدة",
+          supportCardSub: "فريق YAZZO TOYS جاهز للرد على استفساراتكم بخصوص الألعاب أو الطلبات أو أسعار الجملة.",
+          supportPhoneLbl: "رقم التواصل المباشر",
+          supportCallLink: "اتصال هاتفي مباشر",
+          supportWaLink: "تواصل عبر واتساب",
+          catCountLabel: "{count} منتج",
+          emptyFavTitle: "قائمة المفضلة فارغة حالياً",
+          emptyFavSub: "اضغط على زر Add to Favorite في أي لعبة لحفظها هنا والرجوع لها في أي وقت.",
+          addToFavBtn: "Add to Favorite",
+          savedInFavBtn: "في المفضلة ♥",
+          removeFavBtn: "إزالة من المفضلة",
           searchPlaceholder: "ابحث عن لعبة أو كود...",
           searchBtn: "بحث",
           modeAll: "الكل",
@@ -771,6 +1128,11 @@
           catDolls: "عرايس",
           catEdu: "تعليمية",
           catActive: "حركية",
+          catAllSub: "عرض جميع الألعاب المتاحة في المتجر",
+          catCarsSub: "سيارات ريموت، شحن، ودفع رباعي",
+          catDollsSub: "عرايس وإكسسوارات وبيوت دمى",
+          catEduSub: "قطارات، مكعبات، وألعاب تنمية المهارات",
+          catActiveSub: "سكوتر وألعاب حركة ونشاط للأطفال",
           retailPriceLbl: "سعر القطاعي:",
           wholesalePriceLbl: "جملة (أقل كمية {min}):",
           lockNote: "أدخل كود الجملة لإظهار أسعار الجملة",
@@ -807,6 +1169,9 @@
           emLabel: "البريد الإلكتروني",
           adLabel: "عنوان الشحن",
           phLabel: "رقم التواصل",
+          notesLabel: "ملاحظات أو اقتراحات للطلب (اختياري)",
+          notesPlaceholder: "اكتب أي ملاحظات إضافية بخصوص الطلب أو التوصيل (اختياري)",
+          notesSummaryLbl: "ملاحظات الطلب",
           errAddFirst: "يرجى إضافة منتج إلى السلة أولاً",
           errMissing: "يرجى إدخال جميع البيانات المطلوبة",
           errEmail: "يرجى كتابة بريد إلكتروني صحيح مثل name@gmail.com",
@@ -819,6 +1184,25 @@
         },
         en: {
           dir: "ltr",
+          drawerTitle: "Menu",
+          navHome: "Home",
+          navCategories: "Categories",
+          navFavorites: "Favorites",
+          navSupport: "Help & Support",
+          categoriesPageTitle: "Categories",
+          favoritesPageTitle: "Favorites",
+          supportPageTitle: "Help & Support",
+          supportCardHeading: "Contact Us for Any Help or Inquiry",
+          supportCardSub: "The YAZZO TOYS team is ready to assist you with toys, orders, or wholesale pricing.",
+          supportPhoneLbl: "Direct Phone Number",
+          supportCallLink: "Call Directly",
+          supportWaLink: "Chat on WhatsApp",
+          catCountLabel: "{count} items",
+          emptyFavTitle: "Your favorites list is currently empty",
+          emptyFavSub: "Tap Add to Favorite on any toy to save it here for later.",
+          addToFavBtn: "Add to Favorite",
+          savedInFavBtn: "In Favorites ♥",
+          removeFavBtn: "Remove from Favorites",
           searchPlaceholder: "Search for a toy or code...",
           searchBtn: "Search",
           modeAll: "All",
@@ -835,6 +1219,11 @@
           catDolls: "Dolls",
           catEdu: "Educational",
           catActive: "Active",
+          catAllSub: "Browse all available toys in the store",
+          catCarsSub: "RC cars, rechargeable vehicles, and 4x4 jeeps",
+          catDollsSub: "Dolls, accessories, and dollhouse playsets",
+          catEduSub: "Train sets, building blocks, and learning toys",
+          catActiveSub: "Scooters and active outdoor/indoor play",
           retailPriceLbl: "Retail Price:",
           wholesalePriceLbl: "Wholesale (Min {min}):",
           lockNote: "Enter wholesale code to view wholesale prices",
@@ -871,6 +1260,9 @@
           emLabel: "Email",
           adLabel: "Shipping Address",
           phLabel: "Phone Number",
+          notesLabel: "Order Notes or Suggestions (Optional)",
+          notesPlaceholder: "Add any optional notes or delivery suggestions",
+          notesSummaryLbl: "Order Notes",
           errAddFirst: "Please add an item to the basket first",
           errMissing: "Please fill in all required fields",
           errEmail: "Please enter a valid email such as name@gmail.com",
@@ -917,11 +1309,11 @@
       ];
 
       var categories = [
-        { key: "all", ar: "الكل", en: "All", label: t.catAll },
-        { key: "cars", ar: "سيارات", en: "Cars", label: t.catCars },
-        { key: "dolls", ar: "عرايس", en: "Dolls", label: t.catDolls },
-        { key: "edu", ar: "تعليمية", en: "Educational", label: t.catEdu },
-        { key: "active", ar: "حركية", en: "Active", label: t.catActive }
+        { key: "all", ar: "الكل", en: "All", label: t.catAll, sub: t.catAllSub },
+        { key: "cars", ar: "سيارات", en: "Cars", label: t.catCars, sub: t.catCarsSub },
+        { key: "dolls", ar: "عرايس", en: "Dolls", label: t.catDolls, sub: t.catDollsSub },
+        { key: "edu", ar: "تعليمية", en: "Educational", label: t.catEdu, sub: t.catEduSub },
+        { key: "active", ar: "حركية", en: "Active", label: t.catActive, sub: t.catActiveSub }
       ];
 
       var catalog = [
@@ -1189,6 +1581,61 @@
         return "";
       }
 
+      function loadFavoritesFromStorage() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_FAV_KEY);
+          if (!raw) return [];
+          var parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          var clean = [];
+          for (var i = 0; i < parsed.length; i++) {
+            var idNum = parseInt(parsed[i], 10);
+            if (!isNaN(idNum) && getProductById(idNum) && clean.indexOf(idNum) === -1) {
+              clean.push(idNum);
+            }
+          }
+          return clean;
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveFavoritesToStorage() {
+        try {
+          window.localStorage.setItem(STORAGE_FAV_KEY, JSON.stringify(favoriteIds));
+        } catch (err) {}
+      }
+
+      var favoriteIds = loadFavoritesFromStorage();
+
+      function isFavorite(prodId) {
+        return favoriteIds.indexOf(prodId) !== -1;
+      }
+
+      function updateFavoriteBadges() {
+        var badge = document.getElementById("navFavBadge");
+        if (badge) badge.textContent = favoriteIds.length;
+      }
+
+      function toggleFavorite(prodId) {
+        var idx = favoriteIds.indexOf(prodId);
+        if (idx === -1) {
+          favoriteIds.push(prodId);
+        } else {
+          favoriteIds.splice(idx, 1);
+        }
+        saveFavoritesToStorage();
+        updateFavoriteBadges();
+
+        if (activeScreen === "store") {
+          renderProducts();
+        } else if (activeScreen === "details") {
+          renderProductDetails();
+        } else if (activeScreen === "favorites") {
+          renderFavoritesScreen();
+        }
+      }
+
       function loadCartFromStorage() {
         try {
           var raw = window.localStorage.getItem(STORAGE_CART_KEY);
@@ -1265,6 +1712,35 @@
       var activeScreen = "store";
       var activeProductId = null;
 
+      function openSideDrawer() {
+        document.getElementById("drawerBackdrop").classList.add("show");
+        var dr = document.getElementById("sideDrawer");
+        dr.classList.add("open");
+        dr.setAttribute("aria-hidden", "false");
+      }
+
+      function closeSideDrawer() {
+        document.getElementById("drawerBackdrop").classList.remove("show");
+        var dr = document.getElementById("sideDrawer");
+        dr.classList.remove("open");
+        dr.setAttribute("aria-hidden", "true");
+      }
+
+      function updateDrawerNavState() {
+        var map = {
+          store: "navHomeBtn",
+          categories: "navCategoriesBtn",
+          favorites: "navFavoritesBtn",
+          support: "navSupportBtn"
+        };
+        var ids = ["navHomeBtn", "navCategoriesBtn", "navFavoritesBtn", "navSupportBtn"];
+        for (var i = 0; i < ids.length; i++) {
+          var el = document.getElementById(ids[i]);
+          if (!el) continue;
+          el.classList.toggle("active", map[activeScreen] === ids[i]);
+        }
+      }
+
       function findCartItem(prodId, kind) {
         var key = prodId + "-" + kind;
         for (var i = 0; i < cartList.length; i++) {
@@ -1275,22 +1751,41 @@
 
       function applyScreenState(screenName, pushToHistory) {
         activeScreen = screenName;
+        updateDrawerNavState();
 
         var storeEl = document.getElementById("storeView");
+        var catsEl = document.getElementById("categoriesPage");
+        var favsEl = document.getElementById("favoritesPage");
+        var suppEl = document.getElementById("supportPage");
         var detailsEl = document.getElementById("detailsPage");
         var checkoutEl = document.getElementById("checkoutPage");
         var confirmEl = document.getElementById("confirmationPage");
 
         storeEl.style.display = (screenName === "store") ? "block" : "none";
+
+        catsEl.classList.toggle("active", screenName === "categories");
+        catsEl.setAttribute("aria-hidden", screenName === "categories" ? "false" : "true");
+
+        favsEl.classList.toggle("active", screenName === "favorites");
+        favsEl.setAttribute("aria-hidden", screenName === "favorites" ? "false" : "true");
+
+        suppEl.classList.toggle("active", screenName === "support");
+        suppEl.setAttribute("aria-hidden", screenName === "support" ? "false" : "true");
+
         detailsEl.classList.toggle("active", screenName === "details");
         detailsEl.setAttribute("aria-hidden", screenName === "details" ? "false" : "true");
+
         checkoutEl.classList.toggle("active", screenName === "checkout");
         checkoutEl.setAttribute("aria-hidden", screenName === "checkout" ? "false" : "true");
+
         confirmEl.classList.toggle("active", screenName === "confirmation");
         confirmEl.setAttribute("aria-hidden", screenName === "confirmation" ? "false" : "true");
 
         if (pushToHistory && window.history && window.history.pushState) {
           var targetHash = "#store";
+          if (screenName === "categories") targetHash = "#categories";
+          if (screenName === "favorites") targetHash = "#favorites";
+          if (screenName === "support") targetHash = "#help-support";
           if (screenName === "details") targetHash = "#product-details";
           if (screenName === "checkout") targetHash = "#checkout";
           if (screenName === "confirmation") targetHash = "#order-confirmed";
@@ -1304,7 +1799,15 @@
 
       window.addEventListener("popstate", function (event) {
         var st = event.state && event.state.yazzoScreen;
-        if (st === "details") {
+        if (st === "categories") {
+          applyScreenState("categories", false);
+          renderCategoriesScreen();
+        } else if (st === "favorites") {
+          applyScreenState("favorites", false);
+          renderFavoritesScreen();
+        } else if (st === "support") {
+          applyScreenState("support", false);
+        } else if (st === "details") {
           if (event.state && event.state.prodId) activeProductId = event.state.prodId;
           applyScreenState("details", false);
           renderProductDetails();
@@ -1339,6 +1842,21 @@
       }
 
       function applyStaticTranslations() {
+        document.getElementById("drawerTitle").textContent = t.drawerTitle;
+        document.getElementById("navHomeTxt").textContent = t.navHome;
+        document.getElementById("navCategoriesTxt").textContent = t.navCategories;
+        document.getElementById("navFavoritesTxt").textContent = t.navFavorites;
+        document.getElementById("navSupportTxt").textContent = t.navSupport;
+
+        document.getElementById("categoriesPageTitle").textContent = t.categoriesPageTitle;
+        document.getElementById("favoritesPageTitle").textContent = t.favoritesPageTitle;
+        document.getElementById("supportPageTitle").textContent = t.supportPageTitle;
+        document.getElementById("supportCardHeading").textContent = t.supportCardHeading;
+        document.getElementById("supportCardSub").textContent = t.supportCardSub;
+        document.getElementById("supportPhoneLbl").textContent = t.supportPhoneLbl;
+        document.getElementById("supportCallLink").textContent = t.supportCallLink;
+        document.getElementById("supportWaLink").textContent = t.supportWaLink;
+
         document.getElementById("qInput").placeholder = t.searchPlaceholder;
         document.getElementById("searchBtn").textContent = t.searchBtn;
         document.getElementById("bannerSub").textContent = t.bannerSub;
@@ -1350,6 +1868,9 @@
         document.getElementById("reqCodeLink").textContent = t.reqCodeLink;
 
         document.getElementById("detailsPageTitle").textContent = t.detailsPageTitle;
+        document.getElementById("backFromCategoriesBtn").textContent = t.backToStoreBtn;
+        document.getElementById("backFromFavoritesBtn").textContent = t.backToStoreBtn;
+        document.getElementById("backFromSupportBtn").textContent = t.backToStoreBtn;
         document.getElementById("backFromDetailsBtn").textContent = t.backToStoreBtn;
         document.getElementById("checkoutPageTitle").textContent = t.checkoutPageTitle;
         document.getElementById("confirmPageTitle").textContent = t.confirmPageTitle;
@@ -1362,6 +1883,8 @@
         document.getElementById("emLabel").textContent = t.emLabel;
         document.getElementById("adLabel").textContent = t.adLabel;
         document.getElementById("phLabel").textContent = t.phLabel;
+        document.getElementById("notesLabel").textContent = t.notesLabel;
+        document.getElementById("notesIn").placeholder = t.notesPlaceholder;
 
         document.getElementById("confirmTitle").textContent = t.confirmTitle;
         document.getElementById("confirmSub").textContent = t.confirmSub;
@@ -1596,6 +2119,19 @@
         return container;
       }
 
+      function buildFavoriteButton(prodId) {
+        var saved = isFavorite(prodId);
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "fav-btn" + (saved ? " saved" : "");
+        btn.textContent = saved ? t.savedInFavBtn : ("♡ " + t.addToFavBtn);
+        btn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          toggleFavorite(prodId);
+        });
+        return btn;
+      }
+
       function updateModeButtons() {
         var btns = document.querySelectorAll(".mode-btn");
         for (var i = 0; i < btns.length; i++) {
@@ -1648,6 +2184,7 @@
           updateModeButtons();
           renderProducts();
           if (activeScreen === "details") renderProductDetails();
+          if (activeScreen === "favorites") renderFavoritesScreen();
           if (typeof cb === "function") {
             cb();
           }
@@ -1745,6 +2282,114 @@
             return;
           }
         }
+      }
+
+      function countProductsInCategory(catKey) {
+        if (catKey === "all") return catalog.length;
+        var n = 0;
+        for (var i = 0; i < catalog.length; i++) {
+          if (catalog[i].catKey === catKey) n++;
+        }
+        return n;
+      }
+
+      function openCategoriesScreen() {
+        closeSideDrawer();
+        renderCategoriesScreen();
+        applyScreenState("categories", true);
+      }
+
+      function renderCategoriesScreen() {
+        var wrap = document.getElementById("categoriesListWrap");
+        wrap.innerHTML = "";
+
+        for (var i = 0; i < categories.length; i++) {
+          var catObj = categories[i];
+          var cardBtn = document.createElement("button");
+          cardBtn.type = "button";
+          cardBtn.className = "cat-stack-card";
+
+          var leftInfo = document.createElement("div");
+          var titleDiv = document.createElement("div");
+          titleDiv.className = "cat-stack-title";
+          titleDiv.textContent = catObj.label;
+
+          var subDiv = document.createElement("div");
+          subDiv.className = "cat-stack-sub";
+          subDiv.textContent = catObj.sub || "";
+
+          leftInfo.appendChild(titleDiv);
+          leftInfo.appendChild(subDiv);
+
+          var countPill = document.createElement("span");
+          countPill.className = "cat-stack-count";
+          countPill.textContent = t.catCountLabel.replace("{count}", countProductsInCategory(catObj.key));
+
+          cardBtn.appendChild(leftInfo);
+          cardBtn.appendChild(countPill);
+
+          (function (selectedKey) {
+            cardBtn.addEventListener("click", function () {
+              catFilter = selectedKey;
+              updateCatButtons();
+              goBackToStore();
+            });
+          })(catObj.key);
+
+          wrap.appendChild(cardBtn);
+        }
+      }
+
+      function openFavoritesScreen() {
+        closeSideDrawer();
+        renderFavoritesScreen();
+        applyScreenState("favorites", true);
+      }
+
+      function renderFavoritesScreen() {
+        var body = document.getElementById("favoritesBody");
+        body.innerHTML = "";
+
+        if (!favoriteIds.length) {
+          var emptyCard = document.createElement("div");
+          emptyCard.className = "empty-cart-card";
+
+          var titleP = document.createElement("div");
+          titleP.className = "empty-cart-title";
+          titleP.textContent = t.emptyFavTitle;
+
+          var subP = document.createElement("div");
+          subP.className = "empty-cart-sub";
+          subP.textContent = t.emptyFavSub;
+
+          var browseBtn = document.createElement("button");
+          browseBtn.type = "button";
+          browseBtn.className = "browse-toys-btn";
+          browseBtn.textContent = t.browseToysBtn;
+          browseBtn.addEventListener("click", goBackToStore);
+
+          emptyCard.appendChild(titleP);
+          emptyCard.appendChild(subP);
+          emptyCard.appendChild(browseBtn);
+          body.appendChild(emptyCard);
+          return;
+        }
+
+        var grid = document.createElement("div");
+        grid.className = "grid";
+
+        for (var i = 0; i < favoriteIds.length; i++) {
+          var p = getProductById(favoriteIds[i]);
+          if (!p) continue;
+          grid.appendChild(buildProductCard(p, renderFavoritesScreen));
+        }
+
+        body.appendChild(grid);
+      }
+
+      function openSupportScreen() {
+        closeSideDrawer();
+        applyScreenState("support", true);
       }
 
       function openProductDetails(prodId) {
@@ -1904,7 +2549,161 @@
         wRowBtns.appendChild(buildCartSlot(p.id, "wholesale"));
         btnGroup.appendChild(wRowBtns);
 
+        btnGroup.appendChild(buildFavoriteButton(p.id));
+
         bodyEl.appendChild(btnGroup);
+      }
+
+      function buildProductCard(p, onSlideRefresh) {
+        var catLabel = getCatLabel(p.catKey);
+        var prodName = getProdName(p);
+        var prodDesc = getProdDesc(p);
+
+        var showRetail = (viewMode === "all" || viewMode === "retail");
+        var showWholesale = (viewMode === "wholesale" && wUnlocked);
+
+        var card = document.createElement("div");
+        card.className = "card";
+
+        var topPart = document.createElement("div");
+
+        topPart.appendChild(buildMediaSlider(p, false, onSlideRefresh || renderProducts));
+
+        var metaRow = document.createElement("div");
+        metaRow.className = "meta-badges";
+
+        var catBadge = document.createElement("span");
+        catBadge.className = "p-cat";
+        catBadge.textContent = catLabel;
+        metaRow.appendChild(catBadge);
+
+        if (p.code) {
+          var codeBadge = document.createElement("span");
+          codeBadge.className = "p-code";
+          codeBadge.textContent = p.code;
+          metaRow.appendChild(codeBadge);
+        }
+
+        topPart.appendChild(metaRow);
+
+        var titleEl = document.createElement("div");
+        titleEl.className = "p-name clickable-prod";
+        titleEl.textContent = prodName;
+        (function (prodId) {
+          titleEl.addEventListener("click", function () {
+            openProductDetails(prodId);
+          });
+        })(p.id);
+        topPart.appendChild(titleEl);
+
+        var descEl = document.createElement("p");
+        descEl.className = "p-desc";
+        descEl.textContent = prodDesc;
+        topPart.appendChild(descEl);
+
+        var detBtn = document.createElement("button");
+        detBtn.type = "button";
+        detBtn.className = "details-link-btn";
+        detBtn.textContent = t.viewDetailsBtn;
+        (function (prodId) {
+          detBtn.addEventListener("click", function () {
+            openProductDetails(prodId);
+          });
+        })(p.id);
+        topPart.appendChild(detBtn);
+
+        var priceBox = document.createElement("div");
+        priceBox.className = "p-price-box";
+
+        if (showRetail) {
+          var rRow = document.createElement("div");
+          rRow.className = "p-line";
+          var rLbl = document.createElement("span");
+          rLbl.textContent = t.retailPriceLbl;
+          var rVal = document.createElement("strong");
+          rVal.textContent = p.retail + " " + t.currency;
+          rRow.appendChild(rLbl);
+          rRow.appendChild(rVal);
+          priceBox.appendChild(rRow);
+        }
+
+        if (showWholesale) {
+          var wRow = document.createElement("div");
+          wRow.className = "p-line";
+          var wLbl = document.createElement("span");
+          wLbl.textContent = t.wholesalePriceLbl.replace("{min}", p.minW);
+          var wVal = document.createElement("strong");
+          wVal.textContent = p.wholesale + " " + t.currency;
+          wRow.appendChild(wLbl);
+          wRow.appendChild(wVal);
+          priceBox.appendChild(wRow);
+        } else if (viewMode === "wholesale" && !wUnlocked) {
+          var lockRow = document.createElement("div");
+          lockRow.className = "p-line";
+          var lockSpan = document.createElement("span");
+          lockSpan.className = "locked-note";
+          lockSpan.textContent = t.lockNote;
+          lockRow.appendChild(lockSpan);
+          priceBox.appendChild(lockRow);
+        }
+
+        topPart.appendChild(priceBox);
+        card.appendChild(topPart);
+
+        var btnGroup = document.createElement("div");
+        btnGroup.className = "btn-group-col";
+
+        if (showRetail) {
+          var retailRow = document.createElement("div");
+          retailRow.className = "btn-row";
+
+          var buyNowBtn = document.createElement("button");
+          buyNowBtn.type = "button";
+          buyNowBtn.className = "buy-btn";
+          buyNowBtn.textContent = t.buyNowBtn;
+          (function (prodId) {
+            buyNowBtn.addEventListener("click", function () {
+              addItemToCart(prodId, "retail");
+              openCheckoutScreen();
+            });
+          })(p.id);
+
+          retailRow.appendChild(buyNowBtn);
+          retailRow.appendChild(buildCartSlot(p.id, "retail"));
+          btnGroup.appendChild(retailRow);
+        }
+
+        if (showWholesale) {
+          var wRowBtns = document.createElement("div");
+          wRowBtns.className = "btn-row";
+
+          var wBuyNow = document.createElement("button");
+          wBuyNow.type = "button";
+          wBuyNow.className = "w-action-btn";
+          wBuyNow.textContent = t.buyNowBtn;
+          (function (prodId) {
+            wBuyNow.addEventListener("click", function () {
+              if (!wUnlocked) {
+                openCodeModal(function () {
+                  addItemToCart(prodId, "wholesale");
+                  openCheckoutScreen();
+                });
+                return;
+              }
+              addItemToCart(prodId, "wholesale");
+              openCheckoutScreen();
+            });
+          })(p.id);
+
+          wRowBtns.appendChild(wBuyNow);
+          wRowBtns.appendChild(buildCartSlot(p.id, "wholesale"));
+          btnGroup.appendChild(wRowBtns);
+        }
+
+        btnGroup.appendChild(buildFavoriteButton(p.id));
+
+        card.appendChild(btnGroup);
+        return card;
       }
 
       function renderProducts() {
@@ -1933,149 +2732,7 @@
           if (!matchCat || !matchQ) continue;
           visibleCount++;
 
-          var showRetail = (viewMode === "all" || viewMode === "retail");
-          var showWholesale = (viewMode === "wholesale" && wUnlocked);
-
-          var card = document.createElement("div");
-          card.className = "card";
-
-          var topPart = document.createElement("div");
-
-          topPart.appendChild(buildMediaSlider(p, false, renderProducts));
-
-          var metaRow = document.createElement("div");
-          metaRow.className = "meta-badges";
-
-          var catBadge = document.createElement("span");
-          catBadge.className = "p-cat";
-          catBadge.textContent = catLabel;
-          metaRow.appendChild(catBadge);
-
-          if (p.code) {
-            var codeBadge = document.createElement("span");
-            codeBadge.className = "p-code";
-            codeBadge.textContent = p.code;
-            metaRow.appendChild(codeBadge);
-          }
-
-          topPart.appendChild(metaRow);
-
-          var titleEl = document.createElement("div");
-          titleEl.className = "p-name clickable-prod";
-          titleEl.textContent = prodName;
-          (function (prodId) {
-            titleEl.addEventListener("click", function () {
-              openProductDetails(prodId);
-            });
-          })(p.id);
-          topPart.appendChild(titleEl);
-
-          var descEl = document.createElement("p");
-          descEl.className = "p-desc";
-          descEl.textContent = prodDesc;
-          topPart.appendChild(descEl);
-
-          var detBtn = document.createElement("button");
-          detBtn.type = "button";
-          detBtn.className = "details-link-btn";
-          detBtn.textContent = t.viewDetailsBtn;
-          (function (prodId) {
-            detBtn.addEventListener("click", function () {
-              openProductDetails(prodId);
-            });
-          })(p.id);
-          topPart.appendChild(detBtn);
-
-          var priceBox = document.createElement("div");
-          priceBox.className = "p-price-box";
-
-          if (showRetail) {
-            var rRow = document.createElement("div");
-            rRow.className = "p-line";
-            var rLbl = document.createElement("span");
-            rLbl.textContent = t.retailPriceLbl;
-            var rVal = document.createElement("strong");
-            rVal.textContent = p.retail + " " + t.currency;
-            rRow.appendChild(rLbl);
-            rRow.appendChild(rVal);
-            priceBox.appendChild(rRow);
-          }
-
-          if (showWholesale) {
-            var wRow = document.createElement("div");
-            wRow.className = "p-line";
-            var wLbl = document.createElement("span");
-            wLbl.textContent = t.wholesalePriceLbl.replace("{min}", p.minW);
-            var wVal = document.createElement("strong");
-            wVal.textContent = p.wholesale + " " + t.currency;
-            wRow.appendChild(wLbl);
-            wRow.appendChild(wVal);
-            priceBox.appendChild(wRow);
-          } else if (viewMode === "wholesale" && !wUnlocked) {
-            var lockRow = document.createElement("div");
-            lockRow.className = "p-line";
-            var lockSpan = document.createElement("span");
-            lockSpan.className = "locked-note";
-            lockSpan.textContent = t.lockNote;
-            lockRow.appendChild(lockSpan);
-            priceBox.appendChild(lockRow);
-          }
-
-          topPart.appendChild(priceBox);
-          card.appendChild(topPart);
-
-          var btnGroup = document.createElement("div");
-          btnGroup.className = "btn-group-col";
-
-          if (showRetail) {
-            var retailRow = document.createElement("div");
-            retailRow.className = "btn-row";
-
-            var buyNowBtn = document.createElement("button");
-            buyNowBtn.type = "button";
-            buyNowBtn.className = "buy-btn";
-            buyNowBtn.textContent = t.buyNowBtn;
-            (function (prodId) {
-              buyNowBtn.addEventListener("click", function () {
-                addItemToCart(prodId, "retail");
-                openCheckoutScreen();
-              });
-            })(p.id);
-
-            retailRow.appendChild(buyNowBtn);
-            retailRow.appendChild(buildCartSlot(p.id, "retail"));
-            btnGroup.appendChild(retailRow);
-          }
-
-          if (showWholesale) {
-            var wRowBtns = document.createElement("div");
-            wRowBtns.className = "btn-row";
-
-            var wBuyNow = document.createElement("button");
-            wBuyNow.type = "button";
-            wBuyNow.className = "w-action-btn";
-            wBuyNow.textContent = t.buyNowBtn;
-            (function (prodId) {
-              wBuyNow.addEventListener("click", function () {
-                if (!wUnlocked) {
-                  openCodeModal(function () {
-                    addItemToCart(prodId, "wholesale");
-                    openCheckoutScreen();
-                  });
-                  return;
-                }
-                addItemToCart(prodId, "wholesale");
-                openCheckoutScreen();
-              });
-            })(p.id);
-
-            wRowBtns.appendChild(wBuyNow);
-            wRowBtns.appendChild(buildCartSlot(p.id, "wholesale"));
-            btnGroup.appendChild(wRowBtns);
-          }
-
-          card.appendChild(btnGroup);
-          grid.appendChild(card);
+          grid.appendChild(buildProductCard(p, renderProducts));
         }
 
         if (visibleCount === 0) {
@@ -2171,6 +2828,8 @@
           renderProducts();
         } else if (activeScreen === "details") {
           renderProductDetails();
+        } else if (activeScreen === "favorites") {
+          renderFavoritesScreen();
         }
 
         var rowsEl = document.getElementById("cartRows");
@@ -2340,6 +2999,7 @@
       }
 
       function goBackToStore() {
+        closeSideDrawer();
         applyScreenState("store", true);
         renderProducts();
       }
@@ -2467,6 +3127,7 @@
         var em = document.getElementById("emailIn").value.trim();
         var ad = document.getElementById("addrIn").value.trim();
         var ph = document.getElementById("phoneIn").value.trim();
+        var notes = document.getElementById("notesIn").value.trim();
 
         if (!gov || !fn || !ln || !em || !ad || !ph) {
           errEl.textContent = t.errMissing;
@@ -2521,6 +3182,8 @@
           });
         }
 
+        var notesLine = notes ? (t.notesSummaryLbl + ": " + notes + "\n") : "";
+
         var orderDetailsText =
           t.refCodeLabel + " " + orderRef + "\n" +
           t.govLabel + ": " + gov + "\n" +
@@ -2528,6 +3191,7 @@
           t.emLabel + ": " + em + "\n" +
           t.adLabel + ": " + ad + "\n" +
           t.phLabel + ": " + ph + "\n" +
+          notesLine +
           "-------------------------\n" +
           lines.join("\n") + "\n" +
           "-------------------------\n" +
@@ -2544,6 +3208,7 @@
           fd.append(t.emLabel, em);
           fd.append(t.adLabel, ad);
           fd.append(t.phLabel, ph);
+          if (notes) fd.append(t.notesSummaryLbl, notes);
           fd.append(t.totalLbl, total + " " + t.currency);
           fd.append(lang === "en" ? "Order Details" : "تفاصيل الطلب", orderDetailsText);
 
@@ -2564,6 +3229,7 @@
       applyStaticTranslations();
       updateModeButtons();
       updateCatButtons();
+      updateFavoriteBadges();
       renderProducts();
       renderCart();
 
@@ -2578,9 +3244,24 @@
         } catch (eInit) {}
       }
 
+      document.getElementById("openDrawerBtn").addEventListener("click", openSideDrawer);
+      document.getElementById("closeDrawerBtn").addEventListener("click", closeSideDrawer);
+      document.getElementById("drawerBackdrop").addEventListener("click", closeSideDrawer);
+      document.getElementById("navHomeBtn").addEventListener("click", goBackToStore);
+      document.getElementById("navCategoriesBtn").addEventListener("click", openCategoriesScreen);
+      document.getElementById("navFavoritesBtn").addEventListener("click", openFavoritesScreen);
+      document.getElementById("navSupportBtn").addEventListener("click", openSupportScreen);
+      document.getElementById("brandHomeLink").addEventListener("click", function (ev) {
+        ev.preventDefault();
+        goBackToStore();
+      });
+
       document.getElementById("qInput").addEventListener("input", renderProducts);
       document.getElementById("searchBtn").addEventListener("click", renderProducts);
       document.getElementById("openBasketTopBtn").addEventListener("click", openCheckoutScreen);
+      document.getElementById("backFromCategoriesBtn").addEventListener("click", goBackToStore);
+      document.getElementById("backFromFavoritesBtn").addEventListener("click", goBackToStore);
+      document.getElementById("backFromSupportBtn").addEventListener("click", goBackToStore);
       document.getElementById("backFromDetailsBtn").addEventListener("click", goBackToStore);
       document.getElementById("backFromCheckoutBtn").addEventListener("click", goBackToStore);
       document.getElementById("backFromConfirmBtn").addEventListener("click", goBackToStore);
