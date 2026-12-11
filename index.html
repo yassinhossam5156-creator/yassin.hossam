@@ -595,7 +595,7 @@
     }
     .standalone-screen.active { display: block; }
     .screen-container {
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
       background: linear-gradient(180deg, #ffffff 0%, #fefce8 55%, #f0f9ff 100%);
       border: 2px solid #7dd3fc;
@@ -702,9 +702,31 @@
       border-radius: 14px;
       overflow: hidden;
       margin-bottom: 10px;
+      cursor: zoom-in;
     }
     .detail-hero-pic svg { width: 100%; height: 100%; display: block; }
     .detail-hero-pic img { width: 100%; height: 100%; object-fit: contain; display: block; background: #ffffff; }
+    .expand-hero-btn {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid #38bdf8;
+      background: rgba(255, 255, 255, 0.92);
+      color: #0c4a6e;
+      font-weight: bold;
+      font-size: 16px;
+      cursor: pointer;
+      z-index: 6;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+    }
+    .expand-hero-btn:hover { background: #e0f2fe; }
+
     .detail-thumbs {
       display: flex;
       gap: 8px;
@@ -737,6 +759,194 @@
     .detail-features-title { font-size: 13px; font-weight: bold; color: #0c4a6e; margin-bottom: 6px; }
     .detail-features ul { padding-inline-start: 18px; font-size: 13px; color: #1e293b; }
     .detail-features li { margin-bottom: 4px; }
+
+    .suggested-section {
+      margin-top: 26px;
+      padding-top: 18px;
+      border-top: 2px dashed #7dd3fc;
+    }
+    .suggested-heading {
+      font-size: 17px;
+      font-weight: bold;
+      color: #0c4a6e;
+      margin-bottom: 14px;
+    }
+    .suggested-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 14px;
+    }
+    .sugg-card {
+      background: #ffffff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: 0.15s;
+      box-shadow: 0 3px 10px rgba(2, 132, 199, 0.06);
+    }
+    .sugg-card:hover {
+      border-color: #38bdf8;
+      background: #f0f9ff;
+    }
+    .sugg-pic {
+      height: 120px;
+      border-radius: 8px;
+      border: 1px solid #bae6fd;
+      background: #f8fafc;
+      overflow: hidden;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sugg-pic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .sugg-pic svg { width: 100%; height: 100%; display: block; }
+    .sugg-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #0f172a;
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+    .sugg-price {
+      font-size: 13px;
+      font-weight: bold;
+      color: #ea580c;
+    }
+
+    /* Interactive Lightbox over Website Background */
+    .lightbox-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 16px;
+      background-color: rgba(255, 251, 235, 0.92);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke-width='2.2' opacity='0.28'%3E%3Cpolygon points='35,14 41,28 56,30 45,40 48,55 35,47 22,55 25,40 14,30 29,28' stroke='%23f59e0b' fill='%23fef08a'/%3E%3Crect x='145' y='24' width='32' height='32' rx='7' stroke='%230284c7' fill='%23bae6fd'/%3E%3Ccircle cx='161' cy='40' r='6' fill='%2338bdf8'/%3E%3Ccircle cx='52' cy='155' r='18' stroke='%2310b981' fill='%23a7f3d0'/%3E%3Cpath d='M52 173 Q48 186 55 198' stroke='%2310b981'/%3E%3Cpolygon points='165,135 195,152 172,160 165,178 158,158' stroke='%23f97316' fill='%23fed7aa'/%3E%3Ccircle cx='112' cy='98' r='5' fill='%230ea5e9'/%3E%3Ccircle cx='24' cy='96' r='4' fill='%23facc15'/%3E%3Ccircle cx='196' cy='95' r='4' fill='%2334d399'/%3E%3C/g%3E%3C/svg%3E");
+    }
+    .lightbox-overlay.show { display: flex; }
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(90deg, #fde047 0%, #7dd3fc 55%, #86efac 100%);
+      border: 1.5px solid #ffffff;
+      border-radius: 14px;
+      padding: 10px 14px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+    }
+    .lb-counter {
+      background: #ffffff;
+      color: #0c4a6e;
+      border: 1.5px solid #38bdf8;
+      padding: 5px 12px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 14px;
+      direction: ltr;
+    }
+    .lb-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .lb-tool-btn {
+      height: 36px;
+      min-width: 36px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1.5px solid #38bdf8;
+      background: #ffffff;
+      color: #0c4a6e;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lb-tool-btn:hover { background: #e0f2fe; }
+    .lb-tool-btn.active {
+      background: #fb923c;
+      color: #ffffff;
+      border-color: #f97316;
+    }
+    .lb-close-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #ffffff;
+      color: #e11d48;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .lightbox-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin: 12px 0;
+      border-radius: 16px;
+    }
+    .lightbox-img-wrap {
+      max-width: 100%;
+      max-height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+    .lightbox-img-wrap img {
+      max-width: 88vw;
+      max-height: 74vh;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 2px solid #7dd3fc;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+      display: block;
+    }
+    .lightbox-img-wrap svg {
+      width: 360px;
+      max-width: 86vw;
+      height: auto;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 2px solid #7dd3fc;
+    }
+    .lb-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1.5px solid #38bdf8;
+      background: rgba(255, 255, 255, 0.94);
+      color: #0c4a6e;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+    }
+    .lb-nav-btn:hover { background: #e0f2fe; }
+    .lb-nav-btn.prev { left: 10px; }
+    .lb-nav-btn.next { right: 10px; }
 
     .empty-cart-card {
       text-align: center;
@@ -1108,6 +1318,22 @@
     </div>
   </div>
 
+  <div id="lightboxModal" class="lightbox-overlay" aria-hidden="true">
+    <div class="lightbox-top">
+      <span class="lb-counter" id="lbCounter">1 / 1</span>
+      <div class="lb-controls">
+        <button type="button" class="lb-tool-btn" id="lbZoomBtn" title="Zoom">⤢</button>
+        <button type="button" class="lb-close-btn" id="lbCloseBtn" aria-label="Close">&times;</button>
+      </div>
+    </div>
+
+    <div class="lightbox-stage" id="lbStage">
+      <button type="button" class="lb-nav-btn prev" id="lbPrevBtn" aria-label="Previous">‹</button>
+      <div class="lightbox-img-wrap" id="lbImgWrap"></div>
+      <button type="button" class="lb-nav-btn next" id="lbNextBtn" aria-label="Next">›</button>
+    </div>
+  </div>
+
   <div class="overlay" id="codeBox">
     <div class="box">
       <div class="box-hdr">
@@ -1178,6 +1404,7 @@
           emptyFavSub: "اضغط على زر Add to Favorite في أي لعبة لحفظها هنا.",
           addToFavBtn: "Add to Favorite",
           savedInFavBtn: "Added to Favorite",
+          suggestedHeading: "مقترحات ألعاب أخرى",
           searchPlaceholder: "ابحث عن لعبة أو كود...",
           searchBtn: "بحث",
           modeAll: "الكل",
@@ -1262,6 +1489,7 @@
           emptyFavSub: "Tap Add to Favorite on any toy to save it here for later.",
           addToFavBtn: "Add to Favorite",
           savedInFavBtn: "Added to Favorite",
+          suggestedHeading: "More Toys You May Like",
           searchPlaceholder: "Search for a toy or code...",
           searchBtn: "Search",
           modeAll: "All",
@@ -1784,6 +2012,70 @@
       var activeProductId = null;
       var drawerSubView = "main";
 
+      /* Lightbox State */
+      var lbProductId = null;
+      var lbIndex = 0;
+      var lbZoomed = false;
+
+      function getLightboxImages(p) {
+        if (p && p.images && p.images.length) return p.images;
+        return [null];
+      }
+
+      function openLightbox(prodId, startIdx) {
+        var p = getProductById(prodId);
+        if (!p) return;
+        var imgs = getLightboxImages(p);
+        lbProductId = p.id;
+        lbIndex = ((startIdx || 0) % imgs.length + imgs.length) % imgs.length;
+        lbZoomed = false;
+        renderLightbox();
+        var modal = document.getElementById("lightboxModal");
+        modal.classList.add("show");
+        modal.setAttribute("aria-hidden", "false");
+      }
+
+      function closeLightbox() {
+        lbZoomed = false;
+        var modal = document.getElementById("lightboxModal");
+        modal.classList.remove("show");
+        modal.setAttribute("aria-hidden", "true");
+      }
+
+      function renderLightbox() {
+        var p = getProductById(lbProductId);
+        if (!p) return;
+        var imgs = getLightboxImages(p);
+        lbIndex = ((lbIndex % imgs.length) + imgs.length) % imgs.length;
+
+        document.getElementById("lbCounter").textContent = (lbIndex + 1) + " / " + imgs.length;
+
+        var zoomBtn = document.getElementById("lbZoomBtn");
+        zoomBtn.classList.toggle("active", lbZoomed);
+
+        var wrap = document.getElementById("lbImgWrap");
+        wrap.innerHTML = "";
+        wrap.style.transform = lbZoomed ? "scale(1.65)" : "scale(1)";
+
+        var src = imgs[lbIndex];
+        if (!src) {
+          wrap.appendChild(buildArtwork(p.theme));
+        } else {
+          var img = document.createElement("img");
+          img.src = src;
+          img.alt = getProdName(p) + " (" + (lbIndex + 1) + ")";
+          img.onerror = function () {
+            wrap.innerHTML = "";
+            wrap.appendChild(buildArtwork(p.theme));
+          };
+          wrap.appendChild(img);
+        }
+
+        var hasMulti = imgs.length > 1;
+        document.getElementById("lbPrevBtn").style.display = hasMulti ? "flex" : "none";
+        document.getElementById("lbNextBtn").style.display = hasMulti ? "flex" : "none";
+      }
+
       function setLanguage(newLang) {
         if (newLang !== "ar" && newLang !== "en") return;
         lang = newLang;
@@ -2032,6 +2324,7 @@
       }
 
       window.addEventListener("popstate", function (event) {
+        closeLightbox();
         var st = event.state && event.state.yazzoScreen;
         if (st === "support") {
           applyScreenState("support", false);
@@ -2304,6 +2597,10 @@
             container.addEventListener("click", function () {
               openProductDetails(p.id);
             });
+          } else {
+            container.addEventListener("click", function () {
+              openLightbox(p.id, 0);
+            });
           }
           return container;
         }
@@ -2322,6 +2619,20 @@
           imgEl.addEventListener("click", function () {
             openProductDetails(p.id);
           });
+        } else {
+          imgEl.addEventListener("click", function () {
+            openLightbox(p.id, getSlideIdx(p.id));
+          });
+
+          var expandBtn = document.createElement("button");
+          expandBtn.type = "button";
+          expandBtn.className = "expand-hero-btn";
+          expandBtn.textContent = "⤢";
+          expandBtn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            openLightbox(p.id, getSlideIdx(p.id));
+          });
+          container.appendChild(expandBtn);
         }
 
         if (p.images.length > 1) {
@@ -2561,6 +2872,69 @@
         applyScreenState("details", true);
       }
 
+      function renderSuggestedToys(currentProdId) {
+        var sec = document.createElement("div");
+        sec.className = "suggested-section";
+
+        var h = document.createElement("h4");
+        h.className = "suggested-heading";
+        h.textContent = t.suggestedHeading;
+        sec.appendChild(h);
+
+        var grid = document.createElement("div");
+        grid.className = "suggested-grid";
+
+        for (var i = 0; i < catalog.length; i++) {
+          var item = catalog[i];
+          if (item.id === currentProdId) continue;
+
+          var card = document.createElement("div");
+          card.className = "sugg-card";
+
+          var pic = document.createElement("div");
+          pic.className = "sugg-pic";
+          var firstImg = getFirstImageForProduct(item.id);
+          if (firstImg) {
+            var img = document.createElement("img");
+            img.src = firstImg;
+            img.alt = getProdName(item);
+            (function (th, boxEl) {
+              img.onerror = function () {
+                boxEl.innerHTML = "";
+                boxEl.appendChild(buildArtwork(th));
+              };
+            })(item.theme, pic);
+            pic.appendChild(img);
+          } else {
+            pic.appendChild(buildArtwork(item.theme));
+          }
+
+          var titleEl = document.createElement("div");
+          titleEl.className = "sugg-title";
+          titleEl.textContent = getProdName(item);
+
+          var priceEl = document.createElement("div");
+          priceEl.className = "sugg-price";
+          var showW = (viewMode === "wholesale" && wUnlocked);
+          priceEl.textContent = (showW ? item.wholesale : item.retail) + " " + t.currency;
+
+          card.appendChild(pic);
+          card.appendChild(titleEl);
+          card.appendChild(priceEl);
+
+          (function (targetId) {
+            card.addEventListener("click", function () {
+              openProductDetails(targetId);
+            });
+          })(item.id);
+
+          grid.appendChild(card);
+        }
+
+        sec.appendChild(grid);
+        return sec;
+      }
+
       function renderProductDetails() {
         var bodyEl = document.getElementById("detailsBody");
         bodyEl.innerHTML = "";
@@ -2720,6 +3094,7 @@
         btnGroup.appendChild(buildFavoriteButton(p.id));
 
         bodyEl.appendChild(btnGroup);
+        bodyEl.appendChild(renderSuggestedToys(p.id));
       }
 
       function buildProductCard(p, onSlideRefresh) {
@@ -3292,161 +3667,4 @@
         var ln = document.getElementById("lastNameIn").value.trim();
         var em = document.getElementById("emailIn").value.trim();
         var ad = document.getElementById("addrIn").value.trim();
-        var ph = document.getElementById("phoneIn").value.trim();
-        var notes = document.getElementById("notesIn").value.trim();
-
-        if (!gov || !fn || !ln || !em || !ad || !ph) {
-          errEl.textContent = t.errMissing;
-          errEl.style.display = "block";
-          return;
-        }
-
-        var emailPattern = /^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/;
-        if (!emailPattern.test(em)) {
-          errEl.textContent = t.errEmail;
-          errEl.style.display = "block";
-          return;
-        }
-
-        if (channel === "wa" && !wUnlocked) {
-          openCodeModal();
-          return;
-        }
-
-        var selected = [];
-        var usedKeys = [];
-        for (var i = 0; i < cartList.length; i++) {
-          if (cartList[i].kind === (channel === "wa" ? "wholesale" : "retail")) {
-            selected.push(cartList[i]);
-            usedKeys.push(cartList[i].key);
-          }
-        }
-        if (selected.length === 0) return;
-
-        var orderRef = generateOrderRef();
-        var total = 0;
-        var lines = [];
-        var itemsSnapshot = [];
-
-        for (var k = 0; k < selected.length; k++) {
-          var it = selected[k];
-          var sub = it.unit * it.qty;
-          total += sub;
-          var itemName = (lang === "en") ? it.nameEn : it.nameAr;
-          var codeTag = it.code ? (" (" + it.code + ")") : "";
-          var itemKindLabel = (it.kind === "wholesale") ? t.wholesaleLabel : t.retailLabel;
-          lines.push((k + 1) + "- " + itemName + codeTag + " [" + itemKindLabel + "] | " + it.qty + " × " + it.unit + " = " + sub + " " + t.currency);
-          itemsSnapshot.push({
-            prodId: it.prodId,
-            code: it.code || "",
-            name: itemName,
-            kindLabel: itemKindLabel,
-            image: it.image || getFirstImageForProduct(it.prodId),
-            theme: it.theme || "car",
-            qty: it.qty,
-            unit: it.unit
-          });
-        }
-
-        var notesLine = notes ? (t.notesSummaryLbl + ": " + notes + "\n") : "";
-
-        var orderDetailsText =
-          t.refCodeLabel + " " + orderRef + "\n" +
-          t.govLabel + ": " + gov + "\n" +
-          (lang === "en" ? "Name" : "الاسم") + ": " + fn + " " + ln + "\n" +
-          t.emLabel + ": " + em + "\n" +
-          t.adLabel + ": " + ad + "\n" +
-          t.phLabel + ": " + ph + "\n" +
-          notesLine +
-          "-------------------------\n" +
-          lines.join("\n") + "\n" +
-          "-------------------------\n" +
-          t.totalLbl + " " + total + " " + t.currency;
-
-        if (channel === "gmail") {
-          var fd = new FormData();
-          fd.append("_subject", "New Order (" + orderRef + ") YAZZO TOYS - " + fn + " " + ln);
-          fd.append("_replyto", em);
-          fd.append("_template", "table");
-          fd.append(t.refCodeLabel, orderRef);
-          fd.append(t.govLabel, gov);
-          fd.append(lang === "en" ? "Name" : "الاسم", fn + " " + ln);
-          fd.append(t.emLabel, em);
-          fd.append(t.adLabel, ad);
-          fd.append(t.phLabel, ph);
-          if (notes) fd.append(t.notesSummaryLbl, notes);
-          fd.append(t.totalLbl, total + " " + t.currency);
-          fd.append(lang === "en" ? "Order Details" : "تفاصيل الطلب", orderDetailsText);
-
-          dispatchOrderImmediately(fd);
-          document.getElementById("orderFormEl").reset();
-          lastChannel = null;
-          showConfirmationScreen(usedKeys, orderRef, orderDetailsText, itemsSnapshot);
-        } else if (channel === "wa") {
-          var waText = (lang === "en" ? "New Wholesale Order - YAZZO TOYS\n" : "طلب جملة جديد - YAZZO TOYS\n") + orderDetailsText;
-          var waUrl = "https://wa.me/" + TARGET_WA + "?text=" + encodeURIComponent(waText);
-          window.open(waUrl, "_blank");
-          document.getElementById("orderFormEl").reset();
-          lastChannel = null;
-          showConfirmationScreen(usedKeys, orderRef, orderDetailsText, itemsSnapshot);
-        }
-      }
-
-      applyStaticTranslations();
-      updateModeButtons();
-      updateCatButtons();
-      updateFavoriteBadges();
-      renderProducts();
-      renderCart();
-
-      var savedOrder = loadLastOrderFromStorage();
-      if (savedOrder) {
-        renderOrderConfirmationCard(savedOrder.refCode, savedOrder.summaryText, savedOrder.items);
-      }
-
-      if (window.history && window.history.replaceState) {
-        try {
-          window.history.replaceState({ yazzoScreen: "store" }, "", "#store");
-        } catch (eInit) {}
-      }
-
-      document.getElementById("openDrawerBtn").addEventListener("click", openSideDrawer);
-      document.getElementById("closeDrawerBtn").addEventListener("click", closeSideDrawer);
-      document.getElementById("drawerBackdrop").addEventListener("click", closeSideDrawer);
-      document.getElementById("drawerBackBtn").addEventListener("click", function () {
-        setDrawerView("main");
-      });
-      document.getElementById("navHomeBtn").addEventListener("click", goBackToStore);
-      document.getElementById("navCategoriesBtn").addEventListener("click", function () {
-        setDrawerView("categories");
-      });
-      document.getElementById("navFavoritesBtn").addEventListener("click", function () {
-        setDrawerView("favorites");
-      });
-      document.getElementById("langArBtn").addEventListener("click", function () {
-        setLanguage("ar");
-      });
-      document.getElementById("langEnBtn").addEventListener("click", function () {
-        setLanguage("en");
-      });
-      document.getElementById("navSupportBtn").addEventListener("click", openSupportScreen);
-      document.getElementById("brandHomeLink").addEventListener("click", function (ev) {
-        ev.preventDefault();
-        goBackToStore();
-      });
-
-      document.getElementById("qInput").addEventListener("input", renderProducts);
-      document.getElementById("searchBtn").addEventListener("click", renderProducts);
-      document.getElementById("openBasketTopBtn").addEventListener("click", openCheckoutScreen);
-      document.getElementById("backFromSupportBtn").addEventListener("click", goBackToStore);
-      document.getElementById("backFromDetailsBtn").addEventListener("click", goBackToStore);
-      document.getElementById("backFromCheckoutBtn").addEventListener("click", goBackToStore);
-      document.getElementById("backFromConfirmBtn").addEventListener("click", goBackToStore);
-      document.getElementById("finishConfirmBtn").addEventListener("click", goBackToStore);
-      document.getElementById("closeCodeBtn").addEventListener("click", closeCodeModal);
-      document.getElementById("submitCodeBtn").addEventListener("click", verifyCode);
-      document.getElementById("orderFormEl").addEventListener("submit", handleOrderSubmit);
-    })();
-  </script>
-</body>
-</html>
+        var ph = document.getElementById("phoneIn").value.trim
