@@ -142,7 +142,7 @@
     }
     .cat-btn.active { background: #38bdf8; color: #ffffff; border-color: #0284c7; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 18px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
     .card {
       background: #ffffff;
       border: 2px solid #bae6fd;
@@ -155,7 +155,8 @@
     }
     .clickable-prod { cursor: pointer; }
     .pic-box {
-      height: 160px;
+      position: relative;
+      height: 175px;
       background: #f0f9ff;
       border: 1.5px dashed #7dd3fc;
       border-radius: 10px;
@@ -166,6 +167,52 @@
       overflow: hidden;
     }
     .pic-box svg { width: 100%; height: 100%; display: block; }
+    .pic-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .slide-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid #bae6fd;
+      background: rgba(255, 255, 255, 0.9);
+      color: #0c4a6e;
+      font-weight: bold;
+      font-size: 14px;
+      cursor: pointer;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.14);
+    }
+    .slide-arrow.prev { left: 6px; }
+    .slide-arrow.next { right: 6px; }
+    .slide-dots {
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.42);
+      padding: 3px 7px;
+      border-radius: 12px;
+      z-index: 5;
+    }
+    .slide-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+    .slide-dot.active { background: #fde047; transform: scale(1.2); }
+
+    .meta-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
     .p-cat {
       display: inline-block;
       font-size: 11px;
@@ -174,7 +221,17 @@
       padding: 2px 9px;
       border-radius: 12px;
       font-weight: bold;
-      margin-bottom: 6px;
+    }
+    .p-code {
+      display: inline-block;
+      font-size: 11px;
+      color: #0c4a6e;
+      background: #e0f2fe;
+      border: 1px solid #7dd3fc;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: bold;
+      direction: ltr;
     }
     .p-name { font-size: 16px; font-weight: bold; color: #0f172a; margin-bottom: 5px; }
     .p-name:hover { color: #0284c7; }
@@ -316,14 +373,36 @@
     }
 
     .detail-hero-pic {
-      height: 210px;
-      background: #f0f9ff;
+      position: relative;
+      height: 290px;
+      background: #f8fafc;
       border: 2px dashed #7dd3fc;
       border-radius: 14px;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .detail-hero-pic svg { width: 100%; height: 100%; display: block; }
+    .detail-hero-pic img { width: 100%; height: 100%; object-fit: contain; display: block; background: #ffffff; }
+    .detail-thumbs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .detail-thumb-btn {
+      width: 64px;
+      height: 50px;
+      border-radius: 8px;
+      border: 2px solid #bae6fd;
+      padding: 0;
+      overflow: hidden;
+      cursor: pointer;
+      background: #ffffff;
+    }
+    .detail-thumb-btn.active { border-color: #fb923c; box-shadow: 0 0 0 2px rgba(251, 146, 60, 0.25); }
+    .detail-thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
     .detail-title { font-size: 22px; font-weight: bold; color: #0f172a; margin: 6px 0 8px; }
     .detail-desc { font-size: 14px; color: #334155; margin-bottom: 14px; }
     .detail-features {
@@ -638,7 +717,7 @@
       var i18n = {
         ar: {
           dir: "rtl",
-          searchPlaceholder: "ابحث عن لعبة...",
+          searchPlaceholder: "ابحث عن لعبة أو كود...",
           searchBtn: "بحث",
           modeAll: "الكل",
           modeRetail: "قطاعي",
@@ -659,7 +738,8 @@
           lockNote: "أدخل كود الجملة لإظهار أسعار الجملة",
           viewDetailsBtn: "عرض التفاصيل",
           detailsPageTitle: "تفاصيل اللعبة",
-          highlightsTitle: "مميزات اللعبة",
+          highlightsTitle: "المواصفات والتفاصيل",
+          productCodeLbl: "كود اللعبة:",
           buyNowBtn: "Buy Now",
           addToCartBtn: "Add to Cart",
           emptyProducts: "لا توجد منتجات مطابقة للاختيار الحالي",
@@ -701,7 +781,7 @@
         },
         en: {
           dir: "ltr",
-          searchPlaceholder: "Search for a toy...",
+          searchPlaceholder: "Search for a toy or code...",
           searchBtn: "Search",
           modeAll: "All",
           modeRetail: "Retail",
@@ -722,7 +802,8 @@
           lockNote: "Enter wholesale code to view wholesale prices",
           viewDetailsBtn: "View Details",
           detailsPageTitle: "Toy Details",
-          highlightsTitle: "Key Highlights",
+          highlightsTitle: "Specifications & Details",
+          productCodeLbl: "Code:",
           buyNowBtn: "Buy Now",
           addToCartBtn: "Add to Cart",
           emptyProducts: "No products match the current selection",
@@ -807,7 +888,44 @@
 
       var catalog = [
         {
+          id: 7,
+          code: "B-057",
+          catKey: "cars",
+          nameAr: "سيارة أطفال كهربائية Mini-Benz بالريموت كنترول",
+          nameEn: "Luxury Mini-Benz Kids Electric Ride-On Car",
+          descAr: "طلاء ميتاليك لامع عالي الجودة، إضاءة LED واقعية، وتحكم كامل بالريموت كنترول أو القيادة اليدوية.",
+          descEn: "High-Gloss Metallic Finish | Realistic LED Lights | Remote Control & Self-Drive.",
+          featuresAr: [
+            "كود اللعبة: B-057",
+            "طلاء ميتاليك أحمر لامع فاخر بتصميم ميني بنز",
+            "تعمل ببطارية قابلة للشحن مع تحكم بالريموت كنترول أو قيادة الطفل",
+            "كشافات أمامية وخلفية LED واقعية مضيئة",
+            "وحدة تشغيل صوتيات (MP3 Player) مع مدخل AUX وفتحة كارت ذاكرة (TF Card)",
+            "مقعد رياضي مريح وعجلة قيادة متعددة الوظائف"
+          ],
+          featuresEn: [
+            "Product Code: B-057",
+            "High-gloss metallic red finish with luxury Mini-Benz styling",
+            "Rechargeable battery with full parental remote control or child self-drive",
+            "Realistic illuminated front and rear LED lights",
+            "Built-in MP3 audio player with AUX input and TF card slot",
+            "Comfortable sporty seat and multi-function steering wheel"
+          ],
+          images: [
+            "B-057-1.jpg",
+            "B-057-2.jpg",
+            "B-057-3.jpg",
+            "B-057-4.jpg",
+            "B-057-5.jpg"
+          ],
+          retail: 4500,
+          wholesale: 3850,
+          minW: 2,
+          theme: "car"
+        },
+        {
           id: 1,
+          code: "YZ-101",
           catKey: "cars",
           nameAr: "سيارة سباق ريموت شحن",
           nameEn: "Rechargeable RC Racing Car",
@@ -830,6 +948,7 @@
         },
         {
           id: 2,
+          code: "YZ-102",
           catKey: "dolls",
           nameAr: "عروسة أميرة وإكسسوارات",
           nameEn: "Princess Doll & Accessories Set",
@@ -852,6 +971,7 @@
         },
         {
           id: 3,
+          code: "YZ-103",
           catKey: "edu",
           nameAr: "مكعبات بناء تعليمية 120 قطعة",
           nameEn: "Educational Building Blocks 120 pcs",
@@ -874,6 +994,7 @@
         },
         {
           id: 4,
+          code: "YZ-104",
           catKey: "active",
           nameAr: "سكوتر أطفال 3 عجلات مضيء",
           nameEn: "LED 3-Wheel Kids Scooter",
@@ -896,6 +1017,7 @@
         },
         {
           id: 5,
+          code: "YZ-105",
           catKey: "dolls",
           nameAr: "عروسة بيت الدمية وأثاث",
           nameEn: "Dollhouse & Mini Furniture Set",
@@ -918,6 +1040,7 @@
         },
         {
           id: 6,
+          code: "YZ-106",
           catKey: "cars",
           nameAr: "سيارة جيب دفع رباعي كبيرة",
           nameEn: "Heavy Duty 4x4 Off-Road Jeep",
@@ -939,6 +1062,17 @@
           theme: "car2"
         }
       ];
+
+      var slideIndices = {};
+
+      function getSlideIdx(prodId) {
+        return slideIndices[prodId] || 0;
+      }
+
+      function setSlideIdx(prodId, idx, total) {
+        if (total <= 0) return;
+        slideIndices[prodId] = ((idx % total) + total) % total;
+      }
 
       function getProductById(prodId) {
         for (var i = 0; i < catalog.length; i++) {
@@ -966,6 +1100,7 @@
             clean.push({
               key: prod.id + "-" + kind,
               prodId: prod.id,
+              code: prod.code || "",
               nameAr: prod.nameAr,
               nameEn: prod.nameEn,
               kind: kind,
@@ -1255,6 +1390,81 @@
         return svg;
       }
 
+      function buildMediaSlider(p, isDetailView, onSlideChange) {
+        var container = document.createElement("div");
+        container.className = isDetailView ? "detail-hero-pic" : "pic-box clickable-prod";
+
+        if (!p.images || !p.images.length) {
+          container.appendChild(buildArtwork(p.theme));
+          if (!isDetailView) {
+            container.addEventListener("click", function () {
+              openProductDetails(p.id);
+            });
+          }
+          return container;
+        }
+
+        var idx = getSlideIdx(p.id);
+        var imgEl = document.createElement("img");
+        imgEl.src = p.images[idx];
+        imgEl.alt = getProdName(p);
+        imgEl.onerror = function () {
+          container.innerHTML = "";
+          container.appendChild(buildArtwork(p.theme));
+        };
+        container.appendChild(imgEl);
+
+        if (!isDetailView) {
+          imgEl.addEventListener("click", function () {
+            openProductDetails(p.id);
+          });
+        }
+
+        if (p.images.length > 1) {
+          var prevBtn = document.createElement("button");
+          prevBtn.type = "button";
+          prevBtn.className = "slide-arrow prev";
+          prevBtn.textContent = "‹";
+          prevBtn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            setSlideIdx(p.id, getSlideIdx(p.id) - 1, p.images.length);
+            if (typeof onSlideChange === "function") onSlideChange();
+          });
+
+          var nextBtn = document.createElement("button");
+          nextBtn.type = "button";
+          nextBtn.className = "slide-arrow next";
+          nextBtn.textContent = "›";
+          nextBtn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            setSlideIdx(p.id, getSlideIdx(p.id) + 1, p.images.length);
+            if (typeof onSlideChange === "function") onSlideChange();
+          });
+
+          var dotsWrap = document.createElement("div");
+          dotsWrap.className = "slide-dots";
+          for (var d = 0; d < p.images.length; d++) {
+            var dot = document.createElement("button");
+            dot.type = "button";
+            dot.className = "slide-dot" + (d === idx ? " active" : "");
+            (function (targetD) {
+              dot.addEventListener("click", function (ev) {
+                ev.stopPropagation();
+                setSlideIdx(p.id, targetD, p.images.length);
+                if (typeof onSlideChange === "function") onSlideChange();
+              });
+            })(d);
+            dotsWrap.appendChild(dot);
+          }
+
+          container.appendChild(prevBtn);
+          container.appendChild(nextBtn);
+          container.appendChild(dotsWrap);
+        }
+
+        return container;
+      }
+
       function updateModeButtons() {
         var btns = document.querySelectorAll(".mode-btn");
         for (var i = 0; i < btns.length; i++) {
@@ -1423,15 +1633,47 @@
         var prodDesc = getProdDesc(p);
         var feats = getProdFeatures(p);
 
-        var heroPic = document.createElement("div");
-        heroPic.className = "detail-hero-pic";
-        heroPic.appendChild(buildArtwork(p.theme));
-        bodyEl.appendChild(heroPic);
+        bodyEl.appendChild(buildMediaSlider(p, true, renderProductDetails));
+
+        if (p.images && p.images.length > 1) {
+          var thumbsRow = document.createElement("div");
+          thumbsRow.className = "detail-thumbs";
+          var curIdx = getSlideIdx(p.id);
+          for (var im = 0; im < p.images.length; im++) {
+            var tBtn = document.createElement("button");
+            tBtn.type = "button";
+            tBtn.className = "detail-thumb-btn" + (im === curIdx ? " active" : "");
+            var tImg = document.createElement("img");
+            tImg.src = p.images[im];
+            tImg.alt = prodName + " " + (im + 1);
+            tBtn.appendChild(tImg);
+            (function (targetIm) {
+              tBtn.addEventListener("click", function () {
+                setSlideIdx(p.id, targetIm, p.images.length);
+                renderProductDetails();
+              });
+            })(im);
+            thumbsRow.appendChild(tBtn);
+          }
+          bodyEl.appendChild(thumbsRow);
+        }
+
+        var metaRow = document.createElement("div");
+        metaRow.className = "meta-badges";
 
         var badge = document.createElement("span");
         badge.className = "p-cat";
         badge.textContent = catLabel;
-        bodyEl.appendChild(badge);
+        metaRow.appendChild(badge);
+
+        if (p.code) {
+          var codeBadge = document.createElement("span");
+          codeBadge.className = "p-code";
+          codeBadge.textContent = p.code;
+          metaRow.appendChild(codeBadge);
+        }
+
+        bodyEl.appendChild(metaRow);
 
         var titleEl = document.createElement("h3");
         titleEl.className = "detail-title";
@@ -1546,13 +1788,15 @@
           var catLabel = getCatLabel(p.catKey);
           var prodName = getProdName(p);
           var prodDesc = getProdDesc(p);
+          var prodCode = (p.code || "").toLowerCase();
 
           var matchCat = (catFilter === "all" || p.catKey === catFilter);
           var matchQ = (
             q === "" ||
             prodName.toLowerCase().indexOf(q) !== -1 ||
             catLabel.toLowerCase().indexOf(q) !== -1 ||
-            prodDesc.toLowerCase().indexOf(q) !== -1
+            prodDesc.toLowerCase().indexOf(q) !== -1 ||
+            prodCode.indexOf(q) !== -1
           );
 
           if (!matchCat || !matchQ) continue;
@@ -1566,20 +1810,24 @@
 
           var topPart = document.createElement("div");
 
-          var picBox = document.createElement("div");
-          picBox.className = "pic-box clickable-prod";
-          picBox.appendChild(buildArtwork(p.theme));
-          (function (prodId) {
-            picBox.addEventListener("click", function () {
-              openProductDetails(prodId);
-            });
-          })(p.id);
-          topPart.appendChild(picBox);
+          topPart.appendChild(buildMediaSlider(p, false, renderProducts));
+
+          var metaRow = document.createElement("div");
+          metaRow.className = "meta-badges";
 
           var catBadge = document.createElement("span");
           catBadge.className = "p-cat";
           catBadge.textContent = catLabel;
-          topPart.appendChild(catBadge);
+          metaRow.appendChild(catBadge);
+
+          if (p.code) {
+            var codeBadge = document.createElement("span");
+            codeBadge.className = "p-code";
+            codeBadge.textContent = p.code;
+            metaRow.appendChild(codeBadge);
+          }
+
+          topPart.appendChild(metaRow);
 
           var titleEl = document.createElement("div");
           titleEl.className = "p-name clickable-prod";
@@ -1736,6 +1984,7 @@
           cartList.push({
             key: key,
             prodId: prod.id,
+            code: prod.code || "",
             nameAr: prod.nameAr,
             nameEn: prod.nameEn,
             kind: kind,
@@ -1838,6 +2087,7 @@
           if (item.kind === "wholesale") hasWholesale = true;
 
           var itemName = (lang === "en") ? item.nameEn : item.nameAr;
+          var codePrefix = item.code ? ("[" + item.code + "] ") : "";
           var itemKindLabel = (item.kind === "wholesale") ? t.wholesaleLabel : t.retailLabel;
           var minQ = (item.kind === "wholesale") ? (item.minQty || 1) : 1;
           var sub = item.unit * item.qty;
@@ -1848,7 +2098,7 @@
 
           var info = document.createElement("div");
           var strong = document.createElement("strong");
-          strong.textContent = itemName + " (" + itemKindLabel + ")";
+          strong.textContent = codePrefix + itemName + " (" + itemKindLabel + ")";
           var br = document.createElement("br");
           var small = document.createElement("small");
           small.textContent = item.qty + " × " + item.unit + " = " + sub + " " + t.currency;
@@ -2080,8 +2330,9 @@
           var sub = it.unit * it.qty;
           total += sub;
           var itemName = (lang === "en") ? it.nameEn : it.nameAr;
+          var codeTag = it.code ? (" (" + it.code + ")") : "";
           var itemKindLabel = (it.kind === "wholesale") ? t.wholesaleLabel : t.retailLabel;
-          lines.push((k + 1) + "- " + itemName + " [" + itemKindLabel + "] | " + it.qty + " × " + it.unit + " = " + sub + " " + t.currency);
+          lines.push((k + 1) + "- " + itemName + codeTag + " [" + itemKindLabel + "] | " + it.qty + " × " + it.unit + " = " + sub + " " + t.currency);
         }
 
         var orderDetailsText =
