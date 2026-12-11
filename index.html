@@ -243,6 +243,43 @@
       color: #0c4a6e;
     }
 
+    .drawer-lang-box {
+      background: #ffffff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .drawer-lang-title {
+      font-size: 13px;
+      font-weight: bold;
+      color: #0c4a6e;
+    }
+    .drawer-lang-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .lang-opt-btn {
+      background: #f0f9ff;
+      color: #0c4a6e;
+      border: 1.5px solid #bae6fd;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .lang-opt-btn:hover { background: #e0f2fe; }
+    .lang-opt-btn.active {
+      background: #fb923c;
+      color: #ffffff;
+      border-color: #f97316;
+    }
+
     .drawer-fav-card {
       background: #ffffff;
       border: 1.5px solid #bae6fd;
@@ -898,6 +935,13 @@
           <span>&#8250;</span>
         </span>
       </button>
+      <div class="drawer-lang-box">
+        <div class="drawer-lang-title" id="navLangTitle">اللغة / Language</div>
+        <div class="drawer-lang-grid">
+          <button type="button" class="lang-opt-btn" id="langArBtn">العربية</button>
+          <button type="button" class="lang-opt-btn" id="langEnBtn">English</button>
+        </div>
+      </div>
       <button type="button" class="drawer-item-btn" id="navSupportBtn">
         <span class="drawer-item-left"><span id="navSupportTxt">المساعدة والدعم</span></span>
       </button>
@@ -1087,9 +1131,15 @@
       var SECRET_W_CODE = "YAZZO2026";
       var STORAGE_CART_KEY = "yazzo_toys_cart_v1";
       var STORAGE_FAV_KEY = "yazzo_toys_favs_v1";
+      var STORAGE_LANG_KEY = "yazzo_toys_lang_v1";
       var STORAGE_LAST_ORDER_KEY = "yazzo_toys_last_order_v1";
 
       function detectDeviceLang() {
+        try {
+          var savedLang = window.localStorage.getItem(STORAGE_LANG_KEY);
+          if (savedLang === "ar" || savedLang === "en") return savedLang;
+        } catch (err) {}
+
         var langs = [];
         if (navigator.languages && navigator.languages.length) {
           langs = navigator.languages;
@@ -1115,6 +1165,7 @@
           navHome: "الصفحة الرئيسية",
           navCategories: "الأقسام",
           navFavorites: "المفضلة",
+          navLangTitle: "اللغة / Language",
           navSupport: "المساعدة والدعم",
           supportPageTitle: "المساعدة والدعم",
           supportCardHeading: "تواصل معنا لأي استفسار أو مساعدة",
@@ -1198,6 +1249,7 @@
           navHome: "Home",
           navCategories: "Categories",
           navFavorites: "Favorites",
+          navLangTitle: "Language / اللغة",
           navSupport: "Help & Support",
           supportPageTitle: "Help & Support",
           supportCardHeading: "Contact Us for Any Help or Inquiry",
@@ -1278,8 +1330,14 @@
       };
 
       var t = i18n[lang] || i18n.ar;
-      document.documentElement.lang = lang;
-      document.documentElement.dir = t.dir;
+
+      function applyDocumentLangDir() {
+        t = i18n[lang] || i18n.ar;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = t.dir;
+      }
+
+      applyDocumentLangDir();
 
       var governorates = [
         { ar: "القاهرة", en: "Cairo" },
@@ -1317,6 +1375,16 @@
         { key: "edu", ar: "تعليمية", en: "Educational", label: t.catEdu },
         { key: "active", ar: "حركية", en: "Active", label: t.catActive }
       ];
+
+      function refreshCategoryLabels() {
+        categories = [
+          { key: "all", ar: "الكل", en: "All", label: t.catAll },
+          { key: "cars", ar: "سيارات", en: "Cars", label: t.catCars },
+          { key: "dolls", ar: "عرايس", en: "Dolls", label: t.catDolls },
+          { key: "edu", ar: "تعليمية", en: "Educational", label: t.catEdu },
+          { key: "active", ar: "حركية", en: "Active", label: t.catActive }
+        ];
+      }
 
       var catalog = [
         {
@@ -1716,6 +1784,41 @@
       var activeProductId = null;
       var drawerSubView = "main";
 
+      function setLanguage(newLang) {
+        if (newLang !== "ar" && newLang !== "en") return;
+        lang = newLang;
+        try {
+          window.localStorage.setItem(STORAGE_LANG_KEY, lang);
+        } catch (err) {}
+
+        applyDocumentLangDir();
+        refreshCategoryLabels();
+        applyStaticTranslations();
+        updateModeButtons();
+        updateCatButtons();
+        updateFavoriteBadges();
+        renderProducts();
+        renderCart();
+
+        if (activeScreen === "details") {
+          renderProductDetails();
+        }
+        if (drawerSubView === "categories") {
+          document.getElementById("drawerTitle").textContent = t.navCategories;
+          renderDrawerCategories();
+        } else if (drawerSubView === "favorites") {
+          document.getElementById("drawerTitle").textContent = t.navFavorites;
+          renderDrawerFavorites();
+        } else {
+          document.getElementById("drawerTitle").textContent = t.drawerTitle;
+        }
+
+        var savedOrder = loadLastOrderFromStorage();
+        if (savedOrder) {
+          renderOrderConfirmationCard(savedOrder.refCode, savedOrder.summaryText, savedOrder.items);
+        }
+      }
+
       function setDrawerView(subViewName) {
         drawerSubView = subViewName;
         var titleEl = document.getElementById("drawerTitle");
@@ -1971,8 +2074,12 @@
         document.getElementById("navHomeTxt").textContent = t.navHome;
         document.getElementById("navCategoriesTxt").textContent = t.navCategories;
         document.getElementById("navFavoritesTxt").textContent = t.navFavorites;
+        document.getElementById("navLangTitle").textContent = t.navLangTitle;
         document.getElementById("navSupportTxt").textContent = t.navSupport;
         document.getElementById("drawerBackBtn").innerHTML = (t.dir === "rtl") ? "&#8594;" : "&#8592;";
+
+        document.getElementById("langArBtn").classList.toggle("active", lang === "ar");
+        document.getElementById("langEnBtn").classList.toggle("active", lang === "en");
 
         document.getElementById("supportPageTitle").textContent = t.supportPageTitle;
         document.getElementById("supportCardHeading").textContent = t.supportCardHeading;
@@ -2016,6 +2123,7 @@
         document.getElementById("footerTxt").textContent = t.footerTxt;
 
         var govSelect = document.getElementById("govSelect");
+        var prevGov = govSelect.value;
         govSelect.innerHTML = "";
         var opt0 = document.createElement("option");
         opt0.value = "";
@@ -2024,8 +2132,12 @@
 
         for (var g = 0; g < governorates.length; g++) {
           var opt = document.createElement("option");
-          opt.value = (lang === "en") ? governorates[g].en : governorates[g].ar;
-          opt.textContent = (lang === "en") ? governorates[g].en : governorates[g].ar;
+          var gVal = (lang === "en") ? governorates[g].en : governorates[g].ar;
+          opt.value = gVal;
+          opt.textContent = gVal;
+          if (prevGov === governorates[g].ar || prevGov === governorates[g].en) {
+            opt.selected = true;
+          }
           govSelect.appendChild(opt);
         }
 
@@ -3310,6 +3422,12 @@
       });
       document.getElementById("navFavoritesBtn").addEventListener("click", function () {
         setDrawerView("favorites");
+      });
+      document.getElementById("langArBtn").addEventListener("click", function () {
+        setLanguage("ar");
+      });
+      document.getElementById("langEnBtn").addEventListener("click", function () {
+        setLanguage("en");
       });
       document.getElementById("navSupportBtn").addEventListener("click", openSupportScreen);
       document.getElementById("brandHomeLink").addEventListener("click", function (ev) {
