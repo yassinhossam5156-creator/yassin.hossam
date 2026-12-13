@@ -495,7 +495,7 @@
       background: #ecfdf5;
       border: 1px solid #a7f3d0;
       border-radius: 8px;
-      padding: 6px 8px;
+      padding: 7px 9px;
       margin-bottom: 10px;
       font-weight: bold;
     }
@@ -1081,38 +1081,45 @@
     textarea.ctrl { min-height: 78px; resize: vertical; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-    .pay-options-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .pay-stack {
+      display: flex;
+      flex-direction: column;
       gap: 8px;
-      margin-bottom: 8px;
     }
     .pay-opt-btn {
+      width: 100%;
       background: #ffffff;
       color: #0f172a;
       border: 1.5px solid #bae6fd;
       border-radius: 10px;
-      padding: 9px 6px;
-      font-size: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
       font-weight: bold;
       cursor: pointer;
-      text-align: center;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: start;
       transition: 0.15s;
     }
+    .pay-opt-btn:hover { background: #f0f9ff; }
     .pay-opt-btn.active {
-      background: #38bdf8;
-      color: #ffffff;
+      background: #e0f2fe;
+      color: #0c4a6e;
       border-color: #0284c7;
     }
-    .pay-info-note {
-      background: #f0f9ff;
-      border: 1px dashed #7dd3fc;
-      border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 12px;
-      color: #0c4a6e;
-      font-weight: bold;
+    .pay-logo-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      flex-shrink: 0;
     }
+    .pay-logo-badge.cod { background: #fef08a; color: #854d0e; }
+    .pay-logo-badge.insta { background: #ede9fe; }
+    .pay-logo-badge.vf { background: #fee2e2; }
 
     .code-ok-btn { width: 100%; background: #38bdf8; color: #ffffff; border: 1.5px solid #0284c7; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 8px; font-size: 14px; }
     .code-req-link { display: block; text-align: center; width: 100%; background: #4ade80; color: #052e16; border: 1.5px solid #22c55e; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 14px; }
@@ -1237,7 +1244,6 @@
     }
     @media (max-width: 520px) {
       .two-col, .support-actions { grid-template-columns: 1fr; }
-      .pay-options-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1419,12 +1425,29 @@
 
         <div class="f-group">
           <label id="payMethodLabel">طريقة الدفع</label>
-          <div class="pay-options-grid">
-            <button type="button" class="pay-opt-btn active" data-pay="cod" id="payCodBtn">الدفع عند الاستلام (COD)</button>
-            <button type="button" class="pay-opt-btn" data-pay="instapay" id="payInstaBtn">InstaPay</button>
-            <button type="button" class="pay-opt-btn" data-pay="vodafone" id="payVodafoneBtn">Vodafone Cash</button>
+          <div class="pay-stack">
+            <button type="button" class="pay-opt-btn active" data-pay="cod" id="payCodBtn">
+              <span class="pay-logo-badge cod" aria-hidden="true">💵</span>
+              <span id="payCodTxt">الدفع عند الاستلام (COD)</span>
+            </button>
+            <button type="button" class="pay-opt-btn" data-pay="instapay" id="payInstaBtn">
+              <span class="pay-logo-badge insta" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                  <polygon points="13,2 5,14 11,14 10,22 19,10 13,10" fill="#7c3aed" />
+                </svg>
+              </span>
+              <span>InstaPay</span>
+            </button>
+            <button type="button" class="pay-opt-btn" data-pay="vodafone" id="payVodafoneBtn">
+              <span class="pay-logo-badge vf" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+                  <circle cx="12" cy="12" r="9" fill="#e11d48" />
+                  <circle cx="12" cy="12" r="4" fill="#ffffff" />
+                </svg>
+              </span>
+              <span>Vodafone Cash</span>
+            </button>
           </div>
-          <div class="pay-info-note" id="payInfoNote">الدفع عند الاستلام (COD) متاح، كما يمكن التواصل على رقم 01000153839 للتحويل عبر InstaPay أو Vodafone Cash بعد الاستلام.</div>
         </div>
 
         <div class="f-group">
@@ -1549,9 +1572,9 @@
           emptyFavSub: "اضغط على زر Add to Favorite في أي لعبة لحفظها هنا.",
           addToFavBtn: "Add to Favorite",
           savedInFavBtn: "Added to Favorite",
-          kidBenefitPrefix: "مميز لطفلك:",
+          kidBenefitPrefix: "ليه هتعجب طفلك:",
           kidBenefitsTitle: "مميزات اللعبة للطفل",
-          brandSlogan: "Yazzoo Toys دائماً في خدمة النونو ❤️",
+          brandSlogan: "YAZZO TOYS دائماً في خدمة النونو ❤️",
           suggestedHeading: "مقترحات ألعاب أخرى",
           searchPlaceholder: "ابحث عن لعبة أو كود...",
           searchBtn: "بحث",
@@ -1611,10 +1634,9 @@
           adLabel: "عنوان الشحن",
           phLabel: "رقم التواصل",
           payMethodLabel: "طريقة الدفع",
-          payCodBtn: "الدفع عند الاستلام (COD)",
-          payInstaBtn: "InstaPay",
-          payVodafoneBtn: "Vodafone Cash",
-          payInfoNote: "الدفع عند الاستلام (COD) متاح، كما يمكن التواصل على رقم 01000153839 للتحويل عبر InstaPay أو Vodafone Cash بعد الاستلام.",
+          payCodTxt: "الدفع عند الاستلام (COD)",
+          payInstaLabel: "InstaPay",
+          payVodafoneLabel: "Vodafone Cash",
           paySummaryLbl: "طريقة الدفع",
           notesLabel: "ملاحظات أو اقتراحات للطلب (اختياري)",
           notesPlaceholder: "اكتب أي ملاحظات إضافية بخصوص الطلب أو التوصيل (اختياري)",
@@ -1649,9 +1671,9 @@
           emptyFavSub: "Tap Add to Favorite on any toy to save it here for later.",
           addToFavBtn: "Add to Favorite",
           savedInFavBtn: "Added to Favorite",
-          kidBenefitPrefix: "For your child:",
-          kidBenefitsTitle: "Benefits for Your Child",
-          brandSlogan: "Yazzoo Toys — Always at your little one's service ❤️",
+          kidBenefitPrefix: "ليه هتعجب طفلك:",
+          kidBenefitsTitle: "مميزات اللعبة للطفل",
+          brandSlogan: "YAZZO TOYS دائماً في خدمة النونو ❤️",
           suggestedHeading: "More Toys You May Like",
           searchPlaceholder: "Search for a toy or code...",
           searchBtn: "Search",
@@ -1711,10 +1733,9 @@
           adLabel: "Shipping Address",
           phLabel: "Phone Number",
           payMethodLabel: "Payment Method",
-          payCodBtn: "Cash on Delivery (COD)",
-          payInstaBtn: "InstaPay",
-          payVodafoneBtn: "Vodafone Cash",
-          payInfoNote: "Cash on Delivery (COD) is available, and you can contact 01000153839 to transfer via InstaPay or Vodafone Cash after delivery.",
+          payCodTxt: "Cash on Delivery (COD)",
+          payInstaLabel: "InstaPay",
+          payVodafoneLabel: "Vodafone Cash",
           paySummaryLbl: "Payment Method",
           notesLabel: "Order Notes or Suggestions (Optional)",
           notesPlaceholder: "Add any optional notes or delivery suggestions",
@@ -1802,17 +1823,12 @@
           nameEn: "2-in-1 Dynamic Helicopter with Wrist Gravity-Sensor Controller & USB Cable",
           descAr: "طيارة هليكوبتر سوداء بمراوح حمراء مع ساعة تحكم على المعصم وحلقة إصبع، كابل شحن USB، وعلبة عرض ملونة (حتى 32 قدم).",
           descEn: "Black and red mini helicopter drone with a wrist gravity-sensor controller, finger ring, USB charging cord, and retail box (flies up to 32 feet).",
-          kidBenefitAr: "تنمّي سرعة البديهة وتناسق حركة العين مع اليد وتخلي طفلك يتحكم بالطيران بحماس ومتعة.",
-          kidBenefitEn: "Builds hand-eye coordination, quick reflexes, and exciting active flight play.",
+          kidBenefitAr: "هتخلي ابنك يتحرك ويلعب بحماس وتظبّط حركة إيده مع عينه وهو طاير بالطيارة في الجو.",
           kidBenefitsListAr: [
-            "تنمّي تناسق حركة اليد مع العين وتفاعل الطفل مع الحركة",
-            "تشجّع الطفل على الحركة واللعب النشط بدل الجلوس أمام الشاشات",
-            "ساعة التحكم على المعصم سهلة ومريحة للطفل أثناء اللعب"
-          ],
-          kidBenefitsListEn: [
-            "Supports hand-eye coordination and responsive motion play",
-            "Encourages active physical play and movement",
-            "Wrist controller makes hands-on flight play fun and engaging"
+            "الطفل بيلبس الساعة في إيده وبيحس إنه طيار بجد، وده بيظبط حركة إيده مع عينه من غير ما يحس",
+            "بدل قعدة الموبايل والتابلت، اللعبة بتخلي الطفل يتحرك ويجري ويضحك في الأوضة أو الجنينة",
+            "سهلة في الاستعمال ومش معقدة، فالطفل بيستوعب فكرتها بسرعة ويلعب بيها براحته",
+            "بتشحن بكابل USB عادي فمش هتدور على حجارة كل شوية واللعب يكمل معاه"
           ],
           featuresAr: [
             "كود اللعبة: K30-321",
@@ -1843,22 +1859,17 @@
           id: 9,
           code: "N01-065",
           catKey: "edu",
-          ageKey: "3-5",
           nameAr: "قطار كلاسيكي كبير بدخان وموسيقى ونور (22 قطعة) مع علبة",
           nameEn: "Classic Train Set (22 PCS — Sound, Light & Smoke) with Box",
           descAr: "طقم قطار كلاسيكي أسود بتصميم أوروبي (22 قطعة) مزود بإضاءة وصوت ودخان مع مسار متكامل، محطة، إشارات، أشجار، وعلبة عرض.",
           descEn: "22-piece black classic train set featuring light, sound, and smoke effects, complete track loop, station, signals, trees, and retail box.",
-          kidBenefitAr: "تفتح خيال الطفل لتركيب المسار وبناء قصص سفر ومغامرات ممتعة بصوت ونور ودخان.",
-          kidBenefitEn: "Sparks imaginative storytelling and track-building fun with light, sound, and smoke.",
+          ageKey: "3-5",
+          kidBenefitAr: "الطفل يركّب القضبان والمحطة بنفسه ويعيش جو رحلة القطر بالنور والصوت والدخان.",
           kidBenefitsListAr: [
-            "تنمّي خيال الطفل وتفكيره وهو يركّب المسار والمحطة والإشارات",
-            "الإضاءة والموسيقى والدخان يشدّوا انتباه الطفل ويخلّوا اللعب كأنه رحلة حقيقية",
-            "تدرّب الطفل على التنظيم وجمع القطع في مكانها بعد اللعب"
-          ],
-          kidBenefitsListEn: [
-            "Boosts imagination and creative play while assembling tracks and scenery",
-            "Light, sound, and smoke effects create an exciting play experience",
-            "Helps kids practice organizing pieces together after playtime"
+            "بتشغّل دماغ الطفل وخياله وهو بيركّب المسار والمحطة والإشارات والأشجار حوالين القطر",
+            "النور والموسيقى والدخان بيخلّوا الطفل مندمج ومبسوط كأنه راكب قطر حقيقي في البيت",
+            "بتعوّده يلم الحاجة في مكانها بعد ما يخلص لعب، وده بيريّحك جداً في ترتيب الأوضة",
+            "تنفع لعب لوحده أو مع أصحابه وإخواته وتعمل جو حلو في البيت"
           ],
           featuresAr: [
             "كود اللعبة: N01-065",
@@ -1894,17 +1905,11 @@
           nameEn: "Red & Black Stunt RC Car (4-Direction + Battery + USB)",
           descAr: "عربية ريموت شحن بتصميم رياضي أحمر وأسود وعجلات قوية مع بطارية شحن وكابل USB وعلبة عرض.",
           descEn: "4-direction rechargeable stunt RC car with battery, USB charging cable, remote control, and retail box.",
-          kidBenefitAr: "تساعد الطفل على التحكم والتوجيه بدقة وتمنحه وقت لعب طويل بفضل البطارية القابلة للشحن.",
-          kidBenefitEn: "Helps kids practice steering control and enjoy extended play with a rechargeable battery.",
+          kidBenefitAr: "بتعلّم الطفل يوجّه العربية في كل اتجاه بسهولة وتفضل معاه وقت طويل بالشحن.",
           kidBenefitsListAr: [
-            "تقوّي مهارات التوجيه والتحكم في الاتجاهات الأربعة للطفل",
-            "بطارية شحن مع USB تخلي الطفل يلعب ويشحن بسهولة من غير مصاريف بطاريات مستمرة",
-            "عجلات قوية تتحمّل اللعب الممتع في البيت"
-          ],
-          kidBenefitsListEn: [
-            "Helps kids build 4-direction steering and control skills",
-            "Rechargeable battery with USB cable keeps play going conveniently",
-            "Sturdy wheels built for lively indoor play"
+            "بتخلّي الطفل يتعلم يتحكم في الاتجاهات الأربعة بالريموت ويحسب مسافاته وهو بيلعب",
+            "عجلاتها قوية وشكلها رياضي يشد الطفل من أول ثانية",
+            "بتتشحن بكابل USB فمش هتحتاج تشتري بطاريات كل شوية واللعب يفضل شغال"
           ],
           featuresAr: [
             "كود اللعبة: K30-452",
@@ -1938,16 +1943,11 @@
           nameEn: "Luxury Mini-Benz Kids Electric Ride-On Car",
           descAr: "طلاء ميتاليك لامع عالي الجودة، إضاءة LED واقعية، وتحكم كامل بالريموت كنترول أو القيادة اليدوية.",
           descEn: "High-Gloss Metallic Finish | Realistic LED Lights | Remote Control & Self-Drive.",
-          kidBenefitAr: "تمنح طفلك تجربة قيادة ممتعة وآمنة مع تحكم كامل للأهل بالريموت وإضاءة وأصوات جذابة.",
+          kidBenefitAr: "تدي طفلك إحساس السواقة والانبساط والأنوار والموسيقى وأنت مطمّن بالريموت معاك.",
           kidBenefitsListAr: [
-            "تمنح الطفل ثقة ومتعة القيادة مع أمان كامل بتحكم الأهل عن بُعد",
-            "إضاءة LED وموسيقى MP3 يخلّوا تجربة اللعب مميزة ومبهجة للطفل",
-            "مقعد مريح وتصميم فاخر يخليها هدية ولا أروع لطفلك"
-          ],
-          kidBenefitsListEn: [
-            "Delivers fun driving play with added peace of mind via parental remote control",
-            "LED lights and MP3 playback keep kids entertained and engaged",
-            "Comfortable seat and sleek styling make it a standout gift for kids"
+            "بتفرح الطفل جداً وتديله إحساس إنه سايق عربية بجد، وفي نفس الوقت الريموت معاك تتحكم فيه براحتك",
+            "الأنوار والموسيقى بتعمل جو مبهج للطفل وتخليه مبسوط وهو راكبها",
+            "شكلها شيك وفخم أوي، فبتنفع هدية تقيلة ومشرّفة لأي طفل"
           ],
           featuresAr: [
             "كود اللعبة: B-057",
@@ -2160,9 +2160,9 @@
       }
 
       function getPaymentLabel(payKey) {
-        if (payKey === "instapay") return t.payInstaBtn;
-        if (payKey === "vodafone") return t.payVodafoneBtn;
-        return t.payCodBtn;
+        if (payKey === "instapay") return t.payInstaLabel;
+        if (payKey === "vodafone") return t.payVodafoneLabel;
+        return t.payCodTxt;
       }
 
       function setPaymentMethod(payKey) {
@@ -2557,11 +2557,11 @@
       }
 
       function getProdKidBenefit(p) {
-        return (lang === "en") ? p.kidBenefitEn : p.kidBenefitAr;
+        return p.kidBenefitAr || "";
       }
 
       function getProdKidBenefitsList(p) {
-        return (lang === "en") ? p.kidBenefitsListEn : p.kidBenefitsListAr;
+        return p.kidBenefitsListAr || [];
       }
 
       function getProdFeatures(p) {
@@ -2613,10 +2613,7 @@
         document.getElementById("adLabel").textContent = t.adLabel;
         document.getElementById("phLabel").textContent = t.phLabel;
         document.getElementById("payMethodLabel").textContent = t.payMethodLabel;
-        document.getElementById("payCodBtn").textContent = t.payCodBtn;
-        document.getElementById("payInstaBtn").textContent = t.payInstaBtn;
-        document.getElementById("payVodafoneBtn").textContent = t.payVodafoneBtn;
-        document.getElementById("payInfoNote").textContent = t.payInfoNote;
+        document.getElementById("payCodTxt").textContent = t.payCodTxt;
         document.getElementById("notesLabel").textContent = t.notesLabel;
         document.getElementById("notesIn").placeholder = t.notesPlaceholder;
 
