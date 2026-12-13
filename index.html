@@ -372,9 +372,12 @@
       color: #0c4a6e;
       font-weight: bold;
       font-size: 12px;
-      padding: 5px 9px;
+      padding: 5px 8px;
       border-radius: 7px;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .layout-opt-btn.active {
       background: #38bdf8;
@@ -1081,46 +1084,6 @@
     textarea.ctrl { min-height: 78px; resize: vertical; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-    .pay-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .pay-opt-btn {
-      width: 100%;
-      background: #ffffff;
-      color: #0f172a;
-      border: 1.5px solid #bae6fd;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 13px;
-      font-weight: bold;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-align: start;
-      transition: 0.15s;
-    }
-    .pay-opt-btn:hover { background: #f0f9ff; }
-    .pay-opt-btn.active {
-      background: #e0f2fe;
-      color: #0c4a6e;
-      border-color: #0284c7;
-    }
-    .pay-logo-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      flex-shrink: 0;
-    }
-    .pay-logo-badge.cod { background: #fef08a; color: #854d0e; }
-    .pay-logo-badge.insta { background: #ede9fe; }
-    .pay-logo-badge.vf { background: #fee2e2; }
-
     .code-ok-btn { width: 100%; background: #38bdf8; color: #ffffff; border: 1.5px solid #0284c7; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 8px; font-size: 14px; }
     .code-req-link { display: block; text-align: center; width: 100%; background: #4ade80; color: #052e16; border: 1.5px solid #22c55e; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 14px; }
     .err-txt { color: #dc2626; font-size: 13px; font-weight: bold; margin-bottom: 10px; display: none; }
@@ -1337,8 +1300,19 @@
         <div class="bar-top-left">
           <h2 id="secHeading">المنتجات</h2>
           <div class="mobile-layout-toggle" id="mobileLayoutToggle">
-            <button type="button" class="layout-opt-btn" id="layoutOneBtn" title="1 Column">1</button>
-            <button type="button" class="layout-opt-btn active" id="layoutTwoBtn" title="2 Columns">2</button>
+            <button type="button" class="layout-opt-btn" id="layoutOneBtn" title="Single Column" aria-label="Single Column">
+              <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="3" width="12" height="12" rx="2"></rect>
+              </svg>
+            </button>
+            <button type="button" class="layout-opt-btn active" id="layoutTwoBtn" title="Two Columns" aria-label="Two Columns">
+              <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="5.5" height="5.5" rx="1"></rect>
+                <rect x="10.5" y="2" width="5.5" height="5.5" rx="1"></rect>
+                <rect x="2" y="10.5" width="5.5" height="5.5" rx="1"></rect>
+                <rect x="10.5" y="10.5" width="5.5" height="5.5" rx="1"></rect>
+              </svg>
+            </button>
           </div>
         </div>
         <div class="cats" id="catsBar"></div>
@@ -1424,30 +1398,10 @@
         </div>
 
         <div class="f-group">
-          <label id="payMethodLabel">طريقة الدفع</label>
-          <div class="pay-stack">
-            <button type="button" class="pay-opt-btn active" data-pay="cod" id="payCodBtn">
-              <span class="pay-logo-badge cod" aria-hidden="true">💵</span>
-              <span id="payCodTxt">الدفع عند الاستلام (COD)</span>
-            </button>
-            <button type="button" class="pay-opt-btn" data-pay="instapay" id="payInstaBtn">
-              <span class="pay-logo-badge insta" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-                  <polygon points="13,2 5,14 11,14 10,22 19,10 13,10" fill="#7c3aed" />
-                </svg>
-              </span>
-              <span>InstaPay</span>
-            </button>
-            <button type="button" class="pay-opt-btn" data-pay="vodafone" id="payVodafoneBtn">
-              <span class="pay-logo-badge vf" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
-                  <circle cx="12" cy="12" r="9" fill="#e11d48" />
-                  <circle cx="12" cy="12" r="4" fill="#ffffff" />
-                </svg>
-              </span>
-              <span>Vodafone Cash</span>
-            </button>
-          </div>
+          <label for="payMethodSelect" id="payMethodLabel">طريقة الدفع</label>
+          <select id="payMethodSelect" class="ctrl">
+            <option value="cod" id="payCodOpt">الدفع عند الاستلام (COD)</option>
+          </select>
         </div>
 
         <div class="f-group">
@@ -1634,9 +1588,7 @@
           adLabel: "عنوان الشحن",
           phLabel: "رقم التواصل",
           payMethodLabel: "طريقة الدفع",
-          payCodTxt: "الدفع عند الاستلام (COD)",
-          payInstaLabel: "InstaPay",
-          payVodafoneLabel: "Vodafone Cash",
+          payCodOpt: "الدفع عند الاستلام (COD)",
           paySummaryLbl: "طريقة الدفع",
           notesLabel: "ملاحظات أو اقتراحات للطلب (اختياري)",
           notesPlaceholder: "اكتب أي ملاحظات إضافية بخصوص الطلب أو التوصيل (اختياري)",
@@ -1733,9 +1685,7 @@
           adLabel: "Shipping Address",
           phLabel: "Phone Number",
           payMethodLabel: "Payment Method",
-          payCodTxt: "Cash on Delivery (COD)",
-          payInstaLabel: "InstaPay",
-          payVodafoneLabel: "Vodafone Cash",
+          payCodOpt: "Cash on Delivery (COD)",
           paySummaryLbl: "Payment Method",
           notesLabel: "Order Notes or Suggestions (Optional)",
           notesPlaceholder: "Add any optional notes or delivery suggestions",
@@ -1859,11 +1809,11 @@
           id: 9,
           code: "N01-065",
           catKey: "edu",
+          ageKey: "3-5",
           nameAr: "قطار كلاسيكي كبير بدخان وموسيقى ونور (22 قطعة) مع علبة",
           nameEn: "Classic Train Set (22 PCS — Sound, Light & Smoke) with Box",
           descAr: "طقم قطار كلاسيكي أسود بتصميم أوروبي (22 قطعة) مزود بإضاءة وصوت ودخان مع مسار متكامل، محطة، إشارات، أشجار، وعلبة عرض.",
           descEn: "22-piece black classic train set featuring light, sound, and smoke effects, complete track loop, station, signals, trees, and retail box.",
-          ageKey: "3-5",
           kidBenefitAr: "الطفل يركّب القضبان والمحطة بنفسه ويعيش جو رحلة القطر بالنور والصوت والدخان.",
           kidBenefitsListAr: [
             "بتشغّل دماغ الطفل وخياله وهو بيركّب المسار والمحطة والإشارات والأشجار حوالين القطر",
@@ -2130,7 +2080,6 @@
       var catFilter = "all";
       var ageFilter = "all";
       var mobileCols = 2;
-      var paymentMethod = "cod";
       var wUnlocked = false;
       var pendingAction = null;
       var cartList = loadCartFromStorage();
@@ -2156,20 +2105,6 @@
           grid.classList.add("m-two-col");
           if (b1) b1.classList.remove("active");
           if (b2) b2.classList.add("active");
-        }
-      }
-
-      function getPaymentLabel(payKey) {
-        if (payKey === "instapay") return t.payInstaLabel;
-        if (payKey === "vodafone") return t.payVodafoneLabel;
-        return t.payCodTxt;
-      }
-
-      function setPaymentMethod(payKey) {
-        paymentMethod = payKey;
-        var btns = document.querySelectorAll(".pay-opt-btn");
-        for (var i = 0; i < btns.length; i++) {
-          btns[i].classList.toggle("active", btns[i].getAttribute("data-pay") === payKey);
         }
       }
 
@@ -2613,7 +2548,7 @@
         document.getElementById("adLabel").textContent = t.adLabel;
         document.getElementById("phLabel").textContent = t.phLabel;
         document.getElementById("payMethodLabel").textContent = t.payMethodLabel;
-        document.getElementById("payCodTxt").textContent = t.payCodTxt;
+        document.getElementById("payCodOpt").textContent = t.payCodOpt;
         document.getElementById("notesLabel").textContent = t.notesLabel;
         document.getElementById("notesIn").placeholder = t.notesPlaceholder;
 
@@ -3892,7 +3827,7 @@
         var em = document.getElementById("emailIn").value.trim();
         var ad = document.getElementById("addrIn").value.trim();
         var ph = document.getElementById("phoneIn").value.trim();
-        var payLbl = getPaymentLabel(paymentMethod);
+        var payLbl = t.payCodOpt;
         var notes = document.getElementById("notesIn").value.trim();
 
         if (!gov || !fn || !ln || !em || !ad || !ph) {
@@ -3982,7 +3917,6 @@
 
           dispatchOrderImmediately(fd);
           document.getElementById("orderFormEl").reset();
-          setPaymentMethod("cod");
           lastChannel = null;
           showConfirmationScreen(usedKeys, orderRef, orderDetailsText, itemsSnapshot);
         } else if (channel === "wa") {
@@ -3990,7 +3924,6 @@
           var waUrl = "https://wa.me/" + TARGET_WA + "?text=" + encodeURIComponent(waText);
           window.open(waUrl, "_blank");
           document.getElementById("orderFormEl").reset();
-          setPaymentMethod("cod");
           lastChannel = null;
           showConfirmationScreen(usedKeys, orderRef, orderDetailsText, itemsSnapshot);
         }
@@ -4054,16 +3987,6 @@
       document.getElementById("layoutTwoBtn").addEventListener("click", function () {
         mobileCols = 2;
         applyMobileGridCols();
-      });
-
-      document.getElementById("payCodBtn").addEventListener("click", function () {
-        setPaymentMethod("cod");
-      });
-      document.getElementById("payInstaBtn").addEventListener("click", function () {
-        setPaymentMethod("instapay");
-      });
-      document.getElementById("payVodafoneBtn").addEventListener("click", function () {
-        setPaymentMethod("vodafone");
       });
 
       document.getElementById("qInput").addEventListener("input", renderProducts);
