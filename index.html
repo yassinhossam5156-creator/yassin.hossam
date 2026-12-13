@@ -354,7 +354,33 @@
 
     .wrap { max-width: 1180px; margin: 22px auto; padding: 0 16px; }
     .bar-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .bar-top-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .bar-top h2 { color: #0c4a6e; }
+
+    .mobile-layout-toggle {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .layout-opt-btn {
+      border: none;
+      background: transparent;
+      color: #0c4a6e;
+      font-weight: bold;
+      font-size: 12px;
+      padding: 5px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .layout-opt-btn.active {
+      background: #38bdf8;
+      color: #ffffff;
+    }
+
     .cats { display: flex; flex-wrap: wrap; gap: 8px; }
     .cat-btn {
       background: #ffffff;
@@ -462,7 +488,17 @@
     }
     .p-name { font-size: 16px; font-weight: bold; color: #0f172a; margin-bottom: 5px; }
     .p-name:hover { color: #0284c7; }
-    .p-desc { font-size: 13px; color: #475569; margin-bottom: 10px; }
+    .p-desc { font-size: 13px; color: #475569; margin-bottom: 8px; }
+    .p-kid-benefit {
+      font-size: 12px;
+      color: #065f46;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 6px 8px;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
     .details-link-btn {
       background: transparent;
       border: none;
@@ -583,6 +619,48 @@
       font-weight: bold;
       cursor: pointer;
       font-size: 13px;
+    }
+
+    @media (max-width: 640px) {
+      .mobile-layout-toggle { display: inline-flex; }
+      .grid.m-two-col {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .grid.m-two-col .card {
+        padding: 10px;
+        border-radius: 12px;
+      }
+      .grid.m-two-col .pic-box {
+        height: 118px;
+        margin-bottom: 8px;
+      }
+      .grid.m-two-col .p-name { font-size: 13px; }
+      .grid.m-two-col .p-desc,
+      .grid.m-two-col .p-kid-benefit { display: none; }
+      .grid.m-two-col .p-price-box {
+        padding: 6px 8px;
+        font-size: 11px;
+        margin-bottom: 8px;
+      }
+      .grid.m-two-col .buy-btn,
+      .grid.m-two-col .add-cart-btn,
+      .grid.m-two-col .w-action-btn {
+        padding: 6px 5px;
+        font-size: 11px;
+        border-radius: 8px;
+      }
+      .grid.m-two-col .fav-btn {
+        padding: 6px 6px;
+        font-size: 11px;
+        border-radius: 8px;
+      }
+      .grid.m-two-col .card-step-btn {
+        width: 22px;
+        height: 22px;
+        font-size: 13px;
+      }
+      .grid.m-two-col .card-step-qty { font-size: 11px; }
     }
 
     .empty-msg { grid-column: 1 / -1; text-align: center; background: #ffffff; padding: 30px; border-radius: 12px; border: 1.5px dashed #bae6fd; color: #475569; font-weight: bold; }
@@ -760,8 +838,20 @@
     .detail-features ul { padding-inline-start: 18px; font-size: 13px; color: #1e293b; }
     .detail-features li { margin-bottom: 4px; }
 
+    .brand-slogan-note {
+      text-align: center;
+      background: linear-gradient(90deg, #fef9c3 0%, #e0f2fe 50%, #dcfce7 100%);
+      border: 1.5px solid #7dd3fc;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin: 14px 0 6px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #0c4a6e;
+    }
+
     .suggested-section {
-      margin-top: 26px;
+      margin-top: 24px;
       padding-top: 18px;
       border-top: 2px dashed #7dd3fc;
     }
@@ -991,6 +1081,39 @@
     textarea.ctrl { min-height: 78px; resize: vertical; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
+    .pay-options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .pay-opt-btn {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #bae6fd;
+      border-radius: 10px;
+      padding: 9px 6px;
+      font-size: 12px;
+      font-weight: bold;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.15s;
+    }
+    .pay-opt-btn.active {
+      background: #38bdf8;
+      color: #ffffff;
+      border-color: #0284c7;
+    }
+    .pay-info-note {
+      background: #f0f9ff;
+      border: 1px dashed #7dd3fc;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #0c4a6e;
+      font-weight: bold;
+    }
+
     .code-ok-btn { width: 100%; background: #38bdf8; color: #ffffff; border: 1.5px solid #0284c7; padding: 10px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-bottom: 8px; font-size: 14px; }
     .code-req-link { display: block; text-align: center; width: 100%; background: #4ade80; color: #052e16; border: 1.5px solid #22c55e; text-decoration: none; padding: 10px; border-radius: 8px; font-weight: bold; font-size: 14px; }
     .err-txt { color: #dc2626; font-size: 13px; font-weight: bold; margin-bottom: 10px; display: none; }
@@ -1114,6 +1237,7 @@
     }
     @media (max-width: 520px) {
       .two-col, .support-actions { grid-template-columns: 1fr; }
+      .pay-options-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1137,6 +1261,10 @@
         <span class="drawer-item-left"><span id="navCategoriesTxt">الأقسام</span></span>
         <span>&#8250;</span>
       </button>
+      <button type="button" class="drawer-item-btn" id="navAgesBtn">
+        <span class="drawer-item-left"><span id="navAgesTxt">حسب العمر</span></span>
+        <span>&#8250;</span>
+      </button>
       <button type="button" class="drawer-item-btn" id="navFavoritesBtn">
         <span class="drawer-item-left"><span id="navFavoritesTxt">المفضلة</span></span>
         <span style="display:inline-flex;align-items:center;gap:6px;">
@@ -1157,6 +1285,7 @@
     </div>
 
     <div class="drawer-panel" id="drawerCategoriesPanel"></div>
+    <div class="drawer-panel" id="drawerAgesPanel"></div>
     <div class="drawer-panel" id="drawerFavoritesPanel"></div>
   </aside>
 
@@ -1199,11 +1328,17 @@
 
     <main class="wrap">
       <div class="bar-top">
-        <h2 id="secHeading">المنتجات</h2>
+        <div class="bar-top-left">
+          <h2 id="secHeading">المنتجات</h2>
+          <div class="mobile-layout-toggle" id="mobileLayoutToggle">
+            <button type="button" class="layout-opt-btn" id="layoutOneBtn" title="1 Column">1</button>
+            <button type="button" class="layout-opt-btn active" id="layoutTwoBtn" title="2 Columns">2</button>
+          </div>
+        </div>
         <div class="cats" id="catsBar"></div>
       </div>
 
-      <div class="grid" id="itemsGrid"></div>
+      <div class="grid m-two-col" id="itemsGrid"></div>
     </main>
 
     <footer id="footerTxt">YAZZO TOYS — جميع الحقوق محفوظة</footer>
@@ -1280,6 +1415,16 @@
         <div class="f-group">
           <label for="phoneIn" id="phLabel">رقم التواصل</label>
           <input type="tel" id="phoneIn" class="ctrl" required />
+        </div>
+
+        <div class="f-group">
+          <label id="payMethodLabel">طريقة الدفع</label>
+          <div class="pay-options-grid">
+            <button type="button" class="pay-opt-btn active" data-pay="cod" id="payCodBtn">الدفع عند الاستلام (COD)</button>
+            <button type="button" class="pay-opt-btn" data-pay="instapay" id="payInstaBtn">InstaPay</button>
+            <button type="button" class="pay-opt-btn" data-pay="vodafone" id="payVodafoneBtn">Vodafone Cash</button>
+          </div>
+          <div class="pay-info-note" id="payInfoNote">الدفع عند الاستلام (COD) متاح، كما يمكن التواصل على رقم 01000153839 للتحويل عبر InstaPay أو Vodafone Cash بعد الاستلام.</div>
         </div>
 
         <div class="f-group">
@@ -1389,6 +1534,7 @@
           drawerTitle: "القائمة",
           navHome: "الصفحة الرئيسية",
           navCategories: "الأقسام",
+          navAges: "حسب العمر",
           navFavorites: "المفضلة",
           navLangTitle: "اللغة / Language",
           navSupport: "المساعدة والدعم",
@@ -1403,6 +1549,9 @@
           emptyFavSub: "اضغط على زر Add to Favorite في أي لعبة لحفظها هنا.",
           addToFavBtn: "Add to Favorite",
           savedInFavBtn: "Added to Favorite",
+          kidBenefitPrefix: "مميز لطفلك:",
+          kidBenefitsTitle: "مميزات اللعبة للطفل",
+          brandSlogan: "Yazzoo Toys دائماً في خدمة النونو ❤️",
           suggestedHeading: "مقترحات ألعاب أخرى",
           searchPlaceholder: "ابحث عن لعبة أو كود...",
           searchBtn: "بحث",
@@ -1420,6 +1569,11 @@
           catDolls: "عرايس",
           catEdu: "تعليمية",
           catActive: "حركية",
+          ageAll: "كل الأعمار",
+          age0_2: "0 - 2 سنة",
+          age3_5: "3 - 5 سنوات",
+          age6_8: "6 - 8 سنوات",
+          age9_plus: "9+ سنوات",
           retailPriceLbl: "سعر القطاعي:",
           wholesalePriceLbl: "جملة (أقل كمية {min}):",
           lockNote: "أدخل كود الجملة لإظهار أسعار الجملة",
@@ -1456,6 +1610,12 @@
           emLabel: "البريد الإلكتروني",
           adLabel: "عنوان الشحن",
           phLabel: "رقم التواصل",
+          payMethodLabel: "طريقة الدفع",
+          payCodBtn: "الدفع عند الاستلام (COD)",
+          payInstaBtn: "InstaPay",
+          payVodafoneBtn: "Vodafone Cash",
+          payInfoNote: "الدفع عند الاستلام (COD) متاح، كما يمكن التواصل على رقم 01000153839 للتحويل عبر InstaPay أو Vodafone Cash بعد الاستلام.",
+          paySummaryLbl: "طريقة الدفع",
           notesLabel: "ملاحظات أو اقتراحات للطلب (اختياري)",
           notesPlaceholder: "اكتب أي ملاحظات إضافية بخصوص الطلب أو التوصيل (اختياري)",
           notesSummaryLbl: "ملاحظات الطلب",
@@ -1474,6 +1634,7 @@
           drawerTitle: "Menu",
           navHome: "Home",
           navCategories: "Categories",
+          navAges: "Shop by Age",
           navFavorites: "Favorites",
           navLangTitle: "Language / اللغة",
           navSupport: "Help & Support",
@@ -1488,6 +1649,9 @@
           emptyFavSub: "Tap Add to Favorite on any toy to save it here for later.",
           addToFavBtn: "Add to Favorite",
           savedInFavBtn: "Added to Favorite",
+          kidBenefitPrefix: "For your child:",
+          kidBenefitsTitle: "Benefits for Your Child",
+          brandSlogan: "Yazzoo Toys — Always at your little one's service ❤️",
           suggestedHeading: "More Toys You May Like",
           searchPlaceholder: "Search for a toy or code...",
           searchBtn: "Search",
@@ -1505,6 +1669,11 @@
           catDolls: "Dolls",
           catEdu: "Educational",
           catActive: "Active",
+          ageAll: "All Ages",
+          age0_2: "0 - 2 Years",
+          age3_5: "3 - 5 Years",
+          age6_8: "6 - 8 Years",
+          age9_plus: "9+ Years",
           retailPriceLbl: "Retail Price:",
           wholesalePriceLbl: "Wholesale (Min {min}):",
           lockNote: "Enter wholesale code to view wholesale prices",
@@ -1541,6 +1710,12 @@
           emLabel: "Email",
           adLabel: "Shipping Address",
           phLabel: "Phone Number",
+          payMethodLabel: "Payment Method",
+          payCodBtn: "Cash on Delivery (COD)",
+          payInstaBtn: "InstaPay",
+          payVodafoneBtn: "Vodafone Cash",
+          payInfoNote: "Cash on Delivery (COD) is available, and you can contact 01000153839 to transfer via InstaPay or Vodafone Cash after delivery.",
+          paySummaryLbl: "Payment Method",
           notesLabel: "Order Notes or Suggestions (Optional)",
           notesPlaceholder: "Add any optional notes or delivery suggestions",
           notesSummaryLbl: "Order Notes",
@@ -1595,33 +1770,50 @@
         { ar: "سوهاج", en: "Sohag" }
       ];
 
-      var categories = [
-        { key: "all", ar: "الكل", en: "All", label: t.catAll },
-        { key: "cars", ar: "سيارات", en: "Cars", label: t.catCars },
-        { key: "dolls", ar: "عرايس", en: "Dolls", label: t.catDolls },
-        { key: "edu", ar: "تعليمية", en: "Educational", label: t.catEdu },
-        { key: "active", ar: "حركية", en: "Active", label: t.catActive }
-      ];
+      var categories = [];
+      var ageGroups = [];
 
-      function refreshCategoryLabels() {
+      function refreshCategoryAndAgeLabels() {
         categories = [
-          { key: "all", ar: "الكل", en: "All", label: t.catAll },
-          { key: "cars", ar: "سيارات", en: "Cars", label: t.catCars },
-          { key: "dolls", ar: "عرايس", en: "Dolls", label: t.catDolls },
-          { key: "edu", ar: "تعليمية", en: "Educational", label: t.catEdu },
-          { key: "active", ar: "حركية", en: "Active", label: t.catActive }
+          { key: "all", label: t.catAll },
+          { key: "cars", label: t.catCars },
+          { key: "dolls", label: t.catDolls },
+          { key: "edu", label: t.catEdu },
+          { key: "active", label: t.catActive }
+        ];
+        ageGroups = [
+          { key: "all", label: t.ageAll },
+          { key: "0-2", label: t.age0_2 },
+          { key: "3-5", label: t.age3_5 },
+          { key: "6-8", label: t.age6_8 },
+          { key: "9+", label: t.age9_plus }
         ];
       }
+
+      refreshCategoryAndAgeLabels();
 
       var catalog = [
         {
           id: 10,
           code: "K30-321",
           catKey: "active",
+          ageKey: "6-8",
           nameAr: "طيارة هليكوبتر 2 في 1 بساعة تحكم استشعار الحركة + كابل USB مع علبة",
           nameEn: "2-in-1 Dynamic Helicopter with Wrist Gravity-Sensor Controller & USB Cable",
           descAr: "طيارة هليكوبتر سوداء بمراوح حمراء مع ساعة تحكم على المعصم وحلقة إصبع، كابل شحن USB، وعلبة عرض ملونة (حتى 32 قدم).",
           descEn: "Black and red mini helicopter drone with a wrist gravity-sensor controller, finger ring, USB charging cord, and retail box (flies up to 32 feet).",
+          kidBenefitAr: "تنمّي سرعة البديهة وتناسق حركة العين مع اليد وتخلي طفلك يتحكم بالطيران بحماس ومتعة.",
+          kidBenefitEn: "Builds hand-eye coordination, quick reflexes, and exciting active flight play.",
+          kidBenefitsListAr: [
+            "تنمّي تناسق حركة اليد مع العين وتفاعل الطفل مع الحركة",
+            "تشجّع الطفل على الحركة واللعب النشط بدل الجلوس أمام الشاشات",
+            "ساعة التحكم على المعصم سهلة ومريحة للطفل أثناء اللعب"
+          ],
+          kidBenefitsListEn: [
+            "Supports hand-eye coordination and responsive motion play",
+            "Encourages active physical play and movement",
+            "Wrist controller makes hands-on flight play fun and engaging"
+          ],
           featuresAr: [
             "كود اللعبة: K30-321",
             "نظام 2 في 1: تحكم عبر ساعة الاستشعار على المعصم واستشعار اليد",
@@ -1651,10 +1843,23 @@
           id: 9,
           code: "N01-065",
           catKey: "edu",
+          ageKey: "3-5",
           nameAr: "قطار كلاسيكي كبير بدخان وموسيقى ونور (22 قطعة) مع علبة",
           nameEn: "Classic Train Set (22 PCS — Sound, Light & Smoke) with Box",
           descAr: "طقم قطار كلاسيكي أسود بتصميم أوروبي (22 قطعة) مزود بإضاءة وصوت ودخان مع مسار متكامل، محطة، إشارات، أشجار، وعلبة عرض.",
           descEn: "22-piece black classic train set featuring light, sound, and smoke effects, complete track loop, station, signals, trees, and retail box.",
+          kidBenefitAr: "تفتح خيال الطفل لتركيب المسار وبناء قصص سفر ومغامرات ممتعة بصوت ونور ودخان.",
+          kidBenefitEn: "Sparks imaginative storytelling and track-building fun with light, sound, and smoke.",
+          kidBenefitsListAr: [
+            "تنمّي خيال الطفل وتفكيره وهو يركّب المسار والمحطة والإشارات",
+            "الإضاءة والموسيقى والدخان يشدّوا انتباه الطفل ويخلّوا اللعب كأنه رحلة حقيقية",
+            "تدرّب الطفل على التنظيم وجمع القطع في مكانها بعد اللعب"
+          ],
+          kidBenefitsListEn: [
+            "Boosts imagination and creative play while assembling tracks and scenery",
+            "Light, sound, and smoke effects create an exciting play experience",
+            "Helps kids practice organizing pieces together after playtime"
+          ],
           featuresAr: [
             "كود اللعبة: N01-065",
             "طقم متكامل (22 قطعة / 22 PCS) بتصميم قطار كلاسيكي أسود (CLASSIC TRAIN - LUXUIOUS / CLASSICAL COLLECTION)",
@@ -1684,10 +1889,23 @@
           id: 8,
           code: "K30-452",
           catKey: "cars",
+          ageKey: "6-8",
           nameAr: "عربية شحن 4 اتجاه + بطارية + USB بالريموت كنترول",
           nameEn: "Red & Black Stunt RC Car (4-Direction + Battery + USB)",
           descAr: "عربية ريموت شحن بتصميم رياضي أحمر وأسود وعجلات قوية مع بطارية شحن وكابل USB وعلبة عرض.",
           descEn: "4-direction rechargeable stunt RC car with battery, USB charging cable, remote control, and retail box.",
+          kidBenefitAr: "تساعد الطفل على التحكم والتوجيه بدقة وتمنحه وقت لعب طويل بفضل البطارية القابلة للشحن.",
+          kidBenefitEn: "Helps kids practice steering control and enjoy extended play with a rechargeable battery.",
+          kidBenefitsListAr: [
+            "تقوّي مهارات التوجيه والتحكم في الاتجاهات الأربعة للطفل",
+            "بطارية شحن مع USB تخلي الطفل يلعب ويشحن بسهولة من غير مصاريف بطاريات مستمرة",
+            "عجلات قوية تتحمّل اللعب الممتع في البيت"
+          ],
+          kidBenefitsListEn: [
+            "Helps kids build 4-direction steering and control skills",
+            "Rechargeable battery with USB cable keeps play going conveniently",
+            "Sturdy wheels built for lively indoor play"
+          ],
           featuresAr: [
             "كود اللعبة: K30-452",
             "عربية شحن 4 اتجاه بتصميم رياضي أحمر وأسود وعجلات قوية",
@@ -1715,10 +1933,22 @@
           id: 7,
           code: "B-057",
           catKey: "cars",
+          ageKey: "3-5",
           nameAr: "سيارة أطفال كهربائية Mini-Benz بالريموت كنترول",
           nameEn: "Luxury Mini-Benz Kids Electric Ride-On Car",
           descAr: "طلاء ميتاليك لامع عالي الجودة، إضاءة LED واقعية، وتحكم كامل بالريموت كنترول أو القيادة اليدوية.",
           descEn: "High-Gloss Metallic Finish | Realistic LED Lights | Remote Control & Self-Drive.",
+          kidBenefitAr: "تمنح طفلك تجربة قيادة ممتعة وآمنة مع تحكم كامل للأهل بالريموت وإضاءة وأصوات جذابة.",
+          kidBenefitsListAr: [
+            "تمنح الطفل ثقة ومتعة القيادة مع أمان كامل بتحكم الأهل عن بُعد",
+            "إضاءة LED وموسيقى MP3 يخلّوا تجربة اللعب مميزة ومبهجة للطفل",
+            "مقعد مريح وتصميم فاخر يخليها هدية ولا أروع لطفلك"
+          ],
+          kidBenefitsListEn: [
+            "Delivers fun driving play with added peace of mind via parental remote control",
+            "LED lights and MP3 playback keep kids entertained and engaged",
+            "Comfortable seat and sleek styling make it a standout gift for kids"
+          ],
           featuresAr: [
             "كود اللعبة: B-057",
             "طلاء ميتاليك أحمر لامع فاخر بتصميم ميني بنز",
@@ -1898,6 +2128,9 @@
 
       var viewMode = "all";
       var catFilter = "all";
+      var ageFilter = "all";
+      var mobileCols = 2;
+      var paymentMethod = "cod";
       var wUnlocked = false;
       var pendingAction = null;
       var cartList = loadCartFromStorage();
@@ -1909,6 +2142,36 @@
       var lbProductId = null;
       var lbIndex = 0;
       var lbZoomed = false;
+
+      function applyMobileGridCols() {
+        var grid = document.getElementById("itemsGrid");
+        var b1 = document.getElementById("layoutOneBtn");
+        var b2 = document.getElementById("layoutTwoBtn");
+        if (!grid) return;
+        if (mobileCols === 1) {
+          grid.classList.remove("m-two-col");
+          if (b1) b1.classList.add("active");
+          if (b2) b2.classList.remove("active");
+        } else {
+          grid.classList.add("m-two-col");
+          if (b1) b1.classList.remove("active");
+          if (b2) b2.classList.add("active");
+        }
+      }
+
+      function getPaymentLabel(payKey) {
+        if (payKey === "instapay") return t.payInstaBtn;
+        if (payKey === "vodafone") return t.payVodafoneBtn;
+        return t.payCodBtn;
+      }
+
+      function setPaymentMethod(payKey) {
+        paymentMethod = payKey;
+        var btns = document.querySelectorAll(".pay-opt-btn");
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].classList.toggle("active", btns[i].getAttribute("data-pay") === payKey);
+        }
+      }
 
       function getLightboxImages(p) {
         if (p && p.images && p.images.length) return p.images;
@@ -1977,8 +2240,9 @@
         } catch (err) {}
 
         applyDocumentLangDir();
-        refreshCategoryLabels();
+        refreshCategoryAndAgeLabels();
         applyStaticTranslations();
+        applyMobileGridCols();
         updateModeButtons();
         updateCatButtons();
         updateFavoriteBadges();
@@ -1991,6 +2255,9 @@
         if (drawerSubView === "categories") {
           document.getElementById("drawerTitle").textContent = t.navCategories;
           renderDrawerCategories();
+        } else if (drawerSubView === "ages") {
+          document.getElementById("drawerTitle").textContent = t.navAges;
+          renderDrawerAges();
         } else if (drawerSubView === "favorites") {
           document.getElementById("drawerTitle").textContent = t.navFavorites;
           renderDrawerFavorites();
@@ -2010,16 +2277,22 @@
         var backBtn = document.getElementById("drawerBackBtn");
         var mainP = document.getElementById("drawerMainPanel");
         var catP = document.getElementById("drawerCategoriesPanel");
+        var ageP = document.getElementById("drawerAgesPanel");
         var favP = document.getElementById("drawerFavoritesPanel");
 
         mainP.classList.toggle("active", subViewName === "main");
         catP.classList.toggle("active", subViewName === "categories");
+        ageP.classList.toggle("active", subViewName === "ages");
         favP.classList.toggle("active", subViewName === "favorites");
 
         if (subViewName === "categories") {
           titleEl.textContent = t.navCategories;
           backBtn.classList.add("show");
           renderDrawerCategories();
+        } else if (subViewName === "ages") {
+          titleEl.textContent = t.navAges;
+          backBtn.classList.add("show");
+          renderDrawerAges();
         } else if (subViewName === "favorites") {
           titleEl.textContent = t.navFavorites;
           backBtn.classList.add("show");
@@ -2082,6 +2355,38 @@
           })(catObj.key);
 
           catPanel.appendChild(btn);
+        }
+      }
+
+      function renderDrawerAges() {
+        var agePanel = document.getElementById("drawerAgesPanel");
+        agePanel.innerHTML = "";
+
+        for (var i = 0; i < ageGroups.length; i++) {
+          var ag = ageGroups[i];
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "drawer-item-btn" + (ageFilter === ag.key ? " active" : "");
+
+          var leftSpan = document.createElement("span");
+          leftSpan.className = "drawer-item-left";
+          leftSpan.textContent = ag.label;
+
+          var badgeSpan = document.createElement("span");
+          badgeSpan.className = "drawer-badge";
+          badgeSpan.textContent = countProductsInAge(ag.key);
+
+          btn.appendChild(leftSpan);
+          btn.appendChild(badgeSpan);
+
+          (function (selectedAge) {
+            btn.addEventListener("click", function () {
+              ageFilter = selectedAge;
+              goBackToStore();
+            });
+          })(ag.key);
+
+          agePanel.appendChild(btn);
         }
       }
 
@@ -2251,6 +2556,14 @@
         return (lang === "en") ? p.descEn : p.descAr;
       }
 
+      function getProdKidBenefit(p) {
+        return (lang === "en") ? p.kidBenefitEn : p.kidBenefitAr;
+      }
+
+      function getProdKidBenefitsList(p) {
+        return (lang === "en") ? p.kidBenefitsListEn : p.kidBenefitsListAr;
+      }
+
       function getProdFeatures(p) {
         return (lang === "en") ? p.featuresEn : p.featuresAr;
       }
@@ -2259,6 +2572,7 @@
         document.getElementById("drawerTitle").textContent = t.drawerTitle;
         document.getElementById("navHomeTxt").textContent = t.navHome;
         document.getElementById("navCategoriesTxt").textContent = t.navCategories;
+        document.getElementById("navAgesTxt").textContent = t.navAges;
         document.getElementById("navFavoritesTxt").textContent = t.navFavorites;
         document.getElementById("navLangTitle").textContent = t.navLangTitle;
         document.getElementById("navSupportTxt").textContent = t.navSupport;
@@ -2298,6 +2612,11 @@
         document.getElementById("emLabel").textContent = t.emLabel;
         document.getElementById("adLabel").textContent = t.adLabel;
         document.getElementById("phLabel").textContent = t.phLabel;
+        document.getElementById("payMethodLabel").textContent = t.payMethodLabel;
+        document.getElementById("payCodBtn").textContent = t.payCodBtn;
+        document.getElementById("payInstaBtn").textContent = t.payInstaBtn;
+        document.getElementById("payVodafoneBtn").textContent = t.payVodafoneBtn;
+        document.getElementById("payInfoNote").textContent = t.payInfoNote;
         document.getElementById("notesLabel").textContent = t.notesLabel;
         document.getElementById("notesIn").placeholder = t.notesPlaceholder;
 
@@ -2727,6 +3046,15 @@
         return n;
       }
 
+      function countProductsInAge(ageKey) {
+        if (ageKey === "all") return catalog.length;
+        var n = 0;
+        for (var i = 0; i < catalog.length; i++) {
+          if (catalog[i].ageKey === ageKey) n++;
+        }
+        return n;
+      }
+
       function openSupportScreen() {
         closeSideDrawer();
         applyScreenState("support", true);
@@ -2810,6 +3138,7 @@
         var catLabel = getCatLabel(p.catKey);
         var prodName = getProdName(p);
         var prodDesc = getProdDesc(p);
+        var kidFeats = getProdKidBenefitsList(p);
         var feats = getProdFeatures(p);
         var isWholesaleMode = (viewMode === "wholesale");
 
@@ -2864,6 +3193,23 @@
         descEl.className = "detail-desc";
         descEl.textContent = prodDesc;
         bodyEl.appendChild(descEl);
+
+        if (kidFeats && kidFeats.length) {
+          var kidBox = document.createElement("div");
+          kidBox.className = "detail-features";
+          var kidTitle = document.createElement("div");
+          kidTitle.className = "detail-features-title";
+          kidTitle.textContent = t.kidBenefitsTitle;
+          var kidUl = document.createElement("ul");
+          for (var kb = 0; kb < kidFeats.length; kb++) {
+            var kLi = document.createElement("li");
+            kLi.textContent = kidFeats[kb];
+            kidUl.appendChild(kLi);
+          }
+          kidBox.appendChild(kidTitle);
+          kidBox.appendChild(kidUl);
+          bodyEl.appendChild(kidBox);
+        }
 
         if (feats && feats.length) {
           var featBox = document.createElement("div");
@@ -2960,6 +3306,12 @@
         btnGroup.appendChild(buildFavoriteButton(p.id));
 
         bodyEl.appendChild(btnGroup);
+
+        var sloganEl = document.createElement("div");
+        sloganEl.className = "brand-slogan-note";
+        sloganEl.textContent = t.brandSlogan;
+        bodyEl.appendChild(sloganEl);
+
         bodyEl.appendChild(renderSuggestedToys(p.id));
       }
 
@@ -2967,6 +3319,7 @@
         var catLabel = getCatLabel(p.catKey);
         var prodName = getProdName(p);
         var prodDesc = getProdDesc(p);
+        var kidBenefit = getProdKidBenefit(p);
 
         var showRetail = (viewMode === "all" || viewMode === "retail");
         var showWholesale = (viewMode === "wholesale" && wUnlocked);
@@ -3009,6 +3362,13 @@
         descEl.className = "p-desc";
         descEl.textContent = prodDesc;
         topPart.appendChild(descEl);
+
+        if (kidBenefit) {
+          var benEl = document.createElement("div");
+          benEl.className = "p-kid-benefit";
+          benEl.textContent = t.kidBenefitPrefix + " " + kidBenefit;
+          topPart.appendChild(benEl);
+        }
 
         var detBtn = document.createElement("button");
         detBtn.type = "button";
@@ -3130,6 +3490,7 @@
           var prodCode = (p.code || "").toLowerCase();
 
           var matchCat = (catFilter === "all" || p.catKey === catFilter);
+          var matchAge = (ageFilter === "all" || p.ageKey === ageFilter);
           var matchQ = (
             q === "" ||
             prodName.toLowerCase().indexOf(q) !== -1 ||
@@ -3138,7 +3499,7 @@
             prodCode.indexOf(q) !== -1
           );
 
-          if (!matchCat || !matchQ) continue;
+          if (!matchCat || !matchAge || !matchQ) continue;
           visibleCount++;
 
           grid.appendChild(buildProductCard(p, renderProducts));
@@ -3534,6 +3895,7 @@
         var em = document.getElementById("emailIn").value.trim();
         var ad = document.getElementById("addrIn").value.trim();
         var ph = document.getElementById("phoneIn").value.trim();
+        var payLbl = getPaymentLabel(paymentMethod);
         var notes = document.getElementById("notesIn").value.trim();
 
         if (!gov || !fn || !ln || !em || !ad || !ph) {
@@ -3598,6 +3960,7 @@
           t.emLabel + ": " + em + "\n" +
           t.adLabel + ": " + ad + "\n" +
           t.phLabel + ": " + ph + "\n" +
+          t.paySummaryLbl + ": " + payLbl + "\n" +
           notesLine +
           "-------------------------\n" +
           lines.join("\n") + "\n" +
@@ -3615,12 +3978,14 @@
           fd.append(t.emLabel, em);
           fd.append(t.adLabel, ad);
           fd.append(t.phLabel, ph);
+          fd.append(t.paySummaryLbl, payLbl);
           if (notes) fd.append(t.notesSummaryLbl, notes);
           fd.append(t.totalLbl, total + " " + t.currency);
           fd.append(lang === "en" ? "Order Details" : "تفاصيل الطلب", orderDetailsText);
 
           dispatchOrderImmediately(fd);
           document.getElementById("orderFormEl").reset();
+          setPaymentMethod("cod");
           lastChannel = null;
           showConfirmationScreen(usedKeys, orderRef, orderDetailsText, itemsSnapshot);
         } else if (channel === "wa") {
@@ -3628,12 +3993,14 @@
           var waUrl = "https://wa.me/" + TARGET_WA + "?text=" + encodeURIComponent(waText);
           window.open(waUrl, "_blank");
           document.getElementById("orderFormEl").reset();
+          setPaymentMethod("cod");
           lastChannel = null;
           showConfirmationScreen(usedKeys, orderRef, orderDetailsText, itemsSnapshot);
         }
       }
 
       applyStaticTranslations();
+      applyMobileGridCols();
       updateModeButtons();
       updateCatButtons();
       updateFavoriteBadges();
@@ -3657,9 +4024,15 @@
       document.getElementById("drawerBackBtn").addEventListener("click", function () {
         setDrawerView("main");
       });
-      document.getElementById("navHomeBtn").addEventListener("click", goBackToStore);
+      document.getElementById("navHomeBtn").addEventListener("click", function () {
+        ageFilter = "all";
+        goBackToStore();
+      });
       document.getElementById("navCategoriesBtn").addEventListener("click", function () {
         setDrawerView("categories");
+      });
+      document.getElementById("navAgesBtn").addEventListener("click", function () {
+        setDrawerView("ages");
       });
       document.getElementById("navFavoritesBtn").addEventListener("click", function () {
         setDrawerView("favorites");
@@ -3673,7 +4046,27 @@
       document.getElementById("navSupportBtn").addEventListener("click", openSupportScreen);
       document.getElementById("brandHomeLink").addEventListener("click", function (ev) {
         ev.preventDefault();
+        ageFilter = "all";
         goBackToStore();
+      });
+
+      document.getElementById("layoutOneBtn").addEventListener("click", function () {
+        mobileCols = 1;
+        applyMobileGridCols();
+      });
+      document.getElementById("layoutTwoBtn").addEventListener("click", function () {
+        mobileCols = 2;
+        applyMobileGridCols();
+      });
+
+      document.getElementById("payCodBtn").addEventListener("click", function () {
+        setPaymentMethod("cod");
+      });
+      document.getElementById("payInstaBtn").addEventListener("click", function () {
+        setPaymentMethod("instapay");
+      });
+      document.getElementById("payVodafoneBtn").addEventListener("click", function () {
+        setPaymentMethod("vodafone");
       });
 
       document.getElementById("qInput").addEventListener("input", renderProducts);
