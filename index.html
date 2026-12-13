@@ -1615,6 +1615,39 @@
 
       var catalog = [
         {
+          id: 10,
+          code: "K30-321",
+          catKey: "active",
+          nameAr: "طيارة هليكوبتر 2 في 1 بساعة تحكم استشعار الحركة + كابل USB مع علبة",
+          nameEn: "2-in-1 Dynamic Helicopter with Wrist Gravity-Sensor Controller & USB Cable",
+          descAr: "طيارة هليكوبتر سوداء بمراوح حمراء مع ساعة تحكم على المعصم وحلقة إصبع، كابل شحن USB، وعلبة عرض ملونة (حتى 32 قدم).",
+          descEn: "Black and red mini helicopter drone with a wrist gravity-sensor controller, finger ring, USB charging cord, and retail box (flies up to 32 feet).",
+          featuresAr: [
+            "كود اللعبة: K30-321",
+            "نظام 2 في 1: تحكم عبر ساعة الاستشعار على المعصم واستشعار اليد",
+            "طيارة هليكوبتر خفيفة باللون الأسود مع مراوح حمراء مزدوجة",
+            "مزودة بكابل شحن USB وساعة تحكم مع حلقة تثبيت للإصبع",
+            "علبة عرض ملونة موضح عليها المزايا والارتفاع حتى 32 قدم (FLIES UP TO 32 FEET)",
+            "مناسبة للعب الممتع داخل الغرف المفتوحة والحدائق"
+          ],
+          featuresEn: [
+            "Product Code: K30-321",
+            "2-in-1 play system with wrist gravity-sensor controller and palm/motion sensing",
+            "Black helicopter body with twin red rotor blades and tail rotor",
+            "Includes USB charging cord and wrist controller strap with finger loop",
+            "Retail box highlights 2-in-1 design, USB charging, and up to 32 feet range",
+            "Great for active play in spacious rooms and gardens"
+          ],
+          images: [
+            "K30-321-1.jpg",
+            "K30-321-2.jpg"
+          ],
+          retail: 650,
+          wholesale: 490,
+          minW: 4,
+          theme: "scooter"
+        },
+        {
           id: 9,
           code: "N01-065",
           catKey: "edu",
@@ -2378,7 +2411,7 @@
           svg.appendChild(elSvg("circle", { cx: 74, cy: 114, r: 7, fill: "#e2e8f0" }));
           svg.appendChild(elSvg("circle", { cx: 168, cy: 114, r: 16, fill: "#1e293b" }));
           svg.appendChild(elSvg("circle", { cx: 168, cy: 114, r: 7, fill: "#e2e8f0" }));
-        } else {
+        } else if (theme === "blocks") {
           svg.appendChild(elSvg("rect", { x: 0, y: 0, width: 240, height: 160, fill: "#fefce8" }));
           svg.appendChild(elSvg("rect", { x: 42, y: 86, width: 44, height: 44, rx: 6, fill: "#38bdf8", stroke: "#0284c7", "stroke-width": "2.5" }));
           svg.appendChild(elSvg("circle", { cx: 64, cy: 108, r: 10, fill: "#ffffff" }));
@@ -2387,6 +2420,14 @@
           svg.appendChild(elSvg("rect", { x: 150, y: 86, width: 44, height: 44, rx: 6, fill: "#4ade80", stroke: "#16a34a", "stroke-width": "2.5" }));
           svg.appendChild(elSvg("rect", { x: 70, y: 42, width: 44, height: 36, rx: 6, fill: "#facc15", stroke: "#ca8a04", "stroke-width": "2.5" }));
           svg.appendChild(elSvg("rect", { x: 124, y: 42, width: 44, height: 36, rx: 6, fill: "#7dd3fc", stroke: "#0284c7", "stroke-width": "2.5" }));
+        } else {
+          svg.appendChild(elSvg("rect", { x: 0, y: 0, width: 240, height: 160, fill: "#fff7ed" }));
+          svg.appendChild(elSvg("rect", { x: 0, y: 124, width: 240, height: 36, fill: "#ffedd5" }));
+          svg.appendChild(elSvg("line", { x1: 166, y1: 36, x2: 146, y2: 106, stroke: "#0284c7", "stroke-width": "5", "stroke-linecap": "round" }));
+          svg.appendChild(elSvg("line", { x1: 152, y1: 36, x2: 180, y2: 36, stroke: "#f97316", "stroke-width": "5", "stroke-linecap": "round" }));
+          svg.appendChild(elSvg("rect", { x: 64, y: 102, width: 92, height: 10, rx: 5, fill: "#4ade80", stroke: "#16a34a", "stroke-width": "2" }));
+          svg.appendChild(elSvg("circle", { cx: 74, cy: 120, r: 12, fill: "#1e293b", stroke: "#fde047", "stroke-width": "2.5" }));
+          svg.appendChild(elSvg("circle", { cx: 148, cy: 120, r: 12, fill: "#1e293b", stroke: "#38bdf8", "stroke-width": "2.5" }));
         }
 
         return svg;
